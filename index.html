@@ -4089,6 +4089,188 @@ const CASES = [
    ],
    "s": "จบแคมเปญเมื่อไหร่ เอาผลมาอัปเดต playbook สูตรของทีมจะแม่นขึ้นทุกรอบ"
   }
+ },
+ {
+  "id": "grid-5",
+  "tier": "grid",
+  "order": 5,
+  "code": "Case 5",
+  "title": "Data to Template Slides",
+  "titleTh": "ครัวป้าน้อย 2: เอาตัวเลขใส่ลงสไลด์เทมเพลตที่มีอยู่แล้ว",
+  "minutes": "25",
+  "mode": "hands-on",
+  "tools": [
+   "Claude Chat",
+   "Claude Code"
+  ],
+  "lede": "ต่อจากครัวป้าน้อยใน Case 1 ตอนนี้ตัวเลขทั้งหมดอยู่ในไฟล์ Excel สะอาดแล้ว แต่เจ้าของร้านอยากได้สไลด์ไว้ใช้ในที่ประชุม เคสนี้ให้ Claude เอาตัวเลขไปใส่ในสไลด์เทมเพลตที่เรามีอยู่แล้วโดยไม่แตะหน้าตาเดิม แล้วตรวจให้ครบว่าทุกตัวเลขตรงกับ Excel เดือนหน้าได้เทมเพลตเดิมกับข้อมูลใหม่ก็ทำซ้ำได้เลย",
+  "learn": [
+   "<b>ให้ Claude ใส่ข้อมูลลงเทมเพลตของเรา ไม่ใช่ออกแบบใหม่ทุกครั้ง</b> เทมเพลตคือหน้าตาที่เราเลือกไว้แล้ว Claude มีหน้าที่เติมตัวเลขกับข้อความเท่านั้น<span class=\"use\">ใช้กับงานแบบนี้ได้: รายงานประจำเดือนส่งลูกค้า · สไลด์สรุปผลที่ต้องหน้าตาเหมือนกันทุกครั้ง</span>",
+   "<b>หัวสไลด์เป็นข้อสรุป ไม่ใช่ชื่อหัวข้อ</b> \"เดลิเวอรี่ทำรายได้ 68 ล้านบาท แต่เหลือกำไรส่วนต่างแค่ 5.4 ล้าน\" บอกคนอ่านได้มากกว่า \"รายได้ตามช่องทาง\"<span class=\"use\">ใช้กับงานแบบนี้ได้: สรุปผลให้ผู้บริหารอ่านใน 2 นาที · นำเสนอแผนให้หุ้นส่วน</span>",
+   "<b>ให้ Claude วางแผนก่อนลงมือ</b> ตัวเลขชุดไหนจะไปอยู่หน้าไหน เราดูและแก้ได้ก่อน ไม่ต้องไล่แก้ทีหลัง<span class=\"use\">ใช้กับงานแบบนี้ได้: ทำรายงานจากไฟล์หลายชุด · ทำเอกสารที่หลายคนต้องใช้ร่วมกัน</span>",
+   "<b>ตรวจตัวเลขทุกตัวย้อนกลับไปหาไฟล์ต้นทาง</b> ให้ Claude ทำตารางเทียบสไลด์กับ Excel ตัวเลขที่ Claude คำนวณเองต้องบอกวิธีคิดด้วย<span class=\"use\">ใช้กับงานแบบนี้ได้: รายงานที่ตัวเลขห้ามผิด · เอกสารที่ต้องส่งต่อให้คนอื่นตรวจ</span>"
+  ],
+  "deliver": [
+   "สไลด์ ครัวป้าน้อย-report.pptx 6 หน้า ใช้เทมเพลตเดิมครบ ตารางตรวจว่าตัวเลขทุกตัวตรงกับ Excel และเทมเพลตที่เอาไปใช้กับข้อมูลเดือนหน้าหรือกิจการของตัวเองได้"
+  ],
+  "kit": {
+   "tools": [
+    {
+     "b": "Claude Chat",
+     "s": "เปิดที่ claude.ai หรือแอป Claude Desktop",
+     "need": true
+    },
+    {
+     "b": "PowerPoint, Keynote หรือ Google Slides",
+     "s": "เปิดดูสไลด์ที่ได้",
+     "need": false
+    }
+   ],
+   "settings": [
+    {
+     "b": "เปิด Code execution",
+     "s": "Settings → Capabilities → Code execution and file creation (ทำให้ Claude สร้างไฟล์สไลด์ให้เราได้)",
+     "need": true
+    }
+   ],
+   "files": [
+    {
+     "b": "ชุดไฟล์เคส 5",
+     "path": "Case-5-Template-Slides/",
+     "url": "https://drive.google.com/drive/folders/1IOsENdy86_s2Keft3O2WYNAGgaDNtLZ7?usp=sharing",
+     "has": [
+      "ครัวป้าน้อย-master.xlsx (Excel สะอาด 6 ชีต รายเดือน สาขา ช่องทาง งบการตลาด)",
+      "ครัวป้าน้อย-report-template.pptx (เทมเพลตสไลด์ 6 หน้า ช่องที่ต้องใส่เป็น [ ])"
+     ],
+     "short": "ครัวป้าน้อย-master.xlsx · ครัวป้าน้อย-report-template.pptx"
+    }
+   ],
+   "notes": [
+    "ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ถ้าทำ Case 1 เสร็จแล้วจะมี master ของตัวเองที่ชีตมากกว่านี้ ใช้ไฟล์นั้นแทนได้"
+   ]
+  },
+  "steps": [
+   {
+    "title": "เตรียมไฟล์ แล้วเปิดแชทใหม่",
+    "setup": true,
+    "objective": "มี Excel กับเทมเพลตสไลด์พร้อมอยู่ในแชทใหม่",
+    "todo": [
+     "ดาวน์โหลดโฟลเดอร์ Case-5-Template-Slides จากปุ่ม Resources ในหน้าแรก (Setup) แล้วแตกไฟล์ zip",
+     "เปิดแชทใหม่ใน Claude แล้วแนบไฟล์ 2 ไฟล์: ครัวป้าน้อย-master.xlsx และ ครัวป้าน้อย-report-template.pptx"
+    ],
+    "expected": "เห็นชื่อไฟล์ทั้ง 2 อยู่ในช่องแชท พร้อมส่ง"
+   },
+   {
+    "title": "ให้ Claude อ่านเทมเพลต แล้วเสนอแผนก่อน",
+    "objective": "รู้ก่อนลงมือว่าตัวเลขชุดไหนจะไปอยู่หน้าไหน และหัวสไลด์แต่ละหน้าจะพูดอะไร",
+    "expected": "ได้ตารางแผน 6 แถว (หน้า → ข้อมูล → หัวสไลด์) และรายการสิ่งที่ขาด ยังไม่มีไฟล์สไลด์",
+    "tip": "ถ้าหัวสไลด์ไหนยังเป็นแค่ชื่อหัวข้อ เช่น \"รายได้ตามช่องทาง\" ให้สั่งว่า \"หัวสไลด์ต้องเป็นข้อสรุปที่มีตัวเลข\"",
+    "prompt": {
+     "en": "I attached an Excel file with clean data (ครัวป้าน้อย-master.xlsx) and a slide template (ครัวป้าน้อย-report-template.pptx).\n\nDon't build anything yet. First:\n1. Describe each slide in the template: what it's for and which spots are empty.\n2. Propose a plan as a table: slide number → which sheet and columns of the Excel go there → the one-sentence takeaway you'd use as the slide title.\n3. Tell me anything the template needs that the Excel doesn't have.\n\nWait for my approval before you start.",
+     "th": "ฉันแนบไฟล์ Excel ที่ข้อมูลสะอาดแล้ว (ครัวป้าน้อย-master.xlsx) และสไลด์เทมเพลต (ครัวป้าน้อย-report-template.pptx) มาให้\n\nตอนนี้ยังไม่ต้องสร้างอะไร ก่อนอื่น:\n1. อธิบายสไลด์แต่ละหน้าในเทมเพลตว่าไว้ทำอะไร และมีช่องว่างตรงไหนบ้าง\n2. เสนอแผนเป็นตาราง: หน้าที่ → ใช้ชีตไหนและคอลัมน์ไหนของ Excel → ประโยคสรุปที่จะใช้เป็นหัวสไลด์ของหน้านั้น\n3. บอกด้วยว่ามีอะไรที่เทมเพลตต้องการแต่ใน Excel ไม่มี\n\nรอให้ฉันอนุมัติก่อนค่อยเริ่ม"
+    }
+   },
+   {
+    "title": "ใส่ข้อมูลลงเทมเพลต",
+    "objective": "ได้สไลด์ครบ 6 หน้า หน้าตาเหมือนเทมเพลตทุกอย่าง ต่างแค่ตัวเลขกับข้อความที่ใส่เข้าไป",
+    "expected": "ได้ไฟล์ ครัวป้าน้อย-report.pptx 6 หน้า เปิดแล้วหน้าตาเหมือนเทมเพลตเป๊ะ แต่มีตัวเลขและหัวสไลด์ครบทุกหน้า",
+    "tip": "ถ้าหน้าไหนข้อความล้นกรอบ ให้สั่งว่า \"หน้า 3 ข้อความล้น ย่อให้พอดีโดยไม่เปลี่ยนขนาดฟอนต์\"",
+    "prompt": {
+     "en": "The plan looks good. Now fill the template with the data and save it as ครัวป้าน้อย-report.pptx.\n\nRules:\n- Use the template as it is. Don't change layouts, fonts, colours or positions. Only fill in the empty spots.\n- Every number must come from the Excel file. If a number is missing, write \"N/A\" and tell me. Never invent numbers.\n- If you calculate something yourself (like a growth %), say the formula in the speaker notes.\n- Each slide title is a one-sentence takeaway with a number.\n- Put a small source line at the bottom of each slide: sheet name from the Excel.",
+     "th": "แผนโอเคแล้ว ให้เอาข้อมูลไปใส่ในเทมเพลตเลย แล้วบันทึกเป็นไฟล์ ครัวป้าน้อย-report.pptx\n\nกติกา:\n- ใช้เทมเพลตตามเดิม ห้ามเปลี่ยนเลย์เอาต์ ฟอนต์ สี หรือตำแหน่ง ให้เติมเฉพาะช่องที่ว่างอยู่\n- ตัวเลขทุกตัวต้องมาจากไฟล์ Excel ถ้าไม่มีให้เขียน \"N/A\" แล้วบอกฉัน ห้ามแต่งตัวเลข\n- ถ้าตัวเลขไหน Claude คำนวณเอง เช่น % การเติบโต ให้เขียนวิธีคิดไว้ใน speaker notes\n- หัวสไลด์ทุกหน้าเป็นประโยคสรุปที่มีตัวเลข\n- ใส่บรรทัดที่มาเล็กๆ ไว้ล่างทุกหน้า บอกชื่อชีตใน Excel"
+    }
+   },
+   {
+    "title": "ตรวจว่าตัวเลขทุกตัวตรงกับ Excel",
+    "objective": "มั่นใจว่าสไลด์ไม่มีตัวเลขผิด ก่อนเอาไปใช้ในที่ประชุม",
+    "expected": "ได้ตารางตรวจครบทุกหน้า ถ้าไม่ตรงจะเห็นรายการที่แก้ และสไลด์เวอร์ชันที่แก้แล้ว",
+    "tip": "สุ่มเปิด Excel เช็กเองสัก 2 ตัว Claude ตรวจงานตัวเองแล้ว เราก็ยังต้องสุ่มเช็กเองอยู่ดี",
+    "prompt": {
+     "en": "Check the slides you just made against the Excel file.\nMake a table: slide number → the number on the slide → which sheet and cell it came from → match or not.\nInclude the numbers you calculated yourself, with the formula.\nIf anything doesn't match, fix the slide and list what you fixed.",
+     "th": "ตรวจสไลด์ที่เพิ่งสร้างเทียบกับไฟล์ Excel\nทำเป็นตาราง: หน้าที่ → ตัวเลขบนสไลด์ → มาจากชีตและช่องไหน → ตรงหรือไม่ตรง\nรวมตัวเลขที่ Claude คำนวณเองด้วย พร้อมสูตร\nถ้ามีอะไรไม่ตรง ให้แก้สไลด์ แล้วลิสต์ว่าแก้อะไรไปบ้าง"
+    }
+   },
+   {
+    "title": "ใช้เทมเพลตเดิมกับกิจการของตัวเอง",
+    "objective": "เห็นว่าเทมเพลตเดียวกันเอาไปทำสไลด์เวอร์ชันอื่นได้ เช่น ฉบับสั้นสำหรับคนอีกกลุ่ม",
+    "expected": "ได้สไลด์ 3 หน้าที่หน้าตาเหมือนฉบับเต็ม แต่เนื้อหาเฉพาะสาขาอารีย์",
+    "tip": "อยากลองกับกิจการของคุณเอง เปลี่ยนไฟล์ Excel เป็นของตัวเอง (หรือข้อมูลสมมติของกิจการตัวเอง) แล้วใช้ Step 1 ซ้ำได้เลย",
+    "prompt": {
+     "en": "Using the same template and the same Excel file, make a shorter version for the manager of the Ari branch: 3 slides only (how the Ari branch is doing, how it compares with the other branches, and one thing to do next month).\nSame rules as before. Save it as ครัวป้าน้อย-report-ari.pptx.",
+     "th": "ใช้เทมเพลตเดิมกับไฟล์ Excel เดิม ทำฉบับสั้นสำหรับผู้จัดการสาขาอารีย์ เอาแค่ 3 หน้า (สาขาอารีย์ทำได้เป็นอย่างไร เทียบกับสาขาอื่น และสิ่งที่ควรทำเดือนหน้า 1 อย่าง)\nกติกาเหมือนเดิมทุกข้อ บันทึกเป็น ครัวป้าน้อย-report-ari.pptx"
+    }
+   }
+  ],
+  "more": [
+   {
+    "b": "ทำเป็น Skill เก็บไว้",
+    "s": "เมื่อใช้เทมเพลตนี้ทุกเดือน ลองรวม Step 2–3 เป็น Skill ตัวเดียว (ดู Case 4)"
+   },
+   {
+    "b": "ต่อจาก Dashboard ใน Case 1",
+    "s": "เอา Insight 2 ข้อจาก Dashboard มาเป็นหัวสไลด์หน้าแรกได้"
+   }
+  ],
+  "workflow": [
+   {
+    "who": "claude",
+    "title": "อ่านเทมเพลต เสนอแผน",
+    "text": "หน้าไหนใช้ข้อมูลชีตไหน",
+    "tools": [
+     "Claude Chat"
+    ],
+    "step": 1
+   },
+   {
+    "who": "you",
+    "title": "อนุมัติแผนและหัวสไลด์",
+    "text": "หัวต้องเป็นข้อสรุปที่มีตัวเลข",
+    "step": 1
+   },
+   {
+    "who": "claude",
+    "title": "ใส่ข้อมูลลงเทมเพลต",
+    "text": "ไม่แตะหน้าตาเดิม",
+    "tools": [
+     "Claude Chat",
+     "PowerPoint"
+    ],
+    "step": 2
+   },
+   {
+    "who": "claude",
+    "title": "ตรวจตัวเลขย้อนกลับไปหา Excel",
+    "text": "ตัวที่คำนวณเองต้องบอกสูตร",
+    "tools": [
+     "Claude Chat"
+    ],
+    "step": 3
+   },
+   {
+    "who": "you",
+    "title": "สุ่มเช็กเองอย่างน้อย 2 ตัว",
+    "text": "Claude ตรวจงานตัวเองแล้ว เราก็ยังต้องเช็ก",
+    "step": 3
+   },
+   {
+    "who": "claude",
+    "title": "ทำฉบับสั้นจากเทมเพลตเดิม",
+    "text": "สำหรับผู้จัดการสาขาอารีย์",
+    "tools": [
+     "Claude Chat"
+    ],
+    "step": 4
+   }
+  ],
+  "finale": {
+   "h": "เทมเพลตเดียว ใช้ซ้ำได้",
+   "items": [
+    "สไลด์ ครัวป้าน้อย-report.pptx 6 หน้า ใช้เทมเพลตเดิมครบ",
+    "ตารางตรวจว่าตัวเลขทุกตัวตรงกับ Excel",
+    "ฉบับสั้น 3 หน้าสำหรับผู้จัดการสาขา"
+   ],
+   "s": "เดือนหน้าได้ข้อมูลใหม่ ก็ใช้เทมเพลตเดิมกับขั้นตอนเดิมได้เลย ตัวเลขต้องตรวจย้อนกลับไปหา Excel ทุกครั้ง"
+  }
  }
 ];
 const KIT = { agency:"https://drive.google.com/drive/folders/1N71wVjBUFT2Gj4j3TLe3FHXjpm_OAC7u?usp=sharing", root:"https://drive.google.com/drive/folders/1hy5FPWZd-5Ignn9-ZmWtybPq6UTMxKvD?usp=sharing", dots:"", grid1:"", grid2:"", lines:{ morning:"", deck:"", portfolio:"", retire:"" } };
@@ -4108,7 +4290,7 @@ const app = document.getElementById("app");
 
 const TIERS = {
   dots:  { en:"Connect the Dots", th:"แบบฝึก 1 ขั้น", n:3 },
-  grid:  { en:"Build the Grid",   th:"เคสใหญ่ ต่อกันเป็นระบบ", n:4 },
+  grid:  { en:"Build the Grid",   th:"เคสใหญ่ ต่อกันเป็นระบบ", n:5 },
   lines: { en:"Draw the Line",    th:"งานง่าย/งานอัตโนมัติ ทำต่อเองได้", n:3, opt:true },
   agency:{ en:"Agency",           th:"เคสสำหรับงานเอเจนซี่: ดึงข้อมูล รวมไฟล์ ทำรายงาน", n:3 }
 };
@@ -4407,6 +4589,7 @@ const WF_PHASES = {
   "agency-a1":[["Map the files",1,2],["One master file",3,4]],
   "agency-a2":[["Slides",1,1],["Dashboard",2,2],["Check and send",3,4]],
   "agency-a3":[["Find the formula",1,2],["Write the playbook",3,3],["Use it and save it",4,5]],
+  "grid-5":[["Plan with the template",1,1],["Fill the template",2,2],["Check the numbers",3,3],["Reuse it",4,4]],
   "grid-4":[["Prepare the context",1,1],["Do it once by hand",2,3],["Turn it into a Skill",4,5],["Run and improve",6,8]],
   "grid-2":[["Set up and give the task",1,2],["Pull and analyze their ads",3,4],["Find the gaps",5,6]],
   "lines-1":[["Connect and check",1,3],["Build the brief",4,6],["Schedule it for 8:00",7,7]],
