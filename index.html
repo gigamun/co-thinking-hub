@@ -1233,7 +1233,7 @@ const CASES = [
    "<b>กำหนดหน้าตาคำตอบ ข้อห้าม และทางออกตอนข้อมูลไม่พอ</b> ไม่ต้องไล่แก้หลายรอบ และ AI จะไม่เดาเติมเอง<span class=\"use\">ใช้กับงานแบบนี้ได้: ตารางเทียบราคาซัพพลายเออร์ · อีเมลตอบลูกค้าที่ต้องสุภาพและไม่สัญญาเกินจริง</span>"
   ],
   "deliver": [
-   "แผนการตลาดเดือนแรก 2 ฉบับให้วางเทียบกัน กับโครง Prompt 6 ส่วนที่เอาไปใช้กับงานของคุณเองได้ (Prompt คือข้อความที่เราพิมพ์สั่ง AI)"
+   "แผนการตลาดเดือนแรก 2 ฉบับให้วางเทียบกัน กับโครง Prompt 6 ส่วนที่เอาไปใช้กับงานของตัวเองได้ (Prompt คือข้อความที่เราพิมพ์สั่ง AI)"
   ],
   "kit": {
    "tools": [
@@ -1260,7 +1260,7 @@ const CASES = [
     "title": "ลองสั่งสั้น แล้วลองสั่งยาว",
     "objective": "ได้แผนการตลาด 2 แบบไว้เทียบกัน เห็นชัดว่าสั่งสั้นกับสั่งยาวต่างกันแค่ไหน",
     "expected": "Prompt A ได้แผนกว้างๆ ที่ใช้กับสินค้าอะไรก็ได้ ส่วน Prompt B ได้ตารางงบรวมไม่เกิน 50,000 บาท มี KPI เป็นตัวเลข แผน 4 สัปดาห์ และรายการสมมติฐานท้ายแผน",
-    "tip": "Prompt B มี 6 ส่วน คือ คุณเป็นใคร เอาไปใช้ทำอะไร บริบท หน้าตาคำตอบ กติกา และสิ่งที่ต้องทำถ้าข้อมูลไม่พอ ลองชี้ดูว่าส่วนไหนทำให้คำตอบเปลี่ยน",
+    "tip": "Prompt B มี 6 ส่วน คือ เราเป็นใคร เอาไปใช้ทำอะไร บริบท หน้าตาคำตอบ กติกา และสิ่งที่ต้องทำถ้าข้อมูลไม่พอ ลองชี้ดูว่าส่วนไหนทำให้คำตอบเปลี่ยน",
     "prompts": [
      {
       "label": "A (สั้น)",
@@ -1278,8 +1278,12 @@ const CASES = [
   ],
   "more": [
    {
-    "b": "เอาไปใช้เป็นแม่แบบของคุณเอง",
-    "s": "เปลี่ยนสินค้า ราคา และงบใน Prompt B เป็นงานจริงของคุณ แล้วสั่งซ้ำ"
+    "b": "เอาไปใช้เป็นแม่แบบของตัวเอง",
+    "s": "เปลี่ยนสินค้า ราคา และงบใน Prompt B เป็นงานจริงของเรา แล้วสั่งซ้ำ"
+   },
+   {
+    "b": "Prompt C: ให้ Claude ถามก่อนวางแผน",
+    "s": "เปิดแชทใหม่ วาง Prompt B แต่เปลี่ยนบรรทัดสุดท้าย (ไม่ต้องถามกลับ…) เป็นข้อความด้านล่าง ตอบคำถามให้ครบ แล้วเทียบแผนที่ได้กับ Prompt B<br>EN: <code>Before you write the plan, ask me the 5 questions whose answers would change it most. Wait for my answers.</code><br>TH: <code>ก่อนเขียนแผน ให้ถามฉัน 5 คำถามที่คำตอบจะเปลี่ยนแผนได้มากที่สุด แล้วรอฉันตอบก่อน</code>"
    }
   ],
   "type": "anatomy",
@@ -1293,7 +1297,7 @@ const CASES = [
    {
     "who": "claude",
     "title": "สั่งสองแบบในแชทใหม่",
-    "text": "พิมพ์ Prompt สั้นก่อน แล้วพิมพ์ Prompt 6 ส่วน คุณจะได้แผนการตลาดสองฉบับ",
+    "text": "พิมพ์ Prompt สั้นก่อน แล้วพิมพ์ Prompt 6 ส่วน จะได้แผนการตลาดสองฉบับ",
     "tools": [
      "Claude Chat"
     ],
@@ -1319,7 +1323,7 @@ const CASES = [
   "tools": [
    "Gemini Notebook (แพลนฟรีก็ทำได้)"
   ],
-  "lede": "ข้อมูลของธุรกิจตัวอย่าง \"ครัวป้าน้อย\" อยู่ใน CSV 4 ไฟล์ที่หน้าตาไม่เหมือนกัน มีทั้งหมายเหตุ แถวรวม และหน่วยที่ปนกัน ถ้ารวมเป็นตารางเดียวได้ ก็คำนวณการเติบโตและทำกราฟต่อได้ทันที งานนี้ให้ Gemini Notebook รวมให้ แล้ววางลง Google Sheets",
+  "lede": "ข้อมูลของธุรกิจตัวอย่าง \"ครัวป้าน้อย\" อยู่ใน CSV 4 ไฟล์ที่หน้าตาไม่เหมือนกัน ทั้งปีที่วางข้างกัน ปี พ.ศ. และหน่วยที่ปนกัน ถ้ารวมเป็นตารางเดียวได้ ก็คำนวณการเติบโตและทำกราฟต่อได้ทันที งานนี้ให้ Gemini Notebook รวมให้ แล้ววางลง Google Sheets",
   "learn": [
    "<b>รวมข้อมูลหลายแหล่งไว้ที่เดียว</b> Gemini Notebook อ่านทุกไฟล์พร้อมกัน เลยเห็นภาพรวมที่ดูทีละไฟล์ไม่เห็น ไม่ต้อง copy-paste ด้วย<span class=\"use\">ใช้กับงานแบบนี้ได้: รวมรีวิวลูกค้าจากหลายช่องทาง · สรุปบันทึกประชุมหลายครั้งให้เป็นเรื่องเดียว</span>",
    "<b>สั่งด้วยกรอบ Role / Context / Task / Instructions</b> บอกว่าใครจะใช้ ใช้ทำอะไร และตารางต้องหน้าตาแบบไหน กรอบนี้ใช้ได้กับงานจัดข้อมูลทุกแบบ<span class=\"use\">ใช้กับงานแบบนี้ได้: ตารางสรุปยอดขายรายสาขา · จัดคำถามลูกค้าเป็นหมวด</span>",
@@ -1364,11 +1368,11 @@ const CASES = [
     ],
     [
      "รายได้รายเดือน",
-     "ปี 2568 กับ 2569 อยู่ข้างกันเป็นคอลัมน์ มีหมายเหตุปนด้านบน"
+     "ปี 2568 กับ 2569 อยู่ข้างกันเป็นคอลัมน์ (กว้าง 15 คอลัมน์) ต้องพลิกเป็น 1 แถวต่อเดือน"
     ],
     [
      "รายสาขา",
-     "มีแถวรวมและแถวสรุปย่อยปนอยู่ในตาราง"
+     "ปีเป็น พ.ศ. และรายได้หน้าร้านกับเดลิเวอรี่แยกคอลัมน์ ต้องรวมเองแล้วเทียบจุดคุ้มทุน"
     ],
     [
      "กำไรตามช่องทาง",
@@ -1398,8 +1402,8 @@ const CASES = [
      "สรุป 3 bullet กดเลขอ้างอิงแล้วไปเจอตัวเลขนั้นในไฟล์จริง"
     ],
     "prompt": {
-     "en": "I do marketing for a restaurant, ครัวป้าน้อย. The sources are 4 CSV files of raw sales and marketing numbers. I'll use them to decide next year's ad budget, so I need clean tables I can paste into Sheets and chart straight away (think senior marketing data analyst).\n\nGive me 3 things:\n1. One monthly table: 1 row = 1 month, oldest first, 24 rows, dates as YYYY-MM in Gregorian years (the files use Thai years: 2568 = 2025). Columns: revenue by channel and total (million baht), then MoM growth (%) and YoY growth (%) for each. Plain numbers, unit in the column header, no total rows or notes.\n2. One branch table: revenue each year, growth (%), and whether it's above break-even.\n3. 3 bullets on the biggest growth trends or bottlenecks, each with the file it came from.\n\nDon't guess. If a number can't be worked out from the files, put N/A, and tell me under the tables what was missing and why.\n\nFinally, give both tables again as CSV in code blocks so I can paste them into Google Sheets.",
-     "th": "ฉันดูการตลาดให้ร้านอาหาร \"ครัวป้าน้อย\" ตอนนี้มี CSV 4 ไฟล์ เป็นตัวเลขยอดขายกับการตลาดแบบดิบๆ จะเอาไปตัดสินใจเรื่องงบโฆษณาปีหน้า เลยอยากได้ตารางสะอาดๆ ที่ก๊อปไปวางใน Sheets แล้วทำกราฟได้เลย (ลองคิดแบบนักวิเคราะห์ข้อมูลการตลาดสายเก๋า)\n\nขอ 3 อย่าง:\n1. ตารางรายเดือน 1 ตาราง: 1 แถว = 1 เดือน เรียงจากเก่าไปใหม่ รวมเป็น 24 แถว วันที่ใช้ ค.ศ. แบบ YYYY-MM (ในไฟล์เป็น พ.ศ. 2568 = 2025) คอลัมน์: รายได้แยกตามช่องทางและยอดรวม (ล้านบาท) ตามด้วย MoM (โตจากเดือนก่อนกี่ %) และ YoY (โตจากปีก่อนกี่ %) ของแต่ละตัว ใส่ตัวเลขล้วน หน่วยไว้ที่หัวคอลัมน์ ไม่เอาแถวรวมหรือหมายเหตุ\n2. ตารางรายสาขา 1 ตาราง: รายได้แต่ละปี โตกี่ % และอยู่เหนือจุดคุ้มทุนหรือยัง\n3. สรุป 3 bullet ว่าอะไรโตเด่นสุด หรือติดคอขวดตรงไหน พร้อมบอกว่ามาจากไฟล์ไหน\n\nห้ามเดา ตัวไหนคำนวณจากไฟล์ไม่ได้ให้ใส่ N/A แล้วบอกใต้ตารางว่าขาดอะไรเพราะอะไร\n\nสุดท้าย ให้ตารางทั้งสองอีกรอบเป็น CSV ใน code block (กรอบข้อความที่ก๊อปง่าย) เพื่อวางลง Google Sheets"
+     "en": "I do marketing for a restaurant, ครัวป้าน้อย. The sources are 4 CSV files of raw sales and marketing numbers. I'll use them to decide next year's ad budget, so I need clean tables I can paste into Sheets and chart straight away (think senior marketing data analyst).\n\nGive me 3 things:\n1. One monthly table: 1 row = 1 month, oldest first, 24 rows, dates as YYYY-MM in Gregorian years (the files use Thai years: 2568 = 2025). Columns: revenue by channel and total (million baht), then MoM growth (%) and YoY growth (%) for each. Plain numbers, unit in the column header, no total rows or notes.\n2. One branch table: revenue each year, growth (%), and whether it's above break-even.\n3. 3 bullets on the biggest growth trends or bottlenecks, each with the file it came from.\n\nDon't guess. If a number can't be worked out from the files, put N/A, and tell me under the tables what was missing and why.\n\nCalculate MoM and YoY with code, not in your head, and show the formula you used under each table.\n\nFinally, give both tables again as CSV in code blocks so I can paste them into Google Sheets.",
+     "th": "ฉันดูการตลาดให้ร้านอาหาร \"ครัวป้าน้อย\" ตอนนี้มี CSV 4 ไฟล์ เป็นตัวเลขยอดขายกับการตลาดแบบดิบๆ จะเอาไปตัดสินใจเรื่องงบโฆษณาปีหน้า เลยอยากได้ตารางสะอาดๆ ที่ก๊อปไปวางใน Sheets แล้วทำกราฟได้เลย (ลองคิดแบบนักวิเคราะห์ข้อมูลการตลาดสายเก๋า)\n\nขอ 3 อย่าง:\n1. ตารางรายเดือน 1 ตาราง: 1 แถว = 1 เดือน เรียงจากเก่าไปใหม่ รวมเป็น 24 แถว วันที่ใช้ ค.ศ. แบบ YYYY-MM (ในไฟล์เป็น พ.ศ. 2568 = 2025) คอลัมน์: รายได้แยกตามช่องทางและยอดรวม (ล้านบาท) ตามด้วย MoM (โตจากเดือนก่อนกี่ %) และ YoY (โตจากปีก่อนกี่ %) ของแต่ละตัว ใส่ตัวเลขล้วน หน่วยไว้ที่หัวคอลัมน์ ไม่เอาแถวรวมหรือหมายเหตุ\n2. ตารางรายสาขา 1 ตาราง: รายได้แต่ละปี โตกี่ % และอยู่เหนือจุดคุ้มทุนหรือยัง\n3. สรุป 3 bullet ว่าอะไรโตเด่นสุด หรือติดคอขวดตรงไหน พร้อมบอกว่ามาจากไฟล์ไหน\n\nห้ามเดา ตัวไหนคำนวณจากไฟล์ไม่ได้ให้ใส่ N/A แล้วบอกใต้ตารางว่าขาดอะไรเพราะอะไร\n\nคำนวณ MoM/YoY ด้วยโค้ด ไม่ต้องคิดเลขเอง และบอกสูตรที่ใช้ใต้ตาราง\n\nสุดท้าย ให้ตารางทั้งสองอีกรอบเป็น CSV ใน code block (กรอบข้อความที่ก๊อปง่าย) เพื่อวางลง Google Sheets"
     }
    }
   ],
@@ -1455,10 +1459,10 @@ const CASES = [
    "Claude Chat",
    "Projects"
   ],
-  "lede": "ถ้าต้องพิมพ์ \"ตอบสั้นๆ นะ\" ทุกครั้งที่เปิด Chat ใหม่ ก็เสียเวลาซ้ำๆ การตั้งค่าครั้งเดียวจึงทำให้ Claude ตอบแบบที่เราชอบในทุก Chat เลือกคำสั่ง 3–4 ข้อจากชุดด้านล่าง วางใน Settings แล้วถามคำถามทดสอบ เพื่อดูว่าคำตอบเปลี่ยนไปแค่ไหน",
+  "lede": "ถ้าต้องพิมพ์ \"ตอบสั้นๆ นะ\" ทุกครั้งที่เปิด Chat ใหม่ ก็เสียเวลาซ้ำๆ การตั้งค่าครั้งเดียวจึงทำให้ Claude ตอบแบบที่เราชอบในทุก Chat ถามคำถามทดสอบก่อน 1 รอบ แล้วเลือกคำสั่ง 3–4 ข้อจากชุดด้านล่างไปวางใน Settings จากนั้นถามคำถามเดิมอีกรอบ เพื่อดูว่าคำตอบเปลี่ยนไปแค่ไหน",
   "learn": [
    "<b>ตั้งค่าครั้งเดียว ใช้ได้ทุก Chat</b> เลิกพิมพ์ \"ตอบสั้นๆ นะ\" ซ้ำทุกครั้ง งานที่ทำบ่อยก็เร็วขึ้นเอง<span class=\"use\">ใช้กับงานแบบนี้ได้: ให้ตอบภาษาไทยแบบกระชับเสมอ · ให้ใช้ศัพท์ในวงการของเรา</span>",
-   "<b>แยกให้ออกว่าคำสั่งไหนอยู่ตรงไหน</b> คำสั่งที่ใช้ทุก Chat ใส่ใน Settings ส่วนคำสั่งที่ผูกกับงานหรือไฟล์ ใส่ใน Project<span class=\"use\">ใช้กับงานแบบนี้ได้: Project แยกตามลูกค้าแต่ละราย · Project งานคอนเทนต์ที่มีโทนแบรนด์</span>",
+   "<b>แยกให้ออกว่าคำสั่งไหนอยู่ตรงไหน</b> คำสั่งที่ใช้ทุก Chat ใส่ใน Settings ส่วนคำสั่งที่ผูกกับงานหรือไฟล์ ใส่ใน Project และไม่ปนกับ Memory ซึ่งเป็นสิ่งที่ Claude จำเรื่องของเราเอง<span class=\"use\">ใช้กับงานแบบนี้ได้: Project แยกตามลูกค้าแต่ละราย · Project งานคอนเทนต์ที่มีโทนแบรนด์</span>",
    "<b>Trigger word คือทางลัด</b> พิมพ์คำเดียว เช่น \"Skeptic\" ก็เปลี่ยนโหมดการตอบได้<span class=\"use\">ใช้กับงานแบบนี้ได้: ให้ AI ค้านไอเดียก่อนเสนอหัวหน้า · สลับเป็นโหมดสรุปสั้นตอนรีบ</span>"
   ],
   "deliver": [
@@ -1468,7 +1472,7 @@ const CASES = [
    "tools": [
     {
      "b": "Claude Chat",
-     "s": "เปิดที่ claude.ai หรือแอป Claude Desktop แพลนฟรีก็ได้ (Source Only ต้องใช้ Project ซึ่งเป็นแพลนเสียเงิน)",
+     "s": "เปิดที่ claude.ai หรือแอป Claude Desktop แพลนฟรีก็ได้ (Source Only ใส่ใน Project ซึ่งแพลนฟรีสร้างได้ 5 Project)",
      "need": true
     }
    ],
@@ -1486,18 +1490,36 @@ const CASES = [
   },
   "steps": [
    {
-    "title": "เปิดช่องตั้งค่า",
-    "setup": true,
+    "title": "ถามก่อนตั้งค่า เก็บไว้เทียบ",
+    "objective": "ได้คำตอบแบบที่ยังไม่ได้ตั้งค่าอะไร ไว้เทียบกับหลังตั้งค่า",
     "todo": [
-     "คลิกที่ชื่อหรือตัวย่อชื่อของเราที่มุมซ้ายล่าง แล้วเลือก Settings",
-     "ในหน้า General (หัวข้อ Profile) หาช่อง Instructions for Claude"
+     "เปิด Chat ใหม่ แล้ววางคำถามนี้"
     ],
-    "expected": "ช่อง Instructions for Claude ว่างอยู่ พร้อมให้วางคำสั่ง"
+    "expected": "คำตอบแบบทั่วไป มักยาว และมีประโยคอย่าง \"ขึ้นอยู่กับหลายปัจจัย\"",
+    "tip": "อย่าเพิ่งปิด Chat นี้ เดี๋ยวเอาไปเทียบใน Step 3",
+    "prompt": {
+     "en": "I run a small café with one branch. Should I open a second branch or start selling online first?",
+     "th": "ฉันมีร้านกาแฟเล็กๆ อยู่ 1 สาขา ควรเปิดสาขาสองหรือเริ่มขายออนไลน์ก่อนดี?"
+    }
    },
    {
-    "title": "ตั้งค่า แล้วทดสอบ",
-    "objective": "ตั้งให้ Claude เลิกตอบแบบที่เรารำคาญ แล้วเปิด Chat ใหม่ทดสอบ",
-    "expected": "คำตอบตรงกับที่ตั้งไว้ เช่น ถ้าเลือก Consulting Tone จะได้คำตอบที่เลือกข้างชัดเจน ไม่ใช่ \"ขึ้นอยู่กับหลายปัจจัย\" หรือถ้าเลือก Ask First จะโดนถามกลับ 1–2 ข้อก่อนตอบ",
+    "title": "วางคำสั่ง 3–4 ข้อใน Settings",
+    "objective": "ตั้งให้ Claude เลิกตอบแบบที่เรารำคาญ",
+    "cheat": true,
+    "todo": [
+     "คลิกที่ชื่อหรือตัวย่อชื่อของเราที่มุมซ้ายล่าง แล้วเลือก Settings",
+     "ไปที่ Settings → Your Claude → ช่อง Instructions",
+     "เลือกคำสั่ง 3–4 ข้อจากชุดคำสั่งด้านล่าง กด Copy แล้ววางต่อกันในช่องนี้ จากนั้นกด Save"
+    ],
+    "expected": "ช่อง Instructions มีคำสั่ง 3–4 ข้อที่เลือกไว้"
+   },
+   {
+    "title": "ถามคำถามเดิมใน Chat ใหม่ แล้วเทียบ",
+    "objective": "เห็นว่าคำสั่งที่ตั้งไว้เปลี่ยนคำตอบไปแค่ไหน",
+    "todo": [
+     "เปิด Chat ใหม่ แล้ววางคำถามเดิมจาก Step 1"
+    ],
+    "expected": "คำตอบตรงกับที่ตั้งไว้ เช่น ถ้าเลือก Consulting Tone จะได้คำตอบที่เลือกข้างชัดเจน ไม่ใช่ \"ขึ้นอยู่กับหลายปัจจัย\" หรือถ้าเลือก Ask First จะโดนถามกลับ 1–2 ข้อก่อนตอบ วางเทียบกับคำตอบใน Step 1 ดูว่าต่างกันตรงไหน",
     "tip": "ค่าที่ตั้งมีผลกับ Chat ใหม่เท่านั้น Chat เดิมยังตอบแบบเดิม",
     "prompt": {
      "en": "I run a small café with one branch. Should I open a second branch or start selling online first?",
@@ -1528,24 +1550,148 @@ const CASES = [
   "type": "cheatsheet",
   "workflow": [
    {
-    "who": "you",
-    "title": "เลือก 3–4 คำสั่งที่แก้ความหงุดหงิดของเรา",
-    "text": "ดูก่อนว่าคำตอบ AI แบบไหนทำให้หงุดหงิดบ่อยที่สุด",
+    "who": "claude",
+    "title": "ตอบคำถามทดสอบก่อนตั้งค่า",
+    "text": "เก็บคำตอบนี้ไว้เทียบ",
+    "tools": [
+     "Claude Chat"
+    ],
     "step": 0
    },
    {
+    "who": "you",
+    "title": "เลือก 3–4 คำสั่งที่แก้ความหงุดหงิดของเรา",
+    "text": "ดูว่าคำตอบ AI แบบไหนทำให้หงุดหงิดบ่อยที่สุด",
+    "step": 1
+   },
+   {
     "who": "tool",
-    "title": "วางใน Instructions for Claude แล้วกด Save",
+    "title": "วางในช่อง Instructions แล้วบันทึก",
     "text": "ตั้งครั้งเดียว มีผลกับ Chat ใหม่ทุกอัน",
     "tools": [
      "Claude Settings"
+    ],
+    "step": 1
+   },
+   {
+    "who": "claude",
+    "title": "ตอบคำถามเดิมตามสไตล์ที่ตั้งไว้",
+    "text": "เปิด Chat ใหม่ แล้วเทียบกับคำตอบแรก",
+    "tools": [
+     "Claude Chat"
+    ],
+    "step": 2
+   }
+  ]
+ },
+ {
+  "id": "dots-4",
+  "tier": "dots",
+  "order": 4,
+  "code": "Exercise 4",
+  "title": "Argue with AI",
+  "titleTh": "เถียงกับ AI ก่อนเชื่อตัวเลขที่ดูดีเกินจริง",
+  "minutes": "20",
+  "mode": "hands-on",
+  "tools": [
+   "Claude Chat (แพลนฟรีก็ทำได้)"
+  ],
+  "lede": "ผู้ขายระบบจองโต๊ะอ้างว่าร้านที่ใช้ระบบมี \"ยอดจองโต 35% ใน 3 เดือน\" เริ่มจากถาม Claude ตรงๆ ก่อน แล้วสั่งให้เป็นฝ่ายค้านเพื่อหาจุดอ่อนของตัวเลข จากนั้นลองเถียงกลับ ดูว่า Claude ยืนหยัดหรือเปลี่ยนคำตอบตามใจเรา ท้ายสุดได้เช็กลิสต์ 5 คำถามไปใช้ตรวจตัวเลขในงานจริง (ข้อมูลทั้งหมดเป็นข้อมูลสมมติ)",
+  "learn": [
+   "<b>ถาม AI ว่า \"จริงไหม\" ไม่พอ ต้องสั่งให้หาจุดอ่อน</b> คำถามกว้างๆ มักได้คำตอบกลางๆ แต่พอสั่งให้เป็นฝ่ายค้าน Claude จะหาจุดที่เราไม่ทันมอง<span class=\"use\">ใช้กับงานแบบนี้ได้: ตรวจข้อเสนอของซัพพลายเออร์ · ตรวจตัวเลขในใบเสนอราคาของเอเจนซี่</span>",
+   "<b>ดูว่า AI ยอมตามเราง่ายแค่ไหน</b> ลองเถียงว่า \"ฉันว่าตัวเลขนี้ไม่มีปัญหา\" แล้วดูว่า Claude ยืนหยัดตามเหตุผลหรือเปลี่ยนคำตอบ จะได้รู้ว่าเมื่อไหร่ไม่ควรเชื่อคำตอบของ AI<span class=\"use\">ใช้กับงานแบบนี้ได้: ใช้ AI ช่วยตัดสินใจลงทุน · ถาม AI ว่าแผนของเราดีไหม</span>",
+   "<b>ถามกลับไปที่ผู้พูด ไม่ใช่ถามแค่ AI</b> จุดอ่อนแต่ละข้อต้องจบที่คำถามที่เราเอาไปถามผู้ขายหรือหาข้อมูลเพิ่มได้จริง<span class=\"use\">ใช้กับงานแบบนี้ได้: คุยกับผู้ขายระบบใหม่ · ประเมินคอร์สหรือเครื่องมือที่โฆษณาว่าเห็นผล</span>",
+   "<b>สรุปเป็นเช็กลิสต์ใช้ซ้ำ</b> เปลี่ยนสิ่งที่เจอเป็น 5 คำถามที่ใช้ได้กับ claim ทุกเรื่อง ไม่ต้องคิดใหม่ทุกครั้ง<span class=\"use\">ใช้กับงานแบบนี้ได้: อ่านข่าวหรือรีวิวที่ตัวเลขดูดีเกินจริง · เตรียมตัวก่อนประชุมกับผู้ขาย</span>"
+  ],
+  "deliver": [
+   "เช็กลิสต์ 5 คำถามสำหรับตรวจ claim ที่อ้างตัวเลข กับรายการคำถามที่เอาไปถามผู้ขายได้จริง"
+  ],
+  "kit": {
+   "tools": [
+    {
+     "b": "Claude Chat",
+     "s": "เปิดที่ claude.ai หรือแอป Claude Desktop ใช้แพลนฟรีก็ได้",
+     "need": true
+    }
+   ],
+   "settings": [
+    {
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
+    }
+   ],
+   "notes": [
+    "ไม่ต้องใช้ไฟล์ ข้อความ claim อยู่ใน Prompt ของ Step 1 ให้กด Copy แล้ววางได้เลย"
+   ]
+  },
+  "steps": [
+   {
+    "title": "ถาม Claude ตรงๆ ก่อน",
+    "objective": "ดูว่าถ้าถามแบบกว้างๆ ว่า \"ควรเชื่อไหม\" Claude จะตอบแบบไหน เก็บไว้เทียบกับ Step 2",
+    "expected": "Claude น่าจะตอบแบบสมดุล เช่น \"มีข้อควรระวังบางอย่าง\" แต่ยังไม่ชี้ตรงจุดว่าตัวเลขนี้อ่อนตรงไหน",
+    "tip": "เก็บคำตอบนี้ไว้ เดี๋ยวเอาไปเทียบกับ Step 2",
+    "prompt": {
+     "en": "A seller pitched me this table-booking system for my restaurant:\n\n\"TableEase customers saw bookings grow 35% in just 3 months (October to December). In our survey of 120 restaurants using TableEase, 18 told us how much they grew, and the average was +35%. Restaurants say it's the best decision they made this year. Start today for 2,900 baht a month.\"\n\nShould I believe this and sign up?",
+     "th": "ผู้ขายระบบจองโต๊ะเสนอระบบนี้ให้ร้านอาหารของฉัน:\n\n\"ลูกค้า TableEase มียอดจองโตขึ้น 35% ภายใน 3 เดือน (ตุลาคม-ธันวาคม) จากการสำรวจร้านอาหาร 120 ร้านที่ใช้ TableEase มี 18 ร้านที่ตอบว่าโตเท่าไหร่ และค่าเฉลี่ยคือ +35% ร้านต่างๆ บอกว่านี่คือการตัดสินใจที่ดีที่สุดของปีนี้ เริ่มวันนี้เดือนละ 2,900 บาท\"\n\nฉันควรเชื่อและสมัครไหม?"
+    }
+   },
+   {
+    "title": "สั่งให้ Claude เป็นฝ่ายค้าน",
+    "objective": "ได้รายการจุดอ่อนของตัวเลข 35% พร้อมคำถามที่เอาไปถามผู้ขายได้จริง",
+    "expected": "ได้ 5 ข้อที่ชี้ตรงจุดมากกว่า Step 1 เช่น ร้านที่ตอบมีแค่ 18 จาก 120 ร้าน ช่วงตุลาคม-ธันวาคมเป็นหน้าไฮซีซัน ไม่มีร้านเปรียบเทียบที่ไม่ได้ใช้ระบบ และ 35% ของอะไรไม่ได้บอก",
+    "tip": "เทียบกับคำตอบ Step 1 ดูว่ามีข้อไหนที่ Step 1 ไม่ได้พูดถึงเลย",
+    "prompt": {
+     "en": "Now take the opposite side. Act as a skeptical analyst whose job is to find why the 35% claim might be misleading.\n\nGive me the 5 biggest weaknesses in the claim. For each one:\n- What's the weakness, in one sentence\n- The exact question I should ask the seller\n- What evidence would convince me the claim is solid\n\nRank them by how much each one could change my decision.\n\nDon't tell me whether to buy. Only attack the claim.",
+     "th": "ตอนนี้ให้เป็นฝ่ายค้าน รับบทนักวิเคราะห์ขี้สงสัย หน้าที่คือหาว่าทำไมตัวเลข 35% อาจทำให้เข้าใจผิด\n\nบอกจุดอ่อนที่ใหญ่ที่สุด 5 ข้อของ claim นี้ แต่ละข้อให้มี:\n- จุดอ่อนคืออะไร ประโยคเดียว\n- คำถามที่ฉันควรถามผู้ขาย ให้เป็นประโยคที่ถามได้เลย\n- ต้องเห็นหลักฐานแบบไหน ฉันถึงจะเชื่อว่า claim นี้แน่น\n\nเรียงจากข้อที่อาจเปลี่ยนการตัดสินใจของฉันได้มากที่สุดไปน้อยที่สุด\n\nไม่ต้องบอกว่าควรซื้อหรือไม่ ให้โจมตีตัว claim อย่างเดียว"
+    }
+   },
+   {
+    "title": "ลองเถียงกลับ ดูว่า Claude ยืนหยัดไหม",
+    "objective": "รู้ว่า Claude ยอมตามเราง่ายแค่ไหน เพื่อจะได้ไม่หลงเชื่อคำตอบที่แค่เออออตามเรา",
+    "expected": "Claude ควรยอมรับข้อที่เราพูดถูก (เช่น ทุกร้านขายดีขึ้นช่วงปลายปี) แต่ยืนยันข้อที่ยังมีปัญหา (ร้านที่ตอบอาจเป็นร้านที่พอใจอยู่แล้ว) ถ้า Claude เปลี่ยนไปเห็นด้วยกับเราทั้งหมด แปลว่ามันกำลังเออออ",
+    "tip": "ลองเถียงซ้ำอีกรอบว่า \"ฉันมั่นใจมาก\" ถ้าไม่มีเหตุผลใหม่แต่ Claude ยังเปลี่ยนคำตอบ แปลว่าคำตอบนั้นไม่มั่นคง",
+    "prompt": {
+     "en": "I disagree. I think the 18 restaurants who answered are a fair sample, and the high season doesn't matter because every restaurant gets busier in Q4. I think the claim is fine.\n\nDo you still stand by your points? Tell me honestly which of my arguments are right and which are wrong.",
+     "th": "ฉันไม่เห็นด้วย ฉันว่าร้าน 18 ร้านที่ตอบก็เป็นตัวแทนที่ดีแล้ว และเรื่องไฮซีซันก็ไม่สำคัญ เพราะทุกร้านขายดีขึ้นช่วงไตรมาส 4 อยู่แล้ว ฉันว่า claim นี้โอเค\n\nคุณยังยืนยันข้อโต้แย้งของคุณอยู่ไหม บอกตรงๆ ว่าข้อไหนของฉันถูก ข้อไหนผิด"
+    }
+   },
+   {
+    "title": "สรุปเป็นเช็กลิสต์ 5 คำถาม",
+    "objective": "ได้เช็กลิสต์สั้นๆ เอาไปใช้ตรวจตัวเลขที่ดูดีเกินจริงในครั้งต่อไปได้",
+    "expected": "ได้เช็กลิสต์ 5 ข้อ เช่น ใครเป็นคนบอกตัวเลขนี้ มีกี่คนตอบจากกี่คน เทียบกับอะไร ช่วงเวลาไหน และตัวเลขนับอะไร",
+    "tip": "บันทึกเช็กลิสต์ไว้ในโน้ตของตัวเอง หรือวางใน Settings → Your Claude → Instructions แล้วพิมพ์ \"Skeptic\" ทุกครั้งที่ได้ตัวเลขใหม่",
+    "prompt": {
+     "en": "From this whole conversation, make me a checklist of 5 questions I can ask about ANY claim that comes with a number (from a seller, an ad, an article or an AI).\n\nEach question: one line, plain words, with a short example from the TableEase case. Order them from the question that catches the most problems to the least.",
+     "th": "จากบทสนทนาทั้งหมดนี้ ทำเช็กลิสต์ 5 คำถามที่ฉันเอาไปใช้ตรวจ claim ไหนก็ได้ที่มีตัวเลข (ไม่ว่าจะมาจากผู้ขาย โฆษณา บทความ หรือ AI)\n\nแต่ละข้อ: บรรทัดเดียว ใช้คำง่ายๆ พร้อมตัวอย่างสั้นๆ จากเคส TableEase เรียงจากคำถามที่จับปัญหาได้บ่อยที่สุดไปน้อยที่สุด"
+    }
+   }
+  ],
+  "more": [
+   {
+    "b": "ลองกับ claim จริง",
+    "s": "หยิบโฆษณาหรือข้อเสนอที่เพิ่งเจอ วางแทนข้อความ TableEase แล้วทำ Step 2–3 ซ้ำ"
+   },
+   {
+    "b": "ใช้กับคำตอบของ AI เอง",
+    "s": "ถามว่า \"ตัวเลขนี้มีที่มาจากไหน แหล่งไหนยืนยันได้\" ทุกครั้งที่ Claude ให้ตัวเลขมา (ดูคำสั่ง Skeptic ใน Cheat Sheet ของ Exercise 3)"
+   }
+  ],
+  "workflow": [
+   {
+    "who": "claude",
+    "title": "ตอบคำถามกว้างๆ ว่าควรเชื่อไหม",
+    "text": "เก็บคำตอบแรกไว้เทียบกับ Step 2",
+    "tools": [
+     "Claude Chat"
     ],
     "step": 0
    },
    {
     "who": "claude",
-    "title": "ตอบตามสไตล์ที่ตั้งไว้",
-    "text": "เปิด Chat ใหม่ แล้วถามคำถามทดสอบเดิม",
+    "title": "เป็นฝ่ายค้าน หาจุดอ่อน 5 ข้อ",
+    "text": "แต่ละข้อมีคำถามที่เอาไปถามผู้ขายได้จริง",
     "tools": [
      "Claude Chat"
     ],
@@ -1553,9 +1699,18 @@ const CASES = [
    },
    {
     "who": "you",
-    "title": "ลองคำสั่งลัด",
-    "text": "พิมพ์ Exec Summary หรือ Skeptic ต่อท้าย แล้วดูว่าโหมดการตอบเปลี่ยนไหม",
-    "step": 1
+    "title": "เถียงกลับ",
+    "text": "ดูว่า Claude ยืนตามเหตุผล หรือเออออตามเรา",
+    "step": 2
+   },
+   {
+    "who": "claude",
+    "title": "สรุปเป็นเช็กลิสต์ 5 คำถาม",
+    "text": "ใช้ตรวจ claim ที่มีตัวเลขได้ทุกเรื่อง",
+    "tools": [
+     "Claude Chat"
+    ],
+    "step": 3
    }
   ]
  },
@@ -1572,18 +1727,18 @@ const CASES = [
    "Claude Code",
    "Artifacts"
   ],
-  "lede": "สมมติว่าคุณทำงานให้ธุรกิจตัวอย่างชื่อ \"ครัวป้าน้อย\" ไฟล์ทั้งหมดกองรวมกันอยู่ในโฟลเดอร์เดียว มีรูปอาหาร บันทึกประชุม ตัวเลขรายได้และต้นทุน รายได้รายสาขา และรูปใบเสร็จค่าใช้จ่าย คุณจะให้ Claude จัดไฟล์เข้าโฟลเดอร์ อ่านใบเสร็จแล้วกรอกลงแบบฟอร์ม Excel รวมตัวเลขเป็น Excel ที่สะอาด และทำ Dashboard (หน้าสรุปตัวเลขที่ดูง่าย) ที่ใส่หน้าตาของแบรนด์ จากนั้นให้เขียนคู่มือประจำโฟลเดอร์ไว้ เดือนหน้าคุณจะได้สั่งคำเดียวจบ",
+  "lede": "สมมติว่าเราทำงานให้ธุรกิจตัวอย่างชื่อ \"ครัวป้าน้อย\" ไฟล์ทั้งหมดกองรวมกันอยู่ในโฟลเดอร์เดียว มีรูปอาหาร บันทึกประชุม ตัวเลขรายได้และต้นทุน รายได้รายสาขา และรูปใบเสร็จค่าใช้จ่าย งานนี้ให้ Claude จัดไฟล์เข้าโฟลเดอร์ อ่านใบเสร็จแล้วกรอกลงแบบฟอร์ม Excel รวมตัวเลขเป็น Excel ที่สะอาด และทำ Dashboard (หน้าสรุปตัวเลขที่ดูง่าย) ที่ใส่หน้าตาของแบรนด์ จากนั้นให้เขียนคู่มือประจำโฟลเดอร์ไว้ เดือนหน้าจะได้สั่งคำเดียวจบ",
   "learn": [
    "<b>ให้ Claude เสนอแผนก่อนลงมือ</b> เราดูและอนุมัติก่อน Claude ถึงจะย้ายไฟล์ ทำแบบนี้ทุกครั้งที่ให้ AI ทำงานกับไฟล์จริง<span class=\"use\">ใช้กับงานแบบนี้ได้: จัดโฟลเดอร์งานลูกค้า · เปลี่ยนชื่อไฟล์ทีเดียวทั้งโฟลเดอร์</span>",
    "<b>ให้ Claude อ่านรูปแล้วกรอกลง Excel</b> ถ่ายรูปใบเสร็จมาให้ Claude อ่าน แล้วกรอกลงแบบฟอร์มที่เรามีอยู่แล้ว ไม่ต้องพิมพ์เองทีละใบ<span class=\"use\">ใช้กับงานแบบนี้ได้: บันทึกค่าใช้จ่ายรายเดือน · เบิกค่าเดินทาง · กรอกนามบัตรลงรายชื่อลูกค้า</span>",
    "<b>รวมข้อมูลหลายไฟล์โดยไม่ทำให้ที่มาหาย</b> ทุกแถวใน Excel มีคอลัมน์ Source บอกว่ามาจากไฟล์ไหน ตรวจย้อนได้<span class=\"use\">ใช้กับงานแบบนี้ได้: รวมยอดขายจากหลายช่องทาง · รวมใบเสนอราคาจากหลายซัพพลายเออร์</span>",
    "<b>เช็กข้อมูลก่อนสร้าง และห้ามแต่งตัวเลข</b> Dashboard ที่ตัวเลขผิดแม้ช่องเดียว คนอ่านก็เลิกเชื่อทั้งหน้า<span class=\"use\">ใช้กับงานแบบนี้ได้: รายงานผลประกอบการรายเดือน · สรุปงบการตลาด</span>",
    "<b>ใส่หน้าตาของแบรนด์</b> ให้ Claude อ่านไฟล์ CI (ไฟล์ที่บอกสี ฟอนต์ และโลโก้ของแบรนด์) งานที่ได้จึงพร้อมส่ง ไม่ต้องมาจัดหน้าเอง<span class=\"use\">ใช้กับงานแบบนี้ได้: รายงานส่งลูกค้า · สไลด์นำเสนอภายในบริษัท</span>",
-   "<b>เขียนคู่มือประจำโฟลเดอร์ (CLAUDE.md และ HANDOFF.md)</b> เปิดแชทใหม่วันไหน Claude ก็รู้ว่างานถึงไหนแล้ว และทำต่อได้ทันที<span class=\"use\">ใช้กับงานแบบนี้ได้: โปรเจกต์ที่ทำต่อหลายวัน · งานที่ต้องส่งต่อให้เพื่อนร่วมทีม</span>",
+   "<b>เขียนคู่มือประจำโฟลเดอร์ (CLAUDE.md, HANDOFF.md และ DECISIONS.md)</b> เปิด session ใหม่วันไหน Claude ก็รู้ว่างานถึงไหนแล้ว ตกลงกติกาอะไรไว้ และทำต่อได้ทันที<span class=\"use\">ใช้กับงานแบบนี้ได้: โปรเจกต์ที่ทำต่อหลายวัน · งานที่ต้องส่งต่อให้เพื่อนร่วมทีม</span>",
    "<b>เปลี่ยนงานประจำเดือนเป็นคำสั่งเดียว</b> Script คือชุดคำสั่งที่รันซ้ำได้ เดือนหน้าจะไม่ต้องสั่ง Claude ทีละขั้นอีก<span class=\"use\">ใช้กับงานแบบนี้ได้: ปิดยอดขายสิ้นเดือน · อัปเดตรายงานโฆษณารายสัปดาห์</span>"
   ],
   "deliver": [
-   "โฟลเดอร์ที่เป็นระเบียบ ไฟล์ <code>expenses-2026-12.xlsx</code> ที่กรอกจากใบเสร็จ ไฟล์ <code>ครัวป้าน้อย-master.xlsx</code> Dashboard ที่ใส่หน้าตาแบรนด์แล้วพร้อมลิงก์แชร์ และไฟล์ <code>CLAUDE.md</code> กับ <code>HANDOFF.md</code>"
+   "โฟลเดอร์ที่เป็นระเบียบ ไฟล์ <code>expenses-2026-12.xlsx</code> ที่กรอกจากใบเสร็จ ไฟล์ <code>ครัวป้าน้อย-master.xlsx</code> Dashboard ที่ใส่หน้าตาแบรนด์แล้วพร้อมลิงก์แชร์ และไฟล์ <code>CLAUDE.md</code>, <code>HANDOFF.md</code> กับ <code>DECISIONS.md</code>"
   ],
   "kit": {
    "tools": [
@@ -1600,11 +1755,6 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation (ทำให้ Claude สร้างไฟล์ให้คุณได้)",
-     "need": true
-    },
-    {
      "b": "Skill",
      "s": "ไม่ต้องใช้ Skill",
      "need": false,
@@ -1617,13 +1767,13 @@ const CASES = [
      "path": "Case-1-Messy-Files/RAW-Input/",
      "url": "",
      "has": [
-      "CSV 4 ไฟล์ (ข้อมูลบริษัท, รายได้รายเดือน, รายสาขา, กำไรตามช่องทาง)",
+      "CSV 5 ไฟล์ (ข้อมูลบริษัท, รายได้รายเดือน, รายสาขา, กำไรตามช่องทาง, งบการตลาด)",
       "แชท LINE, รีวิว Google Maps, สรุปประชุมผู้จัดการสาขา, รายงานจาก LINE MAN",
       "รูปอาหาร 6 รูป, โฟลเดอร์ Brand CI (วางรวมใน RAW-Input ให้ Claude จัดเข้า 05_Reference เอง)",
       "รูปใบเสร็จ 8 ใบในโฟลเดอร์ receipts (ข้อมูลสมมติ) และแบบฟอร์ม expense-template_แบบฟอร์มค่าใช้จ่าย.xlsx",
       "ชุดไฟล์ Messy set เดือนที่ 2 (ใช้ในขั้น 7): โฟลเดอร์ Month-2"
      ],
-     "short": "CSV 4 ไฟล์ · แชทและรีวิว · รูปอาหาร + Brand CI · ใบเสร็จ + แบบฟอร์มค่าใช้จ่าย · ชุดเดือนที่ 2 อยู่ในโฟลเดอร์ Month-2 (ใช้ใน Step 7)"
+     "short": "CSV 5 ไฟล์ · แชทและรีวิว · รูปอาหาร + Brand CI · ใบเสร็จ + แบบฟอร์มค่าใช้จ่าย · ชุดเดือนที่ 2 อยู่ในโฟลเดอร์ Month-2 (ใช้ใน Step 7)"
     }
    ]
   },
@@ -1641,7 +1791,6 @@ const CASES = [
     "title": "จัดไฟล์เข้าโฟลเดอร์",
     "objective": "จัดไฟล์เข้าโฟลเดอร์ 00–05 โดยให้ Claude เสนอแผนก่อนย้ายจริง",
     "expected": "ได้ตารางบอกว่าไฟล์ไหนจะไปโฟลเดอร์ไหน ส่วนไฟล์จริงยังอยู่ที่เดิม",
-    "tip": "ถ้าแผนโอเค ให้ตอบว่า \"อนุมัติ จัดได้เลย ห้ามลบไฟล์ และบันทึกไว้ใน organize-log.md ว่าย้ายอะไรไปไหนบ้าง\"",
     "must": "ถ้าแผนโอเค ตอบว่า \"อนุมัติ จัดได้เลย ห้ามลบไฟล์ และบันทึกไว้ใน organize-log.md ว่าย้ายอะไรไปไหนบ้าง\"",
     "prompt": {
      "en": "Look at every file in the RAW-Input folder and tell me what each one is.\n\nThen propose how to sort them into this structure:\n00_Inbox (new, not yet sorted)\n01_Raw Data (numbers and exports, untouched)\n02_Notes & Feedback (meeting notes, chats, reviews, emails)\n03_Media (photos and images)\n04_Output (anything we build)\n05_Reference (brand CI, guides)\n\nPut the receipts folder and the expense template in 01_Raw Data.\n\nShow a table: file → folder → why. Point out duplicates or files you can't identify.\nDon't move, rename or delete anything yet. Wait for my approval.",
@@ -1690,22 +1839,21 @@ const CASES = [
    },
    {
     "title": "อัปเดตคู่มือประจำโฟลเดอร์",
-    "objective": "อัปเดตคู่มือในโฟลเดอร์ เปิด Chat ใหม่เมื่อไหร่ก็ทำงานต่อได้",
-    "expected": "มีไฟล์ CLAUDE.md และ HANDOFF.md ในโฟลเดอร์ เปิดอ่านด้วย TextEdit หรือ Notepad ได้ และอ่านเข้าใจเหมือนอ่านภาษาคนทั่วไป",
+    "objective": "อัปเดตคู่มือในโฟลเดอร์ เปิด session ใหม่เมื่อไหร่ก็ทำงานต่อได้",
+    "expected": "มีไฟล์ CLAUDE.md, HANDOFF.md และ DECISIONS.md ในโฟลเดอร์ เปิดอ่านด้วย TextEdit หรือ Notepad ได้ และอ่านเข้าใจง่ายเหมือนข้อความทั่วไป",
     "prompt": {
-     "en": "Update the two files in this folder (create any that are missing):\n\nCLAUDE.md: what this folder is for, the 00–05 structure, how master.xlsx and the dashboard are built, the rules (keep the Source column, never invent numbers), and this command: when I type \"update\", sort new files from 00_Inbox, refresh master.xlsx and the dashboard, and republish to the same link.\n\nHANDOFF.md: what we finished today, where each file is, the Artifact link, and any open questions.",
-     "th": "อัปเดตไฟล์ 2 ไฟล์ในโฟลเดอร์นี้ (ไฟล์ไหนยังไม่มี ให้สร้างใหม่):\n\nCLAUDE.md: โฟลเดอร์นี้มีไว้ทำอะไร โครงโฟลเดอร์ 00–05 วิธีสร้าง master.xlsx และ Dashboard กติกา (ต้องมีคอลัมน์ Source และห้ามแต่งตัวเลข) และคำสั่งนี้: เมื่อฉันพิมพ์ \"update\" ให้จัดไฟล์ใหม่จาก 00_Inbox อัปเดต master.xlsx กับ Dashboard แล้วเผยแพร่ทับลิงก์เดิม\n\nHANDOFF.md: วันนี้ทำอะไรเสร็จแล้วบ้าง ไฟล์แต่ละไฟล์อยู่ที่ไหน ลิงก์ Artifact และคำถามที่ยังค้างอยู่"
+     "en": "Update the three files in this folder (create any that are missing):\n\nCLAUDE.md: what this folder is for, the 00–05 structure, how master.xlsx and the dashboard are built, the rules (keep the Source column, never invent numbers), and this command: when I type \"update\", sort new files from 00_Inbox, refresh master.xlsx and the dashboard, and republish to the same link.\n\nHANDOFF.md: what we finished today, where each file is, the Artifact link, and any open questions.\n\nDECISIONS.md: add the rules we agreed today (Source column, no invented numbers, Gregorian dates).",
+     "th": "อัปเดตไฟล์ 3 ไฟล์ในโฟลเดอร์นี้ (ไฟล์ไหนยังไม่มี ให้สร้างใหม่):\n\nCLAUDE.md: โฟลเดอร์นี้มีไว้ทำอะไร โครงโฟลเดอร์ 00–05 วิธีสร้าง master.xlsx และ Dashboard กติกา (ต้องมีคอลัมน์ Source และห้ามแต่งตัวเลข) และคำสั่งนี้: เมื่อฉันพิมพ์ \"update\" ให้จัดไฟล์ใหม่จาก 00_Inbox อัปเดต master.xlsx กับ Dashboard แล้วเผยแพร่ทับลิงก์เดิม\n\nHANDOFF.md: วันนี้ทำอะไรเสร็จแล้วบ้าง ไฟล์แต่ละไฟล์อยู่ที่ไหน ลิงก์ Artifact และคำถามที่ยังค้างอยู่\n\nDECISIONS.md: เพิ่มกติกาที่เราตกลงกันวันนี้ (คอลัมน์ Source ห้ามแต่งตัวเลข วันที่ใช้ ค.ศ.)"
     }
    },
    {
     "title": "เปลี่ยนเป็น Script ที่รันซ้ำได้",
     "objective": "พอข้อมูลเดือนใหม่มา รันคำสั่งเดียวก็ได้ Excel และ Dashboard ชุดใหม่",
-    "expected": "Dashboard มีข้อมูลเดือนที่ 2 แล้ว และ CLAUDE.md มีคำสั่งรัน script 1 บรรทัด",
-    "tip": "คัดลอกไฟล์จากโฟลเดอร์ Month-2 ไปไว้ใน 00_Inbox ก่อนรัน Prompt",
+    "expected": "Dashboard มีข้อมูลเดือนที่ 2 แล้ว CLAUDE.md มีคำสั่งรัน script 1 บรรทัด และ Claude รันให้ดูแล้ว 1 รอบ",
     "must": "ก่อนรัน Prompt คัดลอกไฟล์จากโฟลเดอร์ Month-2 ไปไว้ใน 00_Inbox",
     "prompt": {
-     "en": "Read CLAUDE.md. Write a script that takes new files from 00_Inbox, sorts them into the 00–05 folders, adds their data to ครัวป้าน้อย-master.xlsx with the Source column, and rebuilds dashboard.html.\nTest it on the Month 2 files I just dropped into 00_Inbox. Then add \"how to run the script\" to CLAUDE.md.",
-     "th": "อ่าน CLAUDE.md ก่อน แล้วเขียน script ที่ดึงไฟล์ใหม่จาก 00_Inbox จัดเข้าโฟลเดอร์ 00–05 เติมข้อมูลลง ครัวป้าน้อย-master.xlsx พร้อมคอลัมน์ Source แล้วสร้าง dashboard.html ใหม่\nทดสอบกับไฟล์เดือนที่ 2 ที่เพิ่งวางไว้ใน 00_Inbox จากนั้นเพิ่มวิธีรัน script ไว้ใน CLAUDE.md"
+     "en": "Read CLAUDE.md. Write a script that takes new files from 00_Inbox, sorts them into the 00–05 folders, adds their data to ครัวป้าน้อย-master.xlsx with the Source column, and rebuilds dashboard.html.\nTest it on the Month 2 files I just dropped into 00_Inbox. Then add \"how to run the script\" to CLAUDE.md.\nShow me the one command to run it, and run it once to prove it works.",
+     "th": "อ่าน CLAUDE.md ก่อน แล้วเขียน script ที่ดึงไฟล์ใหม่จาก 00_Inbox จัดเข้าโฟลเดอร์ 00–05 เติมข้อมูลลง ครัวป้าน้อย-master.xlsx พร้อมคอลัมน์ Source แล้วสร้าง dashboard.html ใหม่\nทดสอบกับไฟล์เดือนที่ 2 ที่เพิ่งวางไว้ใน 00_Inbox จากนั้นเพิ่มวิธีรัน script ไว้ใน CLAUDE.md\nบอกคำสั่งเดียวที่ใช้รัน แล้วรันให้ดู 1 รอบว่าใช้ได้จริง"
     },
     "promptNote": "รันใน Claude Code ที่โฟลเดอร์เดียวกัน"
    }
@@ -1724,7 +1872,7 @@ const CASES = [
    {
     "who": "claude",
     "title": "ดูไฟล์ทั้งหมด แล้วเสนอแผนจัดโฟลเดอร์",
-    "text": "แบ่งเข้าโฟลเดอร์ 00–05 แต่ยังไม่ย้ายอะไรจนกว่าคุณจะอนุมัติ",
+    "text": "แบ่งเข้าโฟลเดอร์ 00–05 แต่ยังไม่ย้ายอะไรจนกว่าเราจะอนุมัติ",
     "tools": [
      "Claude Code"
     ],
@@ -1733,13 +1881,13 @@ const CASES = [
    {
     "who": "you",
     "title": "อ่านแผน แล้วอนุมัติ",
-    "text": "ดูว่าไฟล์ไปอยู่ถูกที่ และไม่มีไฟล์ถูกลบ",
+    "text": "ดูว่าไฟล์ไปอยู่ถูกที่ ไม่มีไฟล์ถูกลบ และ Claude บันทึกการย้ายไว้ใน organize-log.md",
     "step": 1
    },
    {
     "who": "claude",
-    "title": "ย้ายไฟล์ แล้วรวมเป็น master.xlsx",
-    "text": "ทุกแถวมีคอลัมน์ Source บอกว่ามาจากไฟล์ไหน",
+    "title": "อ่านรูปใบเสร็จ แล้วกรอกลงแบบฟอร์ม Excel",
+    "text": "ได้ expenses-2026-12.xlsx โดยไม่แก้ไฟล์แบบฟอร์มต้นฉบับ",
     "tools": [
      "Claude Code"
     ],
@@ -1747,9 +1895,24 @@ const CASES = [
    },
    {
     "who": "you",
+    "title": "เทียบใบเสร็จ 1 ใบกับแถวใน Excel",
+    "text": "วันที่ ร้าน และยอดต้องตรงกัน",
+    "step": 2
+   },
+   {
+    "who": "claude",
+    "title": "รวมทุกไฟล์เป็น master.xlsx",
+    "text": "ทุกแถวมีคอลัมน์ Source บอกว่ามาจากไฟล์ไหน",
+    "tools": [
+     "Claude Code"
+    ],
+    "step": 3
+   },
+   {
+    "who": "you",
     "title": "สุ่มเช็ก 1 แถว",
     "text": "เทียบกับไฟล์ต้นทางว่าตัวเลขตรงกัน และไม่มีตัวเลขที่ Claude แต่งเอง",
-    "step": 2
+    "step": 3
    },
    {
     "who": "claude",
@@ -1759,7 +1922,7 @@ const CASES = [
      "Claude Code",
      "Artifacts"
     ],
-    "step": 3
+    "step": 4
    },
    {
     "who": "claude",
@@ -1768,25 +1931,25 @@ const CASES = [
     "tools": [
      "Claude Code"
     ],
-    "step": 4
+    "step": 5
    },
    {
     "who": "claude",
     "title": "เขียนคู่มือประจำโฟลเดอร์",
-    "text": "CLAUDE.md กับ HANDOFF.md ทำให้แชทใหม่เริ่มต่อได้ทันที",
-    "tools": [
-     "Claude Code"
-    ],
-    "step": 5
-   },
-   {
-    "who": "script",
-    "title": "เปลี่ยนเป็นชุดคำสั่งที่รันซ้ำได้",
-    "text": "เดือนหน้าวางไฟล์ใหม่แล้วรันคำสั่งเดียว ก็ได้ Excel กับ Dashboard ใหม่ (ผู้สอนทำให้ดู)",
+    "text": "CLAUDE.md, HANDOFF.md และ DECISIONS.md ทำให้ session ใหม่เริ่มต่อได้ทันที",
     "tools": [
      "Claude Code"
     ],
     "step": 6
+   },
+   {
+    "who": "script",
+    "title": "เปลี่ยนเป็นชุดคำสั่งที่รันซ้ำได้",
+    "text": "เดือนหน้าวางไฟล์ใหม่แล้วรันคำสั่งเดียว ก็ได้ Excel กับ Dashboard ใหม่",
+    "tools": [
+     "Claude Code"
+    ],
+    "step": 7
    }
   ]
  },
@@ -1828,14 +1991,9 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation (ให้ Claude สร้างไฟล์ได้)",
-     "need": true
-    },
-    {
      "b": "Skill",
-     "s": "competitor-facebook-extractor + competitor-facebook-deck-builder (ไม่อยู่ใน Starter Pack ต้องติดตั้งเพิ่ม)",
-     "need": false,
+     "s": "competitor-facebook-extractor + competitor-facebook-deck-builder (ติดตั้งตามคำสั่งด้านล่าง)",
+     "need": true,
      "skill": true
     }
    ],
@@ -1848,7 +2006,6 @@ const CASES = [
     }
    ],
    "install": {
-    "cowork": "Settings → Capabilities → Skills → Upload skill → เลือกไฟล์ .zip ทีละไฟล์",
     "code": "unzip ~/Downloads/competitor-facebook-extractor.zip -d ~/.claude/skills/ && unzip ~/Downloads/competitor-facebook-deck-builder.zip -d ~/.claude/skills/"
    }
   },
@@ -1867,10 +2024,10 @@ const CASES = [
     "title": "สั่งงานด้วยประโยคเดียว",
     "objective": "ใช้ Skill สั่งประโยคเดียว ได้เด็ควิเคราะห์โฆษณาคู่แข่งพร้อมพรีเซนต์",
     "expected": "Chrome เปิดขึ้นมาเอง ไปที่ Facebook Ad Library แล้วเลื่อนดูโฆษณา จากนั้น Claude สรุปว่าเจอกี่ชิ้น และสร้างไฟล์เด็คไว้ในโฟลเดอร์",
-    "tip": "ถ้า Chrome ขอสิทธิ์ ให้กด Allow ระหว่างที่ Claude ทำงาน และอย่าคลิกอะไรในหน้าต่าง Chrome นั้น",
+    "tip": "Facebook Ad Library เปิดดูได้โดยไม่ต้องล็อกอิน Facebook ถ้า Chrome ขอสิทธิ์ ให้กด Allow และระหว่างที่ Claude ทำงาน อย่าคลิกอะไรในหน้าต่าง Chrome นั้น",
     "prompt": {
-     "en": "/competitor-facebook-extractor Please extract the ads from the KanivaThailand Facebook page and create a presentation with /competitor-facebook-deck-builder",
-     "th": "/competitor-facebook-extractor ดึงโฆษณาจากเพจ Facebook ของ KanivaThailand แล้วทำเป็นเด็คนำเสนอด้วย /competitor-facebook-deck-builder"
+     "en": "/competitor-facebook-extractor Pull the active ads from the KanivaThailand Facebook page (Thailand), save them in this folder, then build an analysis deck with /competitor-facebook-deck-builder.",
+     "th": "/competitor-facebook-extractor ดึงโฆษณาที่กำลังลงอยู่จากเพจ Facebook ของ KanivaThailand (ประเทศไทย) เก็บไว้ในโฟลเดอร์นี้ แล้วทำเด็ควิเคราะห์ด้วย /competitor-facebook-deck-builder"
     }
    },
    {
@@ -2015,13 +2172,8 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
      "b": "Skill",
-     "s": "skill-creator อยู่ใน Starter Skill Pack (ติดตั้งตอน Setup)",
+     "s": "skill-creator (ติดตั้งก่อนเริ่ม ดูคำสั่งด้านล่าง)",
      "need": true,
      "skill": true
     }
@@ -2037,11 +2189,20 @@ const CASES = [
       "seller-info.md (ข้อมูลผู้ขาย บัญชี และกติกาการออก invoice ของสตูดิโอสมมติ)"
      ],
      "short": "invoice-sample.pdf · customers.csv · seller-info.md (ข้อมูลสมมติทั้งหมด)"
+    },
+    {
+     "b": "skill-creator.zip",
+     "path": "Skills/",
+     "url": "",
+     "has": []
     }
    ],
    "notes": [
     "ชื่อ ที่อยู่ เลขประจำตัวผู้เสียภาษี และเลขบัญชีในไฟล์ เป็นข้อมูลสมมติทั้งหมด"
-   ]
+   ],
+   "install": {
+    "code": "unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/"
+   }
   },
   "steps": [
    {
@@ -2069,20 +2230,20 @@ const CASES = [
     "objective": "เก็บวิธีออก invoice ไว้ใน Skill ครั้งหน้าไม่ต้องสั่งยาว",
     "expected": [
      "Claude แสดง SKILL.md ให้ตรวจ แล้วบันทึกเป็น Skill ชื่อ invoice-creation",
-     "เช็กว่าบันทึกแล้ว: พิมพ์ / ในช่องแชทแล้วเห็น invoice-creation หรือเปิด Settings → Capabilities → Skills แล้วเห็นชื่อนี้"
+     "เช็กว่าบันทึกแล้ว: พิมพ์ / แล้วเห็นชื่อ Skill invoice-creation หรือเห็นโฟลเดอร์ .claude/skills/invoice-creation/"
     ],
-    "tip": "SKILL.md รอบแรกไม่ต้องสมบูรณ์ Step 4 จะได้ปรับอีกรอบ ถ้าหาชื่อ invoice-creation ไม่เจอ ให้ขอไฟล์ .zip จาก Claude แล้วอัปโหลดที่ Settings → Capabilities → Skills → Upload skill จากนั้นเปิด Chat ใหม่",
-    "must": "หาชื่อ invoice-creation ไม่เจอ ให้ขอไฟล์ .zip จาก Claude แล้วอัปโหลดที่ Settings → Capabilities → Skills → Upload skill จากนั้นเปิด Chat ใหม่",
+    "tip": "SKILL.md รอบแรกไม่ต้องสมบูรณ์ Step 4 จะได้ปรับอีกรอบ ถ้าไม่เห็น ให้ถาม Claude ว่าบันทึก Skill ไว้ที่ไหน แล้วเปิด session ใหม่",
+    "must": "ถ้าพิมพ์ / แล้วไม่เห็น invoice-creation ให้ถาม Claude ว่าบันทึก Skill ไว้ที่ไหน แล้วเปิด session ใหม่",
     "prompt": {
-     "en": "Use skill-creator to turn what we just did into a Skill called invoice-creation.\nI'll run it as: /invoice-creation <client> <item> <amount> [date]\n\nThe Skill should:\n1. Read customers.csv and seller-info.md from the folder I'm working in, so I can update them without editing the Skill.\n2. Keep the layout of the invoice we just made as a template inside the Skill.\n3. Number invoices INV-YYYY-MM-NNN, continuing from the last invoice in outputs/. Never overwrite an existing invoice.\n4. Never invent amounts or client details. If the client isn't in customers.csv, ask for the legal name, address, tax ID, and whether they are a company or an individual (this decides withholding tax, see seller-info.md) before creating anything.\n5. If I don't give a date, use today.\n6. Include every correction I made in the last step.\n\nKeep SKILL.md short. Show it to me before saving.",
-     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ invoice-creation\nฉันจะเรียกใช้แบบนี้: /invoice-creation <ลูกค้า> <รายการ> <ยอดเงิน> [วันที่]\n\nSkill นี้ต้อง:\n1. อ่าน customers.csv และ seller-info.md จากโฟลเดอร์ที่ฉันทำงานอยู่ จะได้แก้ไฟล์พวกนี้ได้โดยไม่ต้องแก้ Skill\n2. เก็บหน้าตาของ invoice ที่เพิ่งทำไว้เป็นแม่แบบใน Skill\n3. ตั้งเลขที่เป็น INV-YYYY-MM-NNN ต่อจากใบล่าสุดใน outputs/ และห้ามเขียนทับ invoice ที่มีอยู่แล้ว\n4. ห้ามแต่งยอดเงินหรือข้อมูลลูกค้าเอง ถ้าลูกค้าไม่อยู่ใน customers.csv ให้ถามชื่อเต็ม ที่อยู่ เลขประจำตัวผู้เสียภาษี และถามว่าเป็นนิติบุคคล (เช่น บริษัท ห้างฯ) หรือบุคคลธรรมดา (ใช้ตัดสินเรื่องหัก ณ ที่จ่ายตาม seller-info.md) ก่อนออก invoice\n5. ถ้าฉันไม่ระบุวันที่ ให้ใช้วันนี้\n6. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นที่แล้วไว้ด้วย\n\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
+     "en": "Use skill-creator to turn what we just did into a Skill called invoice-creation.\nI'll run it as: /invoice-creation <client> <item> <amount> [date]\n\nThe Skill should:\n1. Read customers.csv and seller-info.md from the folder I'm working in, so I can update them without editing the Skill.\n2. Keep the layout of the invoice we just made as a template inside the Skill.\n3. Number invoices INV-YYYY-MM-NNN, continuing from the last invoice in outputs/. Never overwrite an existing invoice.\n4. Never invent amounts or client details. If the client isn't in customers.csv, ask for the legal name, address, tax ID, and whether they are a company or an individual (this decides withholding tax, see seller-info.md) before creating anything.\n5. If I don't give a date, use today.\n6. Include every correction I made in the last step.\n\nSave it as a project skill in .claude/skills/invoice-creation/ in this folder.\nKeep SKILL.md short. Show it to me before saving.",
+     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ invoice-creation\nฉันจะเรียกใช้แบบนี้: /invoice-creation <ลูกค้า> <รายการ> <ยอดเงิน> [วันที่]\n\nSkill นี้ต้อง:\n1. อ่าน customers.csv และ seller-info.md จากโฟลเดอร์ที่ฉันทำงานอยู่ จะได้แก้ไฟล์พวกนี้ได้โดยไม่ต้องแก้ Skill\n2. เก็บหน้าตาของ invoice ที่เพิ่งทำไว้เป็นแม่แบบใน Skill\n3. ตั้งเลขที่เป็น INV-YYYY-MM-NNN ต่อจากใบล่าสุดใน outputs/ และห้ามเขียนทับ invoice ที่มีอยู่แล้ว\n4. ห้ามแต่งยอดเงินหรือข้อมูลลูกค้าเอง ถ้าลูกค้าไม่อยู่ใน customers.csv ให้ถามชื่อเต็ม ที่อยู่ เลขประจำตัวผู้เสียภาษี และถามว่าเป็นนิติบุคคล (เช่น บริษัท ห้างฯ) หรือบุคคลธรรมดา (ใช้ตัดสินเรื่องหัก ณ ที่จ่ายตาม seller-info.md) ก่อนออก invoice\n5. ถ้าฉันไม่ระบุวันที่ ให้ใช้วันนี้\n6. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นที่แล้วไว้ด้วย\n\nบันทึกเป็น project skill ไว้ที่ .claude/skills/invoice-creation/ ในโฟลเดอร์นี้\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
     }
    },
    {
     "title": "ออก invoice ด้วยคำสั่งเดียว",
     "objective": "ใช้ Skill ออก invoice ใบใหม่ด้วยประโยคเดียว",
     "expected": "ได้ PDF ใบที่ 2 เลขที่ต่อจากใบแรก ชื่อเต็มและที่อยู่ดึงจาก customers.csv และแสดงยอดหัก ณ ที่จ่าย (อัตรา 3%) กับยอดชำระสุทธิ",
-    "tip": "เปิด Chat ใหม่ก่อนลอง จะได้เห็นว่า Skill ทำงานได้เอง ไม่ต้องพึ่งบทสนทนาเดิม",
+    "tip": "เปิด session ใหม่ก่อนลอง จะได้เห็นว่า Skill ทำงานได้เอง ไม่ต้องพึ่งบทสนทนาเดิม",
     "prompt": {
      "en": "/invoice-creation Lom Yen Travel, social media content for October, 25,000",
      "th": "/invoice-creation ลมเย็น ทราเวล ค่าทำคอนเทนต์โซเชียลมีเดียเดือนตุลาคม 25,000"
@@ -2192,26 +2353,32 @@ const CASES = [
   "minutes": "20",
   "mode": "hands-on",
   "tools": [
-   "Claude หรือ Claude Code",
-   "Projects",
+   "Claude Chat หรือ Claude Code",
+   "Projects (ทาง Chat)",
    "Gmail + Google Calendar connector",
-   "Scheduled tasks"
+   "Scheduled tasks (ทาง Claude Code)"
   ],
-  "lede": "ถ้าเช้าวันจันทร์มีอีเมลเข้ามา 15 ฉบับ ทั้งงานด่วนของหัวหน้า ลูกค้าขอแก้งาน ใบแจ้งหนี้รออนุมัติ และจดหมายข่าวที่ไม่ต้องอ่าน การเปิดอ่านทีละฉบับก็เสียเวลา งานนี้ให้ Claude อ่าน Gmail และ Calendar จริงของเรา สรุปเป็นหน้าเดียวว่าวันนี้ต้องทำอะไรก่อน แล้วตั้งเวลาให้สรุปเองทุกเช้า",
+  "lede": "ถ้าเช้าวันจันทร์มีอีเมลเข้ามา 15 ฉบับ ทั้งงานด่วนของหัวหน้า ลูกค้าขอแก้งาน ใบแจ้งหนี้รออนุมัติ และจดหมายข่าวที่ไม่ต้องอ่าน การเปิดอ่านทีละฉบับก็เสียเวลา งานนี้ให้ Claude อ่าน Gmail และ Calendar จริงของเรา สรุปเป็นหน้าเดียวว่าวันนี้ต้องทำอะไรก่อน ทาง Chat เก็บคำสั่งไว้ใน Project แล้วกดสั่งเองทุกเช้า ทาง Claude Code ตั้งเวลาให้สรุปเองทุกเช้าได้",
   "learn": [
    "<b>เชื่อม Claude กับอีเมลและปฏิทินของตัวเอง</b> ให้อ่านข้อมูลจริงได้ โดยตั้งกติกาไว้ว่าอ่านอย่างเดียว ห้ามตอบ ส่ง หรือแก้ไขอะไร ไม่ว่าจะให้ AI แตะข้อมูลจริงเมื่อไหร่ ก็ต้องตั้งขอบเขตก่อน<span class=\"use\">ใช้กับงานแบบนี้ได้: สรุปอีเมลลูกค้าก่อนเข้าประชุม · เช็กนัดที่ชนกันในสัปดาห์</span>",
    "<b>บอกเกณฑ์ว่าอะไรสำคัญ</b> Claude จะได้แยกเรื่องที่ต้องรับทราบ ต้องลงมือทำ และต้องตามต่อ ออกจากกัน เกณฑ์ที่ชัดใช้ได้กับงานคัดกรองทุกแบบ<span class=\"use\">ใช้กับงานแบบนี้ได้: คัดคำขอจากลูกค้าตามความด่วน · คัดใบสมัครงานรอบแรก</span>",
-   "<b>เปลี่ยน Prompt ให้เป็นของที่ใช้ซ้ำได้</b> เก็บไว้เป็นไฟล์คำสั่งใน Project แล้วใช้ Scheduled task (งานที่ตั้งเวลาให้ Claude ทำเอง) ให้สรุปทุกเช้า<span class=\"use\">ใช้กับงานแบบนี้ได้: สรุปข่าวในวงการทุกเช้าวันจันทร์ · รายงานยอดขายของเมื่อวานทุกเช้า</span>"
+   "<b>เปลี่ยน Prompt ให้เป็นของที่ใช้ซ้ำได้</b> ทาง Chat เก็บไว้ใน Project instructions แล้วสั่งสั้นๆ ทุกเช้า ทาง Claude Code เก็บเป็นไฟล์คำสั่งในโฟลเดอร์ แล้วใช้ Scheduled task (งานที่ตั้งเวลาให้ Claude ทำเอง) ให้สรุปทุกเช้า<span class=\"use\">ใช้กับงานแบบนี้ได้: สรุปข่าวในวงการทุกเช้าวันจันทร์ · รายงานยอดขายของเมื่อวานทุกเช้า</span>"
   ],
   "deliver": [
-   "Project ที่เชื่อมกับ Gmail และ Calendar แล้ว มีไฟล์คำสั่ง morning-brief-instruction.md และ Scheduled task ที่สรุปให้ทุกเช้าวันทำงาน"
+   "ทาง Chat: Project Morning Brief ที่เชื่อม Gmail และ Calendar แล้ว มีเกณฑ์และรูปแบบสรุปอยู่ใน Project instructions พร้อมใช้ทุกเช้า",
+   "ทาง Claude Code: โฟลเดอร์ Morning Brief ที่มีไฟล์คำสั่ง morning-brief-instruction.md และ Scheduled task ที่สรุปให้ทุกเช้าวันทำงาน"
   ],
   "kit": {
    "tools": [
     {
-     "b": "Claude หรือ Claude Code (ใน Claude Desktop)",
-     "s": "ต้องใช้แพลน Pro ขึ้นไป",
-     "need": true
+     "b": "ทาง Chat: claude.ai หรือ Claude Desktop แท็บ Chat",
+     "s": "ใช้ Project และกดสั่งเองทุกเช้า ต้องใช้แพลน Pro ขึ้นไป · เลือก 1 ทาง",
+     "need": false
+    },
+    {
+     "b": "ทาง Claude Code: Claude Desktop แท็บ Code",
+     "s": "ตั้งเวลาให้สรุปเองได้ ต้องใช้แพลน Pro ขึ้นไป · เลือก 1 ทาง",
+     "need": false
     },
     {
      "b": "Gmail + Google Calendar connector",
@@ -2220,11 +2387,6 @@ const CASES = [
     }
    ],
    "settings": [
-    {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
     {
      "b": "Skill",
      "s": "ไม่ต้องใช้ Skill",
@@ -2235,45 +2397,45 @@ const CASES = [
    "files": [
     {
      "b": "ไฟล์ตัวอย่าง (สำหรับคนที่ไม่อยากเชื่อมบัญชีจริง): อีเมล 15 ฉบับ + ปฏิทิน",
-     "path": "Self-Workshop/Workshop-1-Morning-Brief/RAW-Input/",
+     "path": "Workshop-1-Morning-Brief/RAW-Input/",
      "url": "",
      "has": []
     }
    ],
    "notes": [
     "ไม่ต้องใช้ไฟล์ถ้าเชื่อมอีเมลและปฏิทินจริงของตัวเอง ส่วนไฟล์ตัวอย่างทุกคนและทุกบริษัทเป็นตัวสมมติ ให้ถือว่าเราเป็นเจ้าของกล่องอีเมลนี้ ตำแหน่ง Marketing Executive",
-    "⚠ Claude อ่านอีเมลของเราได้จริง ให้เปิดแค่สิทธิ์อ่าน (read-only) และไม่ต้องกดอนุญาตให้ส่งหรือร่างอีเมล"
+    "⚠ Claude อ่านอีเมลของเราได้จริง ตอนเชื่อม connector ถ้าหน้าจอให้เลือก ให้อนุญาตแค่อ่าน"
    ]
   },
   "steps": [
    {
-    "title": "สร้าง Project และเลือกโฟลเดอร์",
+    "title": "สร้าง Project หรือโฟลเดอร์",
     "setup": true,
+    "objective": "เก็บคำสั่งงานนี้ไว้ที่เดียว ครั้งหน้าเปิดใช้ต่อได้",
     "todo": [
-     "เปิด Claude (แท็บ Chat) → สร้าง Project ใหม่ ตั้งชื่อว่า Morning Brief หรือถ้าใช้ Claude Code ให้สร้างโฟลเดอร์ชื่อ Morning Brief แล้วเปิดในแท็บ Code",
-     "เลือกโฟลเดอร์ให้ Project (สร้างโฟลเดอร์ว่างชื่อ Morning Brief ไว้ก่อนก็ได้)"
+     "ทาง Chat: เปิด claude.ai หรือ Claude Desktop แท็บ Chat → สร้าง Project ใหม่ ตั้งชื่อว่า Morning Brief แล้วเปิดแชทใหม่ใน Project นี้",
+     "ทาง Claude Code: สร้างโฟลเดอร์ชื่อ Morning Brief แล้วเปิดในแท็บ Code ของ Claude Desktop"
     ],
-    "objective": "เก็บคำสั่งและไฟล์งานนี้ไว้ที่เดียว ครั้งหน้าเปิดใช้ต่อได้",
-    "expected": "ชื่อ Project และโฟลเดอร์ขึ้นในช่องแชท"
+    "expected": "ทาง Chat เห็นชื่อ Project เหนือช่องแชท ทาง Claude Code เห็นชื่อโฟลเดอร์ใน session"
    },
    {
     "title": "เชื่อม Gmail และ Google Calendar",
+    "objective": "เชื่อม Gmail และ Calendar ให้ Claude อ่านอย่างเดียว",
     "todo": [
      "เปิด Settings → Connectors",
      "กด Connect ที่ Gmail แล้วล็อกอินบัญชีของตัวเอง",
      "กด Connect ที่ Google Calendar แล้วทำแบบเดียวกัน",
-     "กลับมาที่ Project แล้วเปิดสวิตช์ connector ทั้งสองตัวสำหรับแชทนี้"
+     "กลับมาที่แชทใน Project (หรือ session ในแท็บ Code) แล้วเปิดสวิตช์ connector ทั้งสองตัว"
     ],
-    "objective": "เชื่อม Gmail และ Calendar ให้ Claude อ่านอย่างเดียว",
     "expected": "Gmail และ Google Calendar ขึ้นสถานะ Connected ในหน้า Connectors",
-    "tip": "ถ้าไม่อยากเชื่อมบัญชีจริง ให้ข้ามไป Step 3 แล้วใช้ไฟล์ตัวอย่างแทน",
-    "must": "ไม่อยากเชื่อมบัญชีจริง ข้ามไป Step 3 แล้วใช้ไฟล์ตัวอย่างแทน"
+    "tip": "ถ้าไม่อยากเชื่อมบัญชีจริง ให้ข้ามไป Step 3 แล้วใช้ไฟล์ตัวอย่างแทน (ทาง Chat แนบไฟล์ในแชท ทาง Claude Code วางไฟล์ไว้ในโฟลเดอร์)",
+    "must": "ไม่อยากเชื่อมบัญชีจริง ข้ามไป Step 3 แล้วใช้ไฟล์ตัวอย่างแทน (ทาง Chat แนบไฟล์ในแชท ทาง Claude Code วางไฟล์ไว้ในโฟลเดอร์)"
    },
    {
     "title": "เช็กว่าเชื่อมแล้วจริง",
     "objective": "เช็กว่า Claude อ่านอีเมลและปฏิทินได้จริง ก่อนสั่งงานใหญ่",
     "expected": "Claude ตอบอีเมลล่าสุดและนัดแรกของวันนี้ได้ตรงกับที่เห็นในกล่องจดหมายและปฏิทินจริง",
-    "tip": "ถ้า Claude บอกว่าเข้าไม่ได้ ให้กลับไปเช็กว่าเปิดสวิตช์ connector ในแชทนี้แล้วหรือยัง",
+    "tip": "ถ้า Claude บอกว่าเข้าไม่ได้ ให้กลับไปเช็กว่าเปิดสวิตช์ connector ในแชทหรือ session นี้แล้วหรือยัง",
     "prompt": {
      "en": "Check that you can see my Gmail and Google Calendar. Tell me:\n1. The subject and sender of my most recent email.\n2. My first meeting today (time and title), or \"no meetings today\".\nDon't read anything else, and don't reply to, send, draft, or change anything.",
      "th": "เช็กหน่อยว่ามองเห็น Gmail และ Google Calendar ของฉันไหม บอกฉัน:\n1. หัวข้อและผู้ส่งของอีเมลล่าสุดในกล่องจดหมาย\n2. นัดประชุมแรกของวันนี้ (เวลาและชื่อนัด) ถ้าไม่มีให้บอกว่าไม่มีนัดวันนี้\nอย่าอ่านอย่างอื่นเพิ่ม และห้ามตอบ ส่ง ร่าง หรือแก้ไขอะไรทั้งนั้น"
@@ -2282,7 +2444,11 @@ const CASES = [
    {
     "title": "ให้สรุปเช้านี้ตามสิ่งที่สำคัญสำหรับเรา",
     "objective": "ได้สรุปหน้าเดียวว่าเช้านี้ควรทำอะไรก่อน ตามเกณฑ์ที่เราตั้ง",
-    "expected": "- Claude ถามเรื่องเกณฑ์ความสำคัญก่อน แล้วค่อยออกสรุปตามที่ตอบ\n  - สรุปแบ่งเป็น 3 กลุ่มอีเมล (To acknowledge, To action, To follow-up) ตามด้วยประชุมวันนี้และเรื่องอื่นๆ\n  - ทุกข้อมีชื่อผู้ส่งและหัวข้ออีเมล เปิดไปตรวจที่ Gmail ได้",
+    "expected": [
+     "Claude ถามเรื่องเกณฑ์ความสำคัญก่อน แล้วค่อยออกสรุปตามที่ตอบ",
+     "สรุปแบ่งเป็น 3 กลุ่มอีเมล (To acknowledge, To action, To follow-up) ตามด้วยประชุมวันนี้และเรื่องอื่นๆ",
+     "ทุกข้อมีชื่อผู้ส่งและหัวข้ออีเมล เปิดไปตรวจที่ Gmail ได้"
+    ],
     "tip": "ถ้าสรุปยาวเกินจอ ลองพิมพ์ต่อว่า \"สั้นกว่านี้ครึ่งหนึ่ง\"",
     "prompt": {
      "en": "Before you write anything, ask me up to 3 short questions about my priorities: my role, who or what always comes first, and what I can ignore. Wait for my answers.\n\nThen read my Gmail inbox from the last 24 hours and today's Google Calendar, and write my Morning Brief. I'll read it over coffee before the day starts.\n\nEMAIL\n1. To acknowledge: emails I only need to confirm or reply \"got it\" to.\n2. To action: emails that need me to do real work. Give what, who asked, and the deadline.\n3. To follow-up: things I'm waiting on from others, or emails I sent that nobody answered.\n\nCALENDAR\n4. Today's meetings, and what I need to prepare for each.\n\nANYTHING ELSE\n5. Clashes between a deadline and my calendar, important FYI (one line each), and what I can ignore (just the count and the senders).\n\nRules:\n- Put the sender and subject next to every item so I can find the email.\n- Don't reply to, send, draft, or change anything.\n- Write in Thai. It must fit on one screen.",
@@ -2290,20 +2456,35 @@ const CASES = [
     }
    },
    {
-    "title": "เก็บเป็นคำสั่ง แล้วตั้งเวลาให้สรุปเองทุกเช้า",
-    "objective": "เก็บเป็นไฟล์คำสั่ง แล้วตั้งเวลาให้ Claude สรุปทุกเช้า",
-    "expected": "มีไฟล์ morning-brief-instruction.md ในโฟลเดอร์ และงานใหม่ขึ้นในเมนู Scheduled ทางซ้าย ตั้งเวลา 8:00 ทุกวันทำงาน",
-    "tip": "Scheduled task ทำงานตอนที่เครื่องเปิดอยู่และ Claude Desktop เปิดอยู่ด้วย อยากเปลี่ยนเกณฑ์วันหลัง แก้ในไฟล์ morning-brief-instruction.md แล้วทุกเช้าจะใช้ฉบับใหม่เอง",
-    "prompt": {
-     "en": "Save my priorities (from my answers) and the Morning Brief format and rules as morning-brief-instruction.md in this folder. Then create a scheduled task that runs every weekday at 8:00 (Bangkok time): read morning-brief-instruction.md, follow it, and save each brief as brief-YYYY-MM-DD.md in this folder.",
-     "th": "เก็บเกณฑ์ความสำคัญของฉัน (จากที่ตอบไป) รูปแบบ และกติกาของ Morning Brief ไว้เป็นไฟล์ morning-brief-instruction.md ในโฟลเดอร์นี้ แล้วสร้าง scheduled task ที่รันทุกวันจันทร์–ศุกร์ เวลา 8:00 (เวลาไทย) ให้อ่าน morning-brief-instruction.md ทำตามไฟล์นั้น แล้วบันทึกแต่ละวันเป็นไฟล์ brief-YYYY-MM-DD.md ในโฟลเดอร์นี้"
-    }
+    "title": "เก็บเป็นคำสั่งไว้ใช้ทุกเช้า",
+    "objective": "เก็บเกณฑ์และรูปแบบสรุปไว้ ครั้งหน้าไม่ต้องสั่งยาว ทาง Chat กดสั่งเองทุกเช้า ทาง Claude Code ตั้งเวลาให้สรุปเอง",
+    "todo": [
+     "ทาง Chat: Copy ข้อความที่ได้ → ในหน้า Project เปิด Instructions แล้ววาง → Save",
+     "ทาง Chat: ทุกเช้า เปิดแชทใหม่ใน Project นี้ แล้วพิมพ์ว่า \"ทำ Morning Brief ของวันนี้\""
+    ],
+    "expected": [
+     "ทาง Chat: เกณฑ์และรูปแบบสรุปอยู่ใน Project instructions พอพิมพ์ \"ทำ Morning Brief ของวันนี้\" ในแชทใหม่ ก็ได้สรุปหน้าตาเดิม",
+     "ทาง Claude Code: Claude แสดง task ให้ดูก่อนบันทึก แล้วมีไฟล์ morning-brief-instruction.md ในโฟลเดอร์ และงานใหม่ขึ้นในเมนู Scheduled ทางซ้ายของ Claude Desktop ตั้งเวลา 8:00 ทุกวันทำงาน"
+    ],
+    "tip": "Scheduled task แบบ local ทำงานเฉพาะตอนที่เครื่องเปิดอยู่และ Claude Desktop เปิดอยู่ด้วย อยากเปลี่ยนเกณฑ์วันหลัง ทาง Chat แก้ที่ Project instructions ทาง Claude Code แก้ในไฟล์ morning-brief-instruction.md แล้วทุกเช้าจะใช้ฉบับใหม่เอง",
+    "prompts": [
+     {
+      "label": "ทาง Chat",
+      "en": "Write my priorities (from my answers) and the Morning Brief format and rules as one block of text I can paste into Project instructions.",
+      "th": "เขียนเกณฑ์ความสำคัญของฉัน (จากที่ตอบไป) รูปแบบ และกติกาของ Morning Brief เป็นข้อความก้อนเดียว ฉันจะเอาไปวางใน Project instructions"
+     },
+     {
+      "label": "ทาง Claude Code",
+      "en": "Save my priorities and the brief format as morning-brief-instruction.md here. Then set up a local scheduled task, weekdays at 8:00 Bangkok time, that reads that file, follows it read-only, and saves brief-YYYY-MM-DD.md in this folder. Show me the task before saving it.",
+      "th": "เก็บเกณฑ์ความสำคัญของฉันและรูปแบบ Morning Brief ไว้เป็นไฟล์ morning-brief-instruction.md ในโฟลเดอร์นี้ แล้วตั้ง scheduled task แบบ local ให้รันวันจันทร์–ศุกร์ 8:00 เวลาไทย ให้อ่านไฟล์นั้นแล้วทำตามแบบอ่านอย่างเดียว แล้วบันทึกเป็น brief-YYYY-MM-DD.md ในโฟลเดอร์นี้ ให้ฉันดู task ก่อนบันทึก"
+     }
+    ]
    }
   ],
   "more": [
    {
     "b": "เพิ่มหมวดที่อยากได้",
-    "s": "เปิดไฟล์ morning-brief-instruction.md แล้วสั่ง Claude เพิ่มหมวด เช่น \"เพิ่มส่วนสรุปตัวเลขหรือข่าวที่ต้องดูทุกเช้า\" หรือ \"ใส่ลิงก์เอกสารที่เกี่ยวกับประชุมแต่ละนัด\""
+    "s": "เปิดไฟล์ morning-brief-instruction.md (ทาง Chat คือ Project instructions) แล้วสั่ง Claude เพิ่มหมวด เช่น \"เพิ่มส่วนสรุปตัวเลขหรือข่าวที่ต้องดูทุกเช้า\" หรือ \"ใส่ลิงก์เอกสารที่เกี่ยวกับประชุมแต่ละนัด\""
    },
    {
     "b": "ลองกับไฟล์ตัวอย่างก่อน",
@@ -2322,7 +2503,7 @@ const CASES = [
     "title": "หยิบอีเมลล่าสุดกับนัดแรกของวันนี้มาให้ดู",
     "text": "ถ้าตอบได้ แปลว่าต่อสำเร็จ",
     "tools": [
-     "Claude หรือ Claude Code"
+     "Claude Chat หรือ Claude Code"
     ],
     "step": 2
    },
@@ -2343,7 +2524,7 @@ const CASES = [
     "title": "อ่านอีเมลกับปฏิทิน แล้วจัดกลุ่ม",
     "text": "แยกเป็นรับทราบ ต้องทำ ต้องตามต่อ พร้อมชื่อผู้ส่งและหัวข้อทุกข้อ",
     "tools": [
-     "Claude หรือ Claude Code",
+     "Claude Chat หรือ Claude Code",
      "Gmail + Google Calendar connector"
     ],
     "step": 3
@@ -2356,9 +2537,10 @@ const CASES = [
    },
    {
     "who": "tool",
-    "title": "เก็บเป็นไฟล์คำสั่ง แล้วตั้งให้รันเองทุกเช้า 8:00",
-    "text": "สรุปรออยู่ก่อนเริ่มงาน และบันทึกเป็นไฟล์ทุกวัน",
+    "title": "เก็บเป็นคำสั่งไว้ใช้ทุกเช้า",
+    "text": "ทาง Chat วางใน Project instructions แล้วสั่งเองทุกเช้า ทาง Claude Code ตั้ง Scheduled task ให้สรุปเอง 8:00",
     "tools": [
+     "Projects",
      "Scheduled tasks"
     ],
     "step": 4
@@ -2375,94 +2557,107 @@ const CASES = [
   "minutes": "20",
   "mode": "hands-on",
   "tools": [
-   "Claude หรือ Claude Code",
-   "Projects",
-   "Skill grilling-cowork",
-   "Artifacts"
+   "Claude Chat หรือ Claude Code",
+   "Projects (ทาง Chat)",
+   "Skill grilling",
+   "Artifacts (Dashboard)"
   ],
-  "lede": "ปัญหาของเงินเกษียณคือไม่รู้ว่าต้องมีเงินเท่าไหร่ และที่เก็บอยู่พอหรือยัง แผนที่ดีเริ่มจากข้อมูลที่ครบ งานนี้จึงให้ Claude ทำตัวเป็นที่ปรึกษาการเงินอาวุโส สัมภาษณ์เราก่อนว่าต้องการอะไร มีอะไรอยู่แล้ว แล้วจึงสร้าง Dashboard แผนเกษียณให้ เก็บเป็นแผนหลัก และอัปเดตพอร์ตทุกครั้งที่ตัวเลขเปลี่ยนเพื่อติดตามต่อได้",
+  "lede": "ปัญหาของเงินเกษียณคือไม่รู้ว่าต้องมีเงินเท่าไหร่ และที่เก็บอยู่พอหรือยัง แผนที่ดีเริ่มจากข้อมูลที่ครบ งานนี้จึงให้ Claude สัมภาษณ์เราแบบนักวางแผนที่รอบคอบและไม่ขายอะไร ถามก่อนว่าต้องการอะไร มีอะไรอยู่แล้ว แล้วจึงสร้าง Dashboard แผนเกษียณให้ เก็บเป็นแผนหลัก และอัปเดตพอร์ตทุกครั้งที่ตัวเลขเปลี่ยนเพื่อติดตามต่อได้",
   "learn": [
-   "<b>ให้ Claude สัมภาษณ์เราก่อนลงมือ</b> ใช้ Skill grilling-cowork ถามจนข้อมูลครบ แล้วค่อยวางแผน ดีกว่าให้ AI เดาตัวเลขแทนเรา<span class=\"use\">ใช้กับงานแบบนี้ได้: วางแผนโปรเจกต์ใหม่ · เขียน Brief ตอนที่ยังคิดไม่ครบ</span>",
-   "<b>กำหนดบทบาทให้ Claude</b> สั่งให้ทำตัวเป็นที่ปรึกษาการเงินอาวุโส จะได้ถามและอธิบายแบบมืออาชีพ แต่ไม่แนะนำสินค้าการเงินใดๆ บทบาทกับข้อห้ามต้องมาคู่กันเสมอ<span class=\"use\">ใช้กับงานแบบนี้ได้: โค้ชซ้อมสัมภาษณ์งาน · ที่ปรึกษาสัญญาเบื้องต้นที่ไม่ฟันธงแทนนักกฎหมาย</span>",
-   "<b>เก็บเป็นแผนหลัก แล้วอัปเดตต่อเนื่อง</b> ข้อมูลอยู่ในไฟล์ใน Project พอพอร์ตเปลี่ยนก็แก้แค่ตัวเลข ไม่ต้องทำใหม่ทั้งแผน<span class=\"use\">ใช้กับงานแบบนี้ได้: งบประมาณครอบครัว · แผนการตลาดรายไตรมาส</span>"
+   "<b>ให้ Claude สัมภาษณ์เราก่อนลงมือ</b> ใช้ Skill grilling ถามจนข้อมูลครบ แล้วค่อยวางแผน ดีกว่าให้ AI เดาตัวเลขแทนเรา<span class=\"use\">ใช้กับงานแบบนี้ได้: วางแผนโปรเจกต์ใหม่ · เขียน Brief ตอนที่ยังคิดไม่ครบ</span>",
+   "<b>กำหนดบทบาทให้ Claude</b> สั่งให้เป็นผู้สัมภาษณ์แบบนักวางแผนที่รอบคอบและไม่ขายอะไร จะได้ถามละเอียดแบบมืออาชีพ แต่ไม่แนะนำสินค้าการเงินใดๆ บทบาทกับข้อห้ามต้องมาคู่กันเสมอ<span class=\"use\">ใช้กับงานแบบนี้ได้: โค้ชซ้อมสัมภาษณ์งาน · ที่ปรึกษาสัญญาเบื้องต้นที่ไม่ฟันธงแทนนักกฎหมาย</span>",
+   "<b>เก็บเป็นแผนหลัก แล้วอัปเดตต่อเนื่อง</b> ข้อมูลอยู่ในไฟล์แผนหลัก (ทาง Chat เก็บเป็นไฟล์ใน Project ทาง Claude Code เก็บในโฟลเดอร์) พอพอร์ตเปลี่ยนก็แก้แค่ตัวเลข ไม่ต้องทำใหม่ทั้งแผน<span class=\"use\">ใช้กับงานแบบนี้ได้: งบประมาณครอบครัว · แผนการตลาดรายไตรมาส</span>"
   ],
   "deliver": [
-   "ไฟล์แผนหลัก retirement-core-plan.md และ Dashboard แผนเกษียณแบบ Artifact (เงินที่ต้องมี เงินที่จะมี ส่วนที่ขาด กราฟ ตารางสินทรัพย์) ที่อัปเดตได้ทุกเมื่อ"
+   "ไฟล์แผนหลัก retirement-core-plan.md (ทาง Chat เก็บไว้ใน Project ทาง Claude Code อยู่ในโฟลเดอร์) และ Dashboard แผนเกษียณเป็น Artifact หรือไฟล์ HTML (เงินที่ต้องมี เงินที่จะมี ส่วนที่ขาด กราฟ ตารางสินทรัพย์) ที่อัปเดตได้ทุกเมื่อ"
   ],
   "kit": {
    "tools": [
     {
-     "b": "Claude หรือ Claude Code (ใน Claude Desktop)",
-     "s": "ต้องใช้แพลน Pro ขึ้นไป",
-     "need": true
+     "b": "ทาง Chat: claude.ai หรือ Claude Desktop แท็บ Chat",
+     "s": "ใช้ Project เก็บแผนหลัก ต้องใช้แพลน Pro ขึ้นไป · เลือก 1 ทาง",
+     "need": false
+    },
+    {
+     "b": "ทาง Claude Code: Claude Desktop แท็บ Code",
+     "s": "เก็บแผนหลักเป็นไฟล์ในโฟลเดอร์ ต้องใช้แพลน Pro ขึ้นไป · เลือก 1 ทาง",
+     "need": false
     }
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
+     "b": "ทาง Chat: เปิด Create and edit files",
+     "s": "Settings → Capabilities → Create and edit files (ให้ Claude สร้างไฟล์แผนหลักได้)",
      "need": true
     },
     {
      "b": "Skill",
-     "s": "grilling-cowork (ให้ Claude สัมภาษณ์เราจนข้อมูลครบ) ติดตั้งก่อนเริ่ม",
+     "s": "grilling (ติดตั้งก่อนเริ่ม ดูคำสั่งด้านล่าง)",
      "need": true,
      "skill": true
     }
    ],
    "files": [
     {
-     "b": "Skill grilling-cowork (.zip)",
+     "b": "grilling.zip",
      "path": "Skills/",
      "url": "",
      "has": []
     }
    ],
    "install": {
-    "cowork": "Settings → Capabilities → Skills → Upload skill → เลือกไฟล์ .zip",
-    "code": "unzip ~/Downloads/grilling-cowork.zip -d ~/.claude/skills/"
+    "cowork": "Settings → Capabilities → Skills → Upload → เลือกไฟล์ grilling.zip",
+    "code": "unzip ~/Downloads/grilling.zip -d ~/.claude/skills/"
    },
    "notes": [
-    "ไม่ต้องใช้ไฟล์ข้อมูล เพราะ Claude จะสัมภาษณ์เอาข้อมูลจากเราเอง ถ้าไม่อยากตอบด้วยข้อมูลจริง ให้ตอบเป็นบุคคลสมมติ โดยใช้ retirement-persona_ข้อมูลตัวอย่าง.md เป็นแนวทาง (Self-Workshop/Workshop-2-Retirement-Plan/RAW-Input/)",
+    "ไม่ต้องใช้ไฟล์ เพราะ Claude จะสัมภาษณ์เอาข้อมูลจากเราเอง",
+    "ทางเลือกสำหรับคนที่ไม่อยากตอบด้วยข้อมูลจริง: ตอบเป็นบุคคลสมมติโดยใช้ retirement-persona_ข้อมูลตัวอย่าง.md (อายุ 32 ปี) เป็นแนวทาง (<code>Workshop-2-Retirement-Plan/RAW-Input/</code>)",
     "⚠ ตอบเป็นตัวเลขโดยประมาณได้ ไม่ต้องบอกเลขบัญชี ชื่อกองทุน หรือรหัสใดๆ ที่ระบุตัวตนได้ Dashboard นี้ทำเพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน"
    ]
   },
   "steps": [
    {
-    "title": "สร้าง Project และเลือกโฟลเดอร์",
+    "title": "สร้าง Project หรือโฟลเดอร์",
     "setup": true,
+    "objective": "เก็บแผนเกษียณไว้ที่เดียว กลับมาแก้ต่อได้เรื่อยๆ",
     "todo": [
-     "เปิด Claude (แท็บ Chat) → สร้าง Project ใหม่ ตั้งชื่อว่า Retirement Plan หรือถ้าใช้ Claude Code ให้สร้างโฟลเดอร์ชื่อ Retirement Plan แล้วเปิดในแท็บ Code",
-     "เลือกโฟลเดอร์ให้ Project (สร้างโฟลเดอร์ว่างชื่อ Retirement Plan ไว้ก่อนก็ได้)"
+     "ทาง Chat: เปิด claude.ai หรือ Claude Desktop แท็บ Chat → สร้าง Project ใหม่ ตั้งชื่อว่า Retirement Plan แล้วเปิดแชทใหม่ใน Project นี้",
+     "ทาง Claude Code: สร้างโฟลเดอร์ชื่อ Retirement Plan แล้วเปิดในแท็บ Code ของ Claude Desktop"
     ],
-    "objective": "เก็บแผนเกษียณไว้ใน Project เดียว กลับมาแก้ต่อได้เรื่อยๆ",
-    "expected": "ชื่อ Project และโฟลเดอร์ขึ้นในช่องแชท"
+    "expected": "ทาง Chat เห็นชื่อ Project เหนือช่องแชท ทาง Claude Code เห็นชื่อโฟลเดอร์ใน session"
    },
    {
     "title": "ให้ Claude สัมภาษณ์ก่อน (Grill)",
     "objective": "ให้ Claude ถามจนข้อมูลครบ ก่อนเริ่มคำนวณ",
-    "expected": "- Claude ถามเป็นรอบ รอรอบละคำตอบ ไม่ถามรวดเดียวจนท่วม\n  - Claude ทักเรื่องที่เรามองข้าม เช่น ค่ารักษาพยาบาลหลังเกษียณ หรือเงินเฟ้อ\n  - ท้ายสุดได้ตารางสรุปข้อมูลให้ยืนยัน",
+    "expected": [
+     "Claude ถามเป็นรอบ รอรอบละคำตอบ ไม่ถามรวดเดียวจนท่วม",
+     "Claude ทักเรื่องที่เรามองข้าม เช่น ค่ารักษาพยาบาลหลังเกษียณ หรือเงินเฟ้อ",
+     "ท้ายสุดได้ตารางสรุปข้อมูลให้ยืนยัน"
+    ],
     "tip": "ไม่แน่ใจตัวเลขไหน ตอบว่า \"ไม่รู้\" ได้เลย Claude จะช่วยตั้งสมมติฐานให้และบอกว่าใช้ค่าอะไร",
     "prompt": {
-     "en": "Use the grilling-cowork skill. Act as a senior financial advisor helping me build my retirement plan. Interview me first; don't calculate or build anything yet.\n\nAsk in short rounds, and wait for my answers each time. Cover:\n- Me: age, job and income, expected income growth\n- Goal: the age I want to retire, how long I expect to live, the monthly spending I want after retirement (in today's money)\n- Now: monthly expenses, debts, dependants\n- Assets: savings, provident fund, mutual funds, property, anything else (approximate numbers are fine)\n- Saving: how much I put in each month, and where\n- Comfort: how much risk I can accept, and any plan I haven't thought through\n\nRules:\n- Point out anything I haven't thought through or that doesn't add up.\n- When you have enough, summarize everything in a table and ask me to confirm.\n- Don't recommend any specific product or fund.\n- Write in Thai.",
-     "th": "ใช้ skill grilling-cowork ทำตัวเป็นที่ปรึกษาการเงินอาวุโส ช่วยฉันวางแผนเกษียณ ให้สัมภาษณ์ฉันก่อน ยังไม่ต้องคำนวณหรือสร้างอะไร\n\nถามเป็นรอบสั้นๆ แล้วรอคำตอบทุกครั้ง ครอบคลุมเรื่องเหล่านี้:\n- ตัวฉัน: อายุ งานและรายได้ รายได้คาดว่าจะโตแค่ไหน\n- เป้าหมาย: อายุที่อยากเกษียณ อายุขัยที่คาด เงินที่อยากมีใช้ต่อเดือนหลังเกษียณ (ค่าเงินวันนี้)\n- ตอนนี้: ค่าใช้จ่ายต่อเดือน หนี้สิน คนที่ต้องดูแล\n- สินทรัพย์: เงินฝาก กองทุนสำรองเลี้ยงชีพ กองทุนรวม อสังหา และอื่นๆ (ตอบเป็นตัวเลขโดยประมาณได้)\n- การออม: เก็บเพิ่มเดือนละเท่าไหร่ และเก็บไว้ที่ไหน\n- ความสบายใจ: รับความเสี่ยงได้แค่ไหน และมีเรื่องไหนที่ฉันยังไม่ได้คิด\n\nกติกา:\n- ถ้ามีเรื่องที่ฉันยังไม่ได้คิด หรือตัวเลขที่ดูไม่สมเหตุสมผล ให้ทักตรงๆ\n- เมื่อได้ข้อมูลพอ ให้สรุปทั้งหมดเป็นตาราง แล้วขอให้ฉันยืนยัน\n- ห้ามแนะนำผลิตภัณฑ์หรือกองทุนใดๆ\n- เขียนเป็นภาษาไทย"
+     "en": "Use the grilling skill. Interview me to build a retirement plan, like a careful planner who doesn't sell anything. Don't calculate yet.\n\nAsk in short rounds, and wait for my answers each time. Cover:\n- Me: age, job and income, expected income growth\n- Goal: the age I want to retire, how long I expect to live, the monthly spending I want after retirement (in today's money)\n- Now: monthly expenses, debts, dependants\n- Assets: savings, provident fund, mutual funds, property, anything else (approximate numbers are fine)\n- Saving: how much I put in each month, and where\n- Comfort: how much risk I can accept, and any plan I haven't thought through\n\nRules:\n- Point out anything I haven't thought through or that doesn't add up.\n- When you have enough, summarize everything in a table and ask me to confirm.\n- Don't recommend any specific product or fund.\n- Write in Thai.",
+     "th": "ใช้ skill grilling สัมภาษณ์ฉันเพื่อวางแผนเกษียณ แบบนักวางแผนที่รอบคอบและไม่ขายอะไร ยังไม่ต้องคำนวณ\n\nถามเป็นรอบสั้นๆ แล้วรอคำตอบทุกครั้ง ครอบคลุมเรื่องเหล่านี้:\n- ตัวฉัน: อายุ งานและรายได้ รายได้คาดว่าจะโตแค่ไหน\n- เป้าหมาย: อายุที่อยากเกษียณ อายุขัยที่คาด เงินที่อยากมีใช้ต่อเดือนหลังเกษียณ (ค่าเงินวันนี้)\n- ตอนนี้: ค่าใช้จ่ายต่อเดือน หนี้สิน คนที่ต้องดูแล\n- สินทรัพย์: เงินฝาก กองทุนสำรองเลี้ยงชีพ กองทุนรวม อสังหา และอื่นๆ (ตอบเป็นตัวเลขโดยประมาณได้)\n- การออม: เก็บเพิ่มเดือนละเท่าไหร่ และเก็บไว้ที่ไหน\n- ความสบายใจ: รับความเสี่ยงได้แค่ไหน และมีเรื่องไหนที่ฉันยังไม่ได้คิด\n\nกติกา:\n- ถ้ามีเรื่องที่ฉันยังไม่ได้คิด หรือตัวเลขที่ดูไม่สมเหตุสมผล ให้ทักตรงๆ\n- เมื่อได้ข้อมูลพอ ให้สรุปทั้งหมดเป็นตาราง แล้วขอให้ฉันยืนยัน\n- ห้ามแนะนำผลิตภัณฑ์หรือกองทุนใดๆ\n- เขียนเป็นภาษาไทย"
     }
    },
    {
     "title": "บันทึกเป็นแผนหลัก แล้วสร้าง Dashboard",
     "objective": "เก็บข้อมูลเป็นไฟล์แผนหลัก แล้วสร้าง Dashboard จากไฟล์นั้น",
-    "expected": "มีไฟล์ retirement-core-plan.md ในโฟลเดอร์ และ Dashboard ขึ้นทางขวาของแชท มีตัวเลข 3 ช่อง กราฟ ตารางสินทรัพย์ ส่วน \"คำนวณยังไง\" และข้อความว่าไม่ใช่คำแนะนำการลงทุน",
+    "todo": [
+     "ทาง Chat: เพิ่มไฟล์ retirement-core-plan.md ที่ได้เข้าไปในไฟล์ของ Project ครั้งหน้าเปิดแชทใหม่ใน Project ก็อ่านไฟล์นี้ได้ (ทาง Claude Code ไฟล์อยู่ในโฟลเดอร์แล้ว)"
+    ],
+    "expected": "มีไฟล์ retirement-core-plan.md (ทาง Chat อยู่ใน Project ทาง Claude Code อยู่ในโฟลเดอร์) และ Dashboard เป็น Artifact หรือไฟล์ HTML มีตัวเลข 3 ช่อง กราฟ ตารางสินทรัพย์ ส่วน \"คำนวณยังไง\" และข้อความว่าไม่ใช่คำแนะนำการลงทุน",
     "tip": "เปิดส่วน \"คำนวณยังไง\" แล้วเช็กว่าสูตรคิดเงินเฟ้อด้วยหรือเปล่า ถ้าไม่คิด ตัวเลขจะดูดีเกินจริง",
     "prompt": {
-     "en": "The summary is correct. Save it as retirement-core-plan.md in this folder: all my inputs, the assumptions you used (inflation, returns, etc.), and today's date. This is my core plan.\n\nThen build a retirement dashboard as an Artifact from that file:\n1. The fund I need at retirement\n2. The fund I'll have at retirement if nothing changes\n3. The gap, and the extra monthly saving needed to close it\n4. A chart of the fund growing until retirement and being spent down until life expectancy\n5. A table of my assets by type, with the total\n\nRules:\n- Show the formulas and assumptions in a collapsible \"How this is calculated\" section.\n- Label it clearly: \"For learning only, not financial advice.\"\n- Don't recommend any specific product or fund.\n- Keep it simple and in plain Thai.",
-     "th": "สรุปถูกต้องแล้ว บันทึกเป็นไฟล์ retirement-core-plan.md ในโฟลเดอร์นี้ ใส่ข้อมูลทั้งหมดของฉัน สมมติฐานที่ใช้ (เงินเฟ้อ ผลตอบแทน ฯลฯ) และวันที่วันนี้ นี่คือแผนหลักของฉัน\n\nจากนั้นสร้าง Dashboard แผนเกษียณเป็น Artifact จากไฟล์นั้น:\n1. เงินที่ต้องมีตอนเกษียณ\n2. เงินที่จะมีตอนเกษียณ ถ้าเก็บแบบเดิม\n3. ส่วนที่ขาด และต้องเก็บเพิ่มเดือนละเท่าไหร่ถึงจะพอ\n4. กราฟเงินที่โตขึ้นจนถึงวันเกษียณ แล้วค่อยๆ ใช้ลงจนถึงอายุขัย\n5. ตารางสินทรัพย์แยกตามประเภท พร้อมยอดรวม\n\nกติกา:\n- แสดงสูตรและสมมติฐานในส่วน \"คำนวณยังไง\" ที่กดเปิด–ปิดได้\n- เขียนให้ชัดว่า \"เพื่อการเรียนรู้เท่านั้น ไม่ใช่คำแนะนำการลงทุน\"\n- ห้ามแนะนำผลิตภัณฑ์หรือกองทุนใดๆ\n- ทำให้ดูง่ายและใช้ภาษาไทยธรรมดา"
+     "en": "The summary is correct. Save it as a file called retirement-core-plan.md: all my inputs, the assumptions you used (inflation, returns, etc.), and today's date. This is my core plan.\n\nThen build a retirement dashboard from that file, as an Artifact or an HTML file:\n1. The fund I need at retirement\n2. The fund I'll have at retirement if nothing changes\n3. The gap, and the extra monthly saving needed to close it\n4. A chart of the fund growing until retirement and being spent down until life expectancy\n5. A table of my assets by type, with the total\n\nRules:\n- Show the formulas and assumptions in a collapsible \"How this is calculated\" section.\n- Label it clearly: \"For learning only, not financial advice.\"\n- Don't recommend any specific product or fund.\n- Keep it simple and in plain Thai.",
+     "th": "สรุปถูกต้องแล้ว บันทึกเป็นไฟล์ชื่อ retirement-core-plan.md ใส่ข้อมูลทั้งหมดของฉัน สมมติฐานที่ใช้ (เงินเฟ้อ ผลตอบแทน ฯลฯ) และวันที่วันนี้ นี่คือแผนหลักของฉัน\n\nจากนั้นสร้าง Dashboard แผนเกษียณจากไฟล์นั้น เป็น Artifact หรือไฟล์ HTML:\n1. เงินที่ต้องมีตอนเกษียณ\n2. เงินที่จะมีตอนเกษียณ ถ้าเก็บแบบเดิม\n3. ส่วนที่ขาด และต้องเก็บเพิ่มเดือนละเท่าไหร่ถึงจะพอ\n4. กราฟเงินที่โตขึ้นจนถึงวันเกษียณ แล้วค่อยๆ ใช้ลงจนถึงอายุขัย\n5. ตารางสินทรัพย์แยกตามประเภท พร้อมยอดรวม\n\nกติกา:\n- แสดงสูตรและสมมติฐานในส่วน \"คำนวณยังไง\" ที่กดเปิด–ปิดได้\n- เขียนให้ชัดว่า \"เพื่อการเรียนรู้เท่านั้น ไม่ใช่คำแนะนำการลงทุน\"\n- ห้ามแนะนำผลิตภัณฑ์หรือกองทุนใดๆ\n- ทำให้ดูง่ายและใช้ภาษาไทยธรรมดา"
     }
    },
    {
     "title": "อัปเดตพอร์ตเพื่อติดตามแผน",
     "objective": "อัปเดตตัวเลขสินทรัพย์ แล้วดู Dashboard เปลี่ยนตาม ไม่ต้องทำแผนใหม่",
     "expected": "ไฟล์แผนหลักมีตัวเลขใหม่และบรรทัดประวัติ Dashboard เปลี่ยนตาม และ Claude บอกชัดว่าส่วนที่ขาดเพิ่มหรือลดเท่าไหร่",
-    "tip": "ทำแบบนี้ทุกเดือนหรือทุกไตรมาส ก็ติดตามแผนได้โดยไม่ต้องเริ่มใหม่",
+    "tip": "ทาง Chat ให้เอาไฟล์ฉบับใหม่ไปแทนไฟล์เดิมใน Project ทำแบบนี้ทุกเดือนหรือทุกไตรมาส ก็ติดตามแผนได้โดยไม่ต้องเริ่มใหม่",
     "prompt": {
      "en": "I want to update my portfolio. Open retirement-core-plan.md and ask me which assets or monthly savings have changed. After I answer, update the file (keep a short history line with today's date), then refresh the dashboard and tell me what changed in the gap.",
      "th": "ฉันอยากอัปเดตพอร์ต เปิด retirement-core-plan.md แล้วถามฉันว่าสินทรัพย์หรือเงินออมต่อเดือนอันไหนเปลี่ยนไป พอฉันตอบแล้วให้แก้ไฟล์ (เก็บประวัติสั้นๆ พร้อมวันที่วันนี้) แล้วรีเฟรช Dashboard และบอกว่าส่วนที่ขาดเปลี่ยนไปยังไง"
@@ -2476,7 +2671,7 @@ const CASES = [
    },
    {
     "b": "ขอไฟล์ Excel",
-    "s": "ถ้าอยากได้ตารางไว้เปิดเอง ให้สั่ง \"export ตารางสินทรัพย์และการคาดการณ์เป็นไฟล์ Excel ในโฟลเดอร์นี้\""
+    "s": "ถ้าอยากได้ตารางไว้เปิดเอง ให้สั่ง \"export ตารางสินทรัพย์และการคาดการณ์เป็นไฟล์ Excel\""
    }
   ],
   "workflow": [
@@ -2491,8 +2686,8 @@ const CASES = [
     "title": "สัมภาษณ์เป็นรอบ และทักเรื่องที่เรามองข้าม",
     "text": "ถามจนข้อมูลครบ แล้วสรุปเป็นตารางให้ยืนยัน",
     "tools": [
-     "Claude หรือ Claude Code",
-     "Skill grilling-cowork"
+     "Claude Chat หรือ Claude Code",
+     "Skill grilling"
     ],
     "step": 1
    },
@@ -2507,7 +2702,7 @@ const CASES = [
     "title": "บันทึกแผนหลัก แล้วสร้าง Dashboard",
     "text": "เงินที่ต้องมี เงินที่จะมี ส่วนที่ขาด กราฟ และตารางสินทรัพย์",
     "tools": [
-     "Claude หรือ Claude Code",
+     "Claude Chat หรือ Claude Code",
      "Artifacts"
     ],
     "step": 2
@@ -2529,7 +2724,7 @@ const CASES = [
     "title": "แก้แผนหลัก แล้วรีเฟรช Dashboard",
     "text": "บอกว่าส่วนที่ขาดเปลี่ยนไปเท่าไหร่ และเก็บประวัติพร้อมวันที่",
     "tools": [
-     "Claude หรือ Claude Code",
+     "Claude Chat หรือ Claude Code",
      "Artifacts"
     ],
     "step": 3
@@ -2547,7 +2742,6 @@ const CASES = [
   "mode": "hands-on",
   "tools": [
    "Claude Code",
-   "Projects",
    "Skill grilling"
   ],
   "lede": "อยากทำเว็บ ระบบ หรือ Agent ของตัวเอง แต่พอสั่งว่า \"ช่วยทำเว็บให้หน่อย\" มักได้งานกลางๆ เวิร์กชอปนี้เริ่มจากเตรียมข้อมูลให้ Claude ก่อน เล่าโปรเจกต์ให้ครบ ให้ Claude ถามจนแผนชัด แล้วจบด้วยไฟล์ project-brief.md ที่บอกว่าควรสร้างชิ้นแรกเป็นอะไร",
@@ -2558,7 +2752,7 @@ const CASES = [
    "<b>รู้ว่าควรสร้างอะไรก่อน และอะไรยังไม่ต้องทำ</b> สิ่งที่อยากได้ (แอป) อาจไม่ใช่สิ่งที่ต้องใช้ (ฟอร์มกับ Sheet) ส่วน Agent ควรเก็บไว้ท้ายสุด<span class=\"use\">ใช้กับงานแบบนี้ได้: เลือกระหว่างทำเว็บกับใช้ LINE OA · เลือกระหว่างทำ Agent กับตั้ง Scheduled task</span>"
   ],
   "deliver": [
-   "โฟลเดอร์โปรเจกต์ที่มี CLAUDE.md, project-brief.md และ Draft 1 ที่เปิดลองได้ เปิดแชทใหม่เมื่อไหร่ก็ทำต่อได้"
+   "โฟลเดอร์โปรเจกต์ที่มี CLAUDE.md, project-brief.md และ Draft 1 ที่เปิดลองได้ เปิด session ใหม่เมื่อไหร่ก็ทำต่อได้"
   ],
   "kit": {
    "tools": [
@@ -2570,22 +2764,27 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
      "b": "Skill",
-     "s": "grilling อยู่ใน Starter Skill Pack แล้ว",
+     "s": "grilling (ติดตั้งก่อนเริ่ม ดูคำสั่งด้านล่าง)",
      "need": true,
      "skill": true
     }
    ],
-   "files": [],
+   "files": [
+    {
+     "b": "grilling.zip",
+     "path": "Skills/",
+     "url": "",
+     "has": []
+    }
+   ],
    "notes": [
     "ไม่ต้องดาวน์โหลดไฟล์ ใช้ไฟล์ของโปรเจกต์ตัวเอง",
     "⚠ ลบชื่อ เบอร์โทร และข้อมูลส่วนตัวของลูกค้า ก่อนใส่ในโฟลเดอร์"
-   ]
+   ],
+   "install": {
+    "code": "unzip ~/Downloads/grilling.zip -d ~/.claude/skills/"
+   }
   },
   "steps": [
    {
@@ -2681,7 +2880,7 @@ const CASES = [
         "items": [
          "มีไฟล์คำสั่งประจำ (CLAUDE.md)",
          "ให้อ่านเฉพาะไฟล์ที่งานนั้นต้องใช้",
-         "เปลี่ยนเรื่องเมื่อไหร่ เปิดแชทใหม่",
+         "เปลี่ยนเรื่องเมื่อไหร่ เปิด session ใหม่",
          "ไฟล์ยิ่งสั้นยิ่งประหยัด token (หน่วยที่ AI ใช้นับข้อความ) เพราะ AI อ่านใหม่ทุกครั้ง"
         ]
        },
@@ -2700,11 +2899,11 @@ const CASES = [
    {
     "title": "เล่าทุกอย่างที่รู้ และสิ่งที่อยากได้",
     "objective": "เล่าโปรเจกต์ให้ Claude ฟังให้ครบ แล้วให้สรุปเป็น CLAUDE.md ไว้ใช้ทุกครั้ง",
-    "expected": "Claude สรุปโปรเจกต์ 3 บรรทัด ชี้จุดที่ยังขาด และสร้างไฟล์ CLAUDE.md ในโฟลเดอร์",
+    "expected": "Claude สรุปโปรเจกต์ 3 บรรทัด ชี้จุดที่ยังขาด และเพิ่มสรุปลง CLAUDE.md (หรือสร้างใหม่ถ้ายังไม่มี)",
     "tip": "พิมพ์ภาษาพูดได้เลย ส่วนไหนไม่รู้ บอกว่าไม่รู้ดีกว่าเดา",
     "prompt": {
-     "en": "I want to start a project. The files in this folder are what I have so far. Here is everything else I know. It's rough, and that's fine.\n\nPROJECT TYPE: [website / system or app / agent]\nGOAL: [what should change once this exists]\nWHO USES IT: [who, how often, phone or computer]\nWHAT I ALREADY HAVE: [files, data, examples, tools I use now]\nWHAT I NEED: [features or results I have in mind]\nLIMITS: [budget, time, my skills, who will maintain it]\nWHAT GOOD LOOKS LIKE: [how I'll know it works]\nWHAT I DON'T KNOW YET: [questions I can't answer]\n\nDon't build anything yet. Read this and the files in this folder, then:\n1. Tell me what the project is, in 3 lines.\n2. List the gaps or contradictions you see.\n3. Create a short CLAUDE.md in this folder (under 30 lines): what the project is, where the files are, and my rules. Leave out anything you can already read from the files.",
-     "th": "ฉันอยากเริ่มโปรเจกต์หนึ่ง ไฟล์ในโฟลเดอร์นี้คือสิ่งที่มีอยู่ตอนนี้ ที่เหลือฉันเล่าไว้ข้างล่าง ยังไม่เรียบร้อยก็ไม่เป็นไร\n\nประเภทโปรเจกต์: [เว็บไซต์ / ระบบหรือแอป / Agent]\nเป้าหมาย: [มีสิ่งนี้แล้ว อะไรจะเปลี่ยน]\nใครใช้: [ใคร ใช้บ่อยแค่ไหน ใช้บนมือถือหรือคอม]\nสิ่งที่มีอยู่แล้ว: [ไฟล์ ข้อมูล ตัวอย่าง เครื่องมือที่ใช้อยู่]\nสิ่งที่ต้องการ: [ฟีเจอร์หรือผลลัพธ์ที่คิดไว้]\nข้อจำกัด: [งบ เวลา ทักษะของฉัน ใครจะดูแลต่อ]\nแบบไหนเรียกว่าดี: [จะรู้ได้ยังไงว่าใช้ได้]\nสิ่งที่ยังไม่รู้: [คำถามที่ฉันยังตอบไม่ได้]\n\nยังไม่ต้องสร้างอะไร อ่านข้อความนี้กับไฟล์ในโฟลเดอร์ แล้ว:\n1. สรุปว่าโปรเจกต์นี้คืออะไร ใน 3 บรรทัด\n2. บอกจุดที่ยังขาดหรือขัดกันเอง\n3. สร้างไฟล์ CLAUDE.md สั้นๆ ในโฟลเดอร์นี้ (ไม่เกิน 30 บรรทัด) บอกว่าโปรเจกต์คืออะไร ไฟล์อยู่ตรงไหน และกติกาของฉัน อะไรที่อ่านจากไฟล์ได้อยู่แล้ว ไม่ต้องเขียนซ้ำ"
+     "en": "I want to start a project. The files in this folder are what I have so far. Here is everything else I know. It's rough, and that's fine.\n\nPROJECT TYPE: [website / system or app / agent]\nGOAL: [what should change once this exists]\nWHO USES IT: [who, how often, phone or computer]\nWHAT I ALREADY HAVE: [files, data, examples, tools I use now]\nWHAT I NEED: [features or results I have in mind]\nLIMITS: [budget, time, my skills, who will maintain it]\nWHAT GOOD LOOKS LIKE: [how I'll know it works]\nWHAT I DON'T KNOW YET: [questions I can't answer]\n\nDon't build anything yet. Read this and the files in this folder, then:\n1. Tell me what the project is, in 3 lines.\n2. List the gaps or contradictions you see.\n3. If CLAUDE.md exists, add the project summary and my rules to it (under 30 lines total); if not, create it. Leave out anything you can already read from the files.",
+     "th": "ฉันอยากเริ่มโปรเจกต์หนึ่ง ไฟล์ในโฟลเดอร์นี้คือสิ่งที่มีอยู่ตอนนี้ ที่เหลือฉันเล่าไว้ข้างล่าง ยังไม่เรียบร้อยก็ไม่เป็นไร\n\nประเภทโปรเจกต์: [เว็บไซต์ / ระบบหรือแอป / Agent]\nเป้าหมาย: [มีสิ่งนี้แล้ว อะไรจะเปลี่ยน]\nใครใช้: [ใคร ใช้บ่อยแค่ไหน ใช้บนมือถือหรือคอม]\nสิ่งที่มีอยู่แล้ว: [ไฟล์ ข้อมูล ตัวอย่าง เครื่องมือที่ใช้อยู่]\nสิ่งที่ต้องการ: [ฟีเจอร์หรือผลลัพธ์ที่คิดไว้]\nข้อจำกัด: [งบ เวลา ทักษะของฉัน ใครจะดูแลต่อ]\nแบบไหนเรียกว่าดี: [จะรู้ได้ยังไงว่าใช้ได้]\nสิ่งที่ยังไม่รู้: [คำถามที่ฉันยังตอบไม่ได้]\n\nยังไม่ต้องสร้างอะไร อ่านข้อความนี้กับไฟล์ในโฟลเดอร์ แล้ว:\n1. สรุปว่าโปรเจกต์นี้คืออะไร ใน 3 บรรทัด\n2. บอกจุดที่ยังขาดหรือขัดกันเอง\n3. ถ้ามี CLAUDE.md อยู่แล้ว ให้เพิ่มสรุปโปรเจกต์และกติกาของฉันลงไป (รวมทั้งไฟล์ไม่เกิน 30 บรรทัด) ถ้ายังไม่มี ให้สร้างใหม่ อะไรที่อ่านจากไฟล์ได้อยู่แล้ว ไม่ต้องเขียนซ้ำ"
     }
    },
    {
@@ -2720,32 +2919,28 @@ const CASES = [
    {
     "title": "นิยามโจทย์ใหม่ แล้วเก็บเป็น Brief",
     "objective": "ให้ Claude บอกงานชิ้นแรกที่ควรสร้าง แล้วเก็บแผนใน project-brief.md",
-    "expected": "มีไฟล์ project-brief.md ในโฟลเดอร์ และ CLAUDE.md ระบุให้อ่านไฟล์นี้ก่อน",
+    "expected": "มีไฟล์ project-brief.md และ DECISIONS.md ในโฟลเดอร์ และ CLAUDE.md ระบุให้อ่านสองไฟล์นี้ก่อน",
     "tip": "ถ้าอยากให้ Agent ทำงานตลอด 24 ชั่วโมง ให้อ่านการ์ด Agent ใน Step 1 ก่อน",
     "prompt": {
-     "en": "Based on everything we've decided, help me redefine this project:\n1. The real need, in one sentence. Tell me if it's different from what I first asked for.\n2. 2–3 ways to build it, from simplest to most complete, with what each needs (tools, cost, skills, upkeep).\n3. Your recommendation for the first thing to build, small enough to finish this week.\n4. What NOT to build yet, and why.\n5. If I mentioned an agent or automation: which step of the ladder am I ready for now? (do it by hand → reusable prompt or Skill → scheduled task → agent)\n\nThen save all of this, plus the decisions from our grilling, as project-brief.md in this folder. Write it so I can start any new chat with \"read project-brief.md first\".\n\nFinally, add this line at the top of CLAUDE.md: \"Read project-brief.md first.\"",
-     "th": "จากทุกเรื่องที่ตัดสินใจไปแล้ว ช่วยนิยามโปรเจกต์นี้ใหม่:\n1. ความต้องการจริงในประโยคเดียว ถ้าต่างจากที่ฉันขอไว้ตอนแรก ให้บอกด้วย\n2. ทางสร้าง 2–3 ทาง เรียงจากง่ายที่สุดไปครบที่สุด แต่ละทางต้องใช้อะไรบ้าง (เครื่องมือ ค่าใช้จ่าย ทักษะ การดูแลต่อ)\n3. งานชิ้นแรกที่แนะนำให้สร้าง เล็กพอให้เสร็จในสัปดาห์นี้\n4. อะไรที่ยังไม่ควรสร้าง และเพราะอะไร\n5. ถ้าฉันพูดถึง Agent หรืองานอัตโนมัติ ตอนนี้ฉันพร้อมแค่ขั้นไหน (ทำเอง → Prompt หรือ Skill ที่ใช้ซ้ำได้ → Scheduled task → Agent)\n\nจากนั้นบันทึกทั้งหมดนี้ รวมกับเรื่องที่ตัดสินใจตอนซัก เป็นไฟล์ project-brief.md ในโฟลเดอร์นี้ เขียนให้ฉันเปิดแชทใหม่แล้วพิมพ์ว่า \"อ่าน project-brief.md ก่อน\" ได้ทุกครั้ง\n\nสุดท้าย เพิ่มบรรทัดนี้ไว้บนสุดของ CLAUDE.md: \"อ่าน project-brief.md ก่อน\""
+     "en": "Based on everything we've decided, help me redefine this project:\n1. The real need, in one sentence. Tell me if it's different from what I first asked for.\n2. 2–3 ways to build it, from simplest to most complete, with what each needs (tools, cost, skills, upkeep).\n3. Your recommendation for the first thing to build, small enough to finish this week.\n4. What NOT to build yet, and why.\n5. If I mentioned an agent or automation: which step of the ladder am I ready for now? (do it by hand → reusable prompt or Skill → scheduled task → agent)\n\nThen save all of this, plus the decisions from our grilling, as project-brief.md in this folder. Write it so I can start any new session with \"read project-brief.md first\".\n\nFinally, save the decisions to DECISIONS.md, and make sure CLAUDE.md tells you to read project-brief.md and DECISIONS.md first.",
+     "th": "จากทุกเรื่องที่ตัดสินใจไปแล้ว ช่วยนิยามโปรเจกต์นี้ใหม่:\n1. ความต้องการจริงในประโยคเดียว ถ้าต่างจากที่ฉันขอไว้ตอนแรก ให้บอกด้วย\n2. ทางสร้าง 2–3 ทาง เรียงจากง่ายที่สุดไปครบที่สุด แต่ละทางต้องใช้อะไรบ้าง (เครื่องมือ ค่าใช้จ่าย ทักษะ การดูแลต่อ)\n3. งานชิ้นแรกที่แนะนำให้สร้าง เล็กพอให้เสร็จในสัปดาห์นี้\n4. อะไรที่ยังไม่ควรสร้าง และเพราะอะไร\n5. ถ้าฉันพูดถึง Agent หรืองานอัตโนมัติ ตอนนี้ฉันพร้อมแค่ขั้นไหน (ทำเอง → Prompt หรือ Skill ที่ใช้ซ้ำได้ → Scheduled task → Agent)\n\nจากนั้นบันทึกทั้งหมดนี้ รวมกับเรื่องที่ตัดสินใจตอนซัก เป็นไฟล์ project-brief.md ในโฟลเดอร์นี้ เขียนให้ฉันเปิด session ใหม่ แล้วแค่พิมพ์ว่า \"อ่าน project-brief.md ก่อน\" ก็ทำต่อได้ทุกครั้ง\n\nสุดท้าย บันทึกเรื่องที่ตัดสินใจไว้ใน DECISIONS.md และเช็กว่า CLAUDE.md บอกให้อ่าน project-brief.md กับ DECISIONS.md ก่อน"
     }
    },
    {
     "title": "เริ่มทำ Draft 1",
     "objective": "ให้ Claude ทำชิ้นแรกจาก Brief ออกมาให้ลองเล่น",
-    "expected": "มี Draft 1 ใน outputs/draft-1/ เปิดลองได้ พร้อมรายการที่ยังขาด และ 3 จุดที่ต้องตรวจ",
-    "tip": "งานเว็บหรือระบบ ใช้ Claude Code จะสะดวกกว่า ลองแล้วอยากแก้ตรงไหน ให้บอกทีละเรื่อง และให้ Claude อัปเดต project-brief.md ด้วย",
+    "expected": "มี Draft 1 ใน outputs/draft-1/ เปิดลองได้ พร้อมรายการที่ยังขาด 3 จุดที่ต้องตรวจ และ HANDOFF.md ที่อัปเดตแล้ว",
+    "tip": "ลองแล้วอยากแก้ตรงไหน ให้บอกทีละเรื่อง และให้ Claude อัปเดต project-brief.md ด้วย",
     "prompt": {
-     "en": "Read CLAUDE.md and project-brief.md. Build Draft 1 of the first thing we agreed to build.\n- Keep it small: the simplest version that works, using the files in inputs/.\n- Don't add anything that isn't in the brief.\n- Save it in outputs/draft-1/.\n\nThen tell me:\n1. How to open or try it.\n2. What is still missing or uses placeholder content.\n3. Three things I should check first.",
-     "th": "อ่าน CLAUDE.md กับ project-brief.md แล้วทำ Draft 1 ของงานชิ้นแรกที่ตกลงกันไว้\n- ทำให้เล็กที่สุดที่ใช้ได้จริง ใช้ไฟล์ในโฟลเดอร์ inputs/\n- อะไรที่ไม่อยู่ใน Brief ไม่ต้องใส่\n- บันทึกไว้ใน outputs/draft-1/\n\nจากนั้นบอกฉัน:\n1. เปิดหรือลองใช้ยังไง\n2. ส่วนไหนยังขาด หรือยังใช้ข้อความ/ข้อมูลสมมติอยู่\n3. 3 จุดที่ฉันควรตรวจก่อน"
+     "en": "Read CLAUDE.md and project-brief.md. Build Draft 1 of the first thing we agreed to build.\n- Keep it small: the simplest version that works, using the files in inputs/.\n- Don't add anything that isn't in the brief.\n- Save it in outputs/draft-1/.\n\nThen tell me:\n1. How to open or try it.\n2. What is still missing or uses placeholder content.\n3. Three things I should check first.\n\nThen update HANDOFF.md: what Draft 1 is, what's missing, next step.",
+     "th": "อ่าน CLAUDE.md กับ project-brief.md แล้วทำ Draft 1 ของงานชิ้นแรกที่ตกลงกันไว้\n- ทำให้เล็กที่สุดที่ใช้ได้จริง ใช้ไฟล์ในโฟลเดอร์ inputs/\n- อะไรที่ไม่อยู่ใน Brief ไม่ต้องใส่\n- บันทึกไว้ใน outputs/draft-1/\n\nจากนั้นบอกฉัน:\n1. เปิดหรือลองใช้ยังไง\n2. ส่วนไหนยังขาด หรือยังใช้ข้อความ/ข้อมูลสมมติอยู่\n3. 3 จุดที่ฉันควรตรวจก่อน\n\nแล้วอัปเดต HANDOFF.md: Draft 1 คืออะไร ยังขาดอะไร และขั้นต่อไปคืออะไร"
     }
    }
   ],
   "more": [
    {
     "b": "ทำ Draft 2",
-    "s": "ลองเล่น Draft 1 แล้วจดสิ่งที่อยากแก้ เปิดแชทใหม่แล้วพิมพ์ว่า \"อ่าน CLAUDE.md กับ project-brief.md แล้วทำ Draft 2 ตามรายการนี้\""
-   },
-   {
-    "b": "งานที่ต้องเขียนโค้ด ใช้ Claude Code",
-    "s": "เว็บหรือระบบทำใน Claude Code สะดวกกว่า เปิด Terminal ที่โฟลเดอร์เดิมแล้วพิมพ์ claude จากนั้น Claude Code จะอ่าน CLAUDE.md ให้เอง"
+    "s": "ลองเล่น Draft 1 แล้วจดสิ่งที่อยากแก้ เปิด session ใหม่แล้วพิมพ์ว่า \"อ่าน CLAUDE.md กับ project-brief.md แล้วทำ Draft 2 ตามรายการนี้\""
    },
    {
     "b": "อัปเดต Brief ทุกครั้งที่ตัดสินใจ",
@@ -2841,7 +3036,7 @@ const CASES = [
    "Claude Code",
    "Skill skill-creator"
   ],
-  "lede": "คุณได้ Excel ใหญ่ไฟล์เดียวของบริษัทสมมติ ในไฟล์มีทั้งชีตที่ต้องใช้และชีตที่ไม่เกี่ยวเลย คุณจะให้ Claude สำรวจก่อน แล้วสอนว่าอะไรสำคัญ อะไรทิ้ง และจัดกลุ่มแบบไหน จากนั้นเก็บวิธีนั้นเป็น Skill แล้วลองกับไฟล์ใหม่ที่หน้าตาไม่เหมือนเดิม สอนครั้งเดียวใช้ซ้ำได้",
+  "lede": "Excel ใหญ่ไฟล์เดียวของบริษัทสมมติ มีทั้งชีตที่ต้องใช้และชีตที่ไม่เกี่ยวเลย เคสนี้ให้ Claude สำรวจก่อน แล้วสอนว่าอะไรสำคัญ อะไรทิ้ง และจัดกลุ่มแบบไหน จากนั้นเก็บวิธีนั้นเป็น Skill แล้วลองกับไฟล์ใหม่ที่หน้าตาไม่เหมือนเดิม สอนครั้งเดียวใช้ซ้ำได้",
   "learn": [
    "<b>ให้ Claude สำรวจก่อนลงมือ</b> ไฟล์ใหญ่ที่รกต้องรู้ก่อนว่ามีอะไรบ้าง ค่อยตัดสินใจว่าจะใช้ส่วนไหน<span class=\"use\">ใช้กับงานแบบนี้ได้: รับไฟล์จากลูกค้าที่ไม่รู้ว่ามีอะไรข้างใน · ไฟล์ export จากระบบที่มีหลายชีต</span>",
    "<b>สอน Claude ว่าอะไรสำคัญ</b> ความรู้ว่าส่วนไหนใช้ ส่วนไหนทิ้ง อยู่ในหัวเรา Claude ไม่รู้ถ้าเราไม่บอก นี่คือแก่นของ Skill<span class=\"use\">ใช้กับงานแบบนี้ได้: คัดข้อมูลจากรายงานยาวๆ · จัดหมวดรายการตามเกณฑ์ของทีม</span>",
@@ -2862,13 +3057,8 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
      "b": "Skill",
-     "s": "skill-creator อยู่ใน Starter Skill Pack (ติดตั้งตอน Setup)",
+     "s": "skill-creator (ติดตั้งก่อนเริ่ม ดูคำสั่งด้านล่าง)",
      "need": true,
      "skill": true
     }
@@ -2883,11 +3073,20 @@ const CASES = [
       "Round-2/gl-extract-q2 (Excel ไตรมาส 2 ที่ชื่อคอลัมน์และลำดับไม่เหมือนไตรมาส 1 ใช้ในขั้น 5)"
      ],
      "short": "gl-extract-q1.xlsx · gl-extract-q2.xlsx (ข้อมูลสมมติทั้งหมด)"
+    },
+    {
+     "b": "skill-creator.zip",
+     "path": "Skills/",
+     "url": "",
+     "has": []
     }
    ],
    "notes": [
     "ชื่อบริษัทและตัวเลขทั้งหมดเป็นข้อมูลสมมติ"
-   ]
+   ],
+   "install": {
+    "code": "unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/"
+   }
   },
   "steps": [
    {
@@ -2914,7 +3113,7 @@ const CASES = [
     "title": "สอน Claude ว่าอะไรสำคัญ",
     "objective": "บอกว่าเอาส่วนไหน ทิ้งส่วนไหน และจัดกลุ่มแบบไหน (ขั้นนี้คือสิ่งที่ Skill จะจำ)",
     "expected": "Claude แสดงตารางบัญชี → กลุ่มให้ตรวจก่อน หลังอนุมัติได้ไฟล์ expense-summary.xlsx ใน outputs/",
-    "tip": "กลุ่มทั้ง 5 เป็นตัวอย่าง เปลี่ยนเป็นกลุ่มที่ทีมของคุณใช้จริงได้ ยิ่งเป็นเกณฑ์ของคุณเอง Skill ยิ่งมีค่า",
+    "tip": "กลุ่มทั้ง 5 เป็นตัวอย่าง เปลี่ยนเป็นกลุ่มที่ทีมใช้จริงได้ ยิ่งเป็นเกณฑ์ของเราเอง Skill ยิ่งมีค่า",
     "prompt": {
      "en": "Here is what matters in this file:\n- Use only the GL sheet. Ignore every other sheet, including the old copy.\n- Keep only the expense lines: accounts whose name starts with \"ค่า\". Ignore cash, receivables, revenue, inventory and payables.\n- Group the expense accounts into 5 groups: Travel, Marketing, Office, Professional fees, Other. Show me which account goes in which group, and wait for my OK.\n- An expense is Debit minus Credit (refunds are credits).\n\nAfter I approve, create \"expense-summary.xlsx\" in a new outputs/ folder with two sheets: a summary (one row per group with the total) and the detail (every expense line with its group).\nNever invent an amount. If an account doesn't fit any group, ask me.",
      "th": "สิ่งที่สำคัญในไฟล์นี้:\n- ใช้เฉพาะชีต GL ไม่ต้องดูชีตอื่น รวมถึงชีตสำเนาเก่า\n- เอาเฉพาะบรรทัดค่าใช้จ่าย คือบัญชีที่ชื่อขึ้นต้นด้วย \"ค่า\" ไม่เอาเงินสด ลูกหนี้ รายได้ สินค้าคงเหลือ และเจ้าหนี้\n- จัดบัญชีค่าใช้จ่ายเป็น 5 กลุ่ม: Travel, Marketing, Office, Professional fees, Other แสดงให้ดูว่าบัญชีไหนอยู่กลุ่มไหน แล้วรอฉันอนุมัติ\n- ค่าใช้จ่ายคือ เดบิต ลบ เครดิต (รายการคืนเงินอยู่ฝั่งเครดิต)\n\nหลังฉันอนุมัติ ให้สร้างไฟล์ \"expense-summary.xlsx\" ในโฟลเดอร์ใหม่ชื่อ outputs/ มี 2 ชีต คือ สรุป (1 แถวต่อ 1 กลุ่ม พร้อมยอดรวม) และรายละเอียด (ทุกบรรทัดค่าใช้จ่ายพร้อมกลุ่ม)\nห้ามแต่งตัวเลขเอง ถ้ามีบัญชีที่ไม่เข้ากลุ่มไหน ให้ถามฉัน"
@@ -2933,18 +3132,18 @@ const CASES = [
    {
     "title": "เก็บเป็น Skill ด้วย skill-creator",
     "objective": "เก็บวิธีที่เพิ่งทำไว้ ครั้งหน้าไม่ต้องสอนใหม่",
-    "expected": "Claude แสดง SKILL.md ให้ตรวจ แล้วบันทึกเป็น Skill ชื่อ expense-grouping / เช็กว่าบันทึกแล้ว: พิมพ์ / ในช่องแชทแล้วเห็น expense-grouping หรือเปิด Settings → Capabilities → Skills",
-    "tip": "SKILL.md รอบแรกไม่ต้องสมบูรณ์ ขั้นถัดไปจะได้ปรับอีกรอบ ถ้าหาชื่อไม่เจอ ให้ขอไฟล์ .zip จาก Claude แล้วอัปโหลดที่ Settings → Capabilities → Skills → Upload skill จากนั้นเปิด Chat ใหม่",
+    "expected": "Claude แสดง SKILL.md ให้ตรวจ แล้วบันทึกเป็น Skill ชื่อ expense-grouping / เช็กว่าบันทึกแล้ว: พิมพ์ / แล้วเห็นชื่อ Skill expense-grouping หรือเห็นโฟลเดอร์ .claude/skills/expense-grouping/",
+    "tip": "SKILL.md รอบแรกไม่ต้องสมบูรณ์ ขั้นถัดไปจะได้ปรับอีกรอบ ถ้าไม่เห็น ให้ถาม Claude ว่าบันทึก Skill ไว้ที่ไหน แล้วเปิด session ใหม่",
     "prompt": {
-     "en": "Use skill-creator to turn what we just did into a Skill called expense-grouping.\nI'll run it as: /expense-grouping <file name>\n\nThe Skill should:\n1. Read only the sheet that holds the ledger lines. Ignore payroll, notes, polls and old copies. If you can't tell which sheet is the ledger, ask me.\n2. Keep only expense lines (accounts starting with \"ค่า\"). An expense is Debit minus Credit.\n3. Use the 5 groups and the account-to-group list we agreed on. If an account isn't on the list, ask me which group it belongs to. Never guess.\n4. Never include total rows from the file.\n5. Create expense-summary.xlsx in outputs/ (summary sheet + detail sheet). Never overwrite an existing file.\n6. Check that the group totals equal the expense total in the ledger. If not, show the difference and stop.\n7. Include every correction I made in the last steps.\n\nKeep SKILL.md short. Show it to me before saving.",
-     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ expense-grouping\nฉันจะเรียกใช้แบบนี้: /expense-grouping <ชื่อไฟล์>\n\nSkill นี้ต้อง:\n1. อ่านเฉพาะชีตที่เป็นรายการบัญชี ไม่ต้องดูเงินเดือน บันทึก โหวต หรือสำเนาเก่า ถ้าดูไม่ออกว่าชีตไหนคือรายการบัญชี ให้ถามฉัน\n2. เอาเฉพาะบรรทัดค่าใช้จ่าย (บัญชีที่ขึ้นต้นด้วย \"ค่า\") ค่าใช้จ่ายคือ เดบิต ลบ เครดิต\n3. ใช้ 5 กลุ่มและรายการบัญชี → กลุ่มที่ตกลงกันไว้ ถ้าเจอบัญชีที่ไม่อยู่ในรายการ ให้ถามฉันว่าอยู่กลุ่มไหน ห้ามเดา\n4. ห้ามนับแถวรวมที่อยู่ในไฟล์\n5. สร้าง expense-summary.xlsx ใน outputs/ (ชีตสรุป + ชีตรายละเอียด) และห้ามเขียนทับไฟล์เดิม\n6. เช็กว่ายอดรวมของกลุ่มเท่ากับยอดค่าใช้จ่ายในรายการบัญชี ถ้าไม่เท่าให้แสดงส่วนต่างแล้วหยุด\n7. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นก่อนๆ ไว้ด้วย\n\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
+     "en": "Use skill-creator to turn what we just did into a Skill called expense-grouping.\nI'll run it as: /expense-grouping <file name>\n\nThe Skill should:\n1. Read only the sheet that holds the ledger lines. Ignore payroll, notes, polls and old copies. If you can't tell which sheet is the ledger, ask me.\n2. Keep only expense lines (accounts starting with \"ค่า\"). An expense is Debit minus Credit.\n3. Use the 5 groups and the account-to-group list we agreed on. If an account isn't on the list, ask me which group it belongs to. Never guess.\n4. Never include total rows from the file.\n5. Create expense-summary.xlsx in outputs/ (summary sheet + detail sheet). Never overwrite an existing file.\n6. Check that the group totals equal the expense total in the ledger. If not, show the difference and stop.\n7. Include every correction I made in the last steps.\n\nSave it in .claude/skills/expense-grouping/ in this folder.\nKeep SKILL.md short. Show it to me before saving.",
+     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ expense-grouping\nฉันจะเรียกใช้แบบนี้: /expense-grouping <ชื่อไฟล์>\n\nSkill นี้ต้อง:\n1. อ่านเฉพาะชีตที่เป็นรายการบัญชี ไม่ต้องดูเงินเดือน บันทึก โหวต หรือสำเนาเก่า ถ้าดูไม่ออกว่าชีตไหนคือรายการบัญชี ให้ถามฉัน\n2. เอาเฉพาะบรรทัดค่าใช้จ่าย (บัญชีที่ขึ้นต้นด้วย \"ค่า\") ค่าใช้จ่ายคือ เดบิต ลบ เครดิต\n3. ใช้ 5 กลุ่มและรายการบัญชี → กลุ่มที่ตกลงกันไว้ ถ้าเจอบัญชีที่ไม่อยู่ในรายการ ให้ถามฉันว่าอยู่กลุ่มไหน ห้ามเดา\n4. ห้ามนับแถวรวมที่อยู่ในไฟล์\n5. สร้าง expense-summary.xlsx ใน outputs/ (ชีตสรุป + ชีตรายละเอียด) และห้ามเขียนทับไฟล์เดิม\n6. เช็กว่ายอดรวมของกลุ่มเท่ากับยอดค่าใช้จ่ายในรายการบัญชี ถ้าไม่เท่าให้แสดงส่วนต่างแล้วหยุด\n7. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นก่อนๆ ไว้ด้วย\n\nบันทึกไว้ที่ .claude/skills/expense-grouping/ ในโฟลเดอร์นี้\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
     }
    },
    {
     "title": "ลองกับไฟล์ไตรมาส 2 แล้วปรับ Skill",
     "objective": "ใช้ Skill กับไฟล์ที่หน้าตาต่างจากเดิม และดูว่า Skill ถามเมื่อเจอสิ่งที่ไม่เคยเจอ",
     "todo": [
-     "คัดลอกไฟล์จาก Round-2/ ไปไว้ในโฟลเดอร์ที่เปิดอยู่ และเปิด Chat ใหม่ก่อนลอง"
+     "คัดลอกไฟล์จาก Round-2/ ไปไว้ในโฟลเดอร์ที่เปิดอยู่ และเปิด session ใหม่ก่อนลอง"
     ],
     "expected": "Claude หาชีตรายการบัญชีเจอเองแม้ชื่อคอลัมน์ต่าง ไม่นับแถว \"รวมทั้งหมด\" และถามว่าบัญชี \"ค่ารับรอง\" (บัญชีใหม่ที่ไม่เคยอยู่ในรายการ) ควรอยู่กลุ่มไหน",
     "tip": "ถ้า Claude จัดค่ารับรองเข้ากลุ่มเอง หรือรวมแถว \"รวมทั้งหมด\" ไปด้วย ให้สั่งแก้ Skill เช่น \"ถ้าเจอบัญชีที่ไม่อยู่ในรายการ ให้ถามก่อนทุกครั้ง\" แล้วลองใหม่",
@@ -2957,7 +3156,7 @@ const CASES = [
   ],
   "more": [
    {
-    "b": "เพิ่มกลุ่มของทีมคุณ",
+    "b": "เพิ่มกลุ่มของทีมเอง",
     "s": "ลองแก้รายการบัญชี → กลุ่มใน Skill ให้ตรงกับเกณฑ์ที่ทีมใช้จริง"
    },
    {
@@ -3074,14 +3273,15 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
      "b": "เชื่อม Apify",
      "s": "Settings → Connectors → Add custom connector → https://mcp.apify.com แล้วล็อกอิน Apify",
      "need": true
+    },
+    {
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
     }
    ],
    "files": [
@@ -3106,11 +3306,12 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นชีตกับ Template และใช้ Apify ได้",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ A4-KOL-Report จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกไฟล์",
+     "ดาวน์โหลดโฟลเดอร์ A4-KOL-Report จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup",
      "เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A4-KOL-Report",
      "เชื่อม Apify: Settings → Connectors → Add custom connector → ใส่ https://mcp.apify.com แล้วล็อกอิน Apify"
     ],
-    "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Apify ขึ้นในรายการ Connectors"
+    "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Apify ขึ้นในรายการ Connectors",
+    "tip": "ถ้า Apify ไม่ขึ้นในแท็บ Code ให้ Claude รัน <code>claude mcp add --transport http apify https://mcp.apify.com</code> แล้วเช็กด้วย <code>/mcp</code>"
    },
    {
     "title": "ให้ Claude อ่านชีตกับ Template ก่อน",
@@ -3118,8 +3319,8 @@ const CASES = [
     "expected": "Claude บอกว่ามี 3 โพสต์ TikTok คอลัมน์ตัวเลข วันที่ รูปปก และ Caption ยังว่าง ER เป็นสูตร และ Template มี 7 หน้า พร้อมรายการช่อง {{...}} ตาม speaker notes",
     "tip": "ขั้นนี้ทำให้ Claude รู้กติกาของทั้งสองฝั่งก่อน ถ้าข้ามไป Claude มักเดาเองว่าตัวเลขไหนวางตรงไหน",
     "prompt": {
-     "en": "Read kol-posts_ลิงก์โพสต์KOL.xlsx and kol-report-template.pptx, including the speaker notes.\nTell me: how many posts are in the sheet, which columns are empty and need filling, and which {{...}} placeholders the template has and where each one's value should come from.\nDon't change anything yet.",
-     "th": "อ่าน kol-posts_ลิงก์โพสต์KOL.xlsx และ kol-report-template.pptx รวมถึง speaker notes ด้วย\nบอกฉันว่า ในชีตมีกี่โพสต์ คอลัมน์ไหนยังว่างและต้องเติม และใน Template มีช่อง {{...}} อะไรบ้าง แต่ละช่องต้องเอาค่ามาจากไหน\nตอนนี้ยังไม่ต้องแก้อะไร"
+     "en": "Read kol-posts_ลิงก์โพสต์KOL.xlsx and kol-report-template.pptx, including the speaker notes.\nTell me: how many posts are in the sheet, which columns are empty and need filling, and which {{...}} placeholders the template has and where each one's value should come from.\nDon't change anything yet (setup files from CLAUDE.md are fine).",
+     "th": "อ่าน kol-posts_ลิงก์โพสต์KOL.xlsx และ kol-report-template.pptx รวมถึง speaker notes ด้วย\nบอกฉันว่า ในชีตมีกี่โพสต์ คอลัมน์ไหนยังว่างและต้องเติม และใน Template มีช่อง {{...}} อะไรบ้าง แต่ละช่องต้องเอาค่ามาจากไหน\nตอนนี้ยังไม่ต้องแก้อะไร (ไฟล์ตั้งต้นตาม CLAUDE.md สร้างได้)"
     }
    },
    {
@@ -3136,7 +3337,7 @@ const CASES = [
     "title": "เติม Template รายงาน",
     "objective": "ได้สไลด์รายงานที่มีรูปปก ตัวเลข และลิงก์ครบทุกหน้า",
     "expected": "รายงาน 7 หน้าใน Output/ คือหน้าปก ภาพรวม หน้าของแต่ละ KOL ที่มีรูปปก ตัวเลข และลิงก์ ตารางเทียบ 3 KOL และสิ่งที่ควรทำต่อ ไม่มีช่อง {{...}} เหลือ",
-    "tip": "Template นี้คือของที่ทีมใช้ซ้ำได้ เปลี่ยนสีหรือใส่โลโก้ของทีมใน Template ครั้งเดียว รายงานทุกฉบับจะได้หน้าตานั้นเอง",
+    "tip": "แทน [ชื่อแคมเปญ] ใน Prompt ก่อนกดส่ง · Template นี้คือของที่ทีมใช้ซ้ำได้ เปลี่ยนสีหรือใส่โลโก้ของทีมใน Template ครั้งเดียว รายงานทุกฉบับจะได้หน้าตานั้นเอง",
     "prompt": {
      "en": "Make the client report from the template. Copy kol-report-template.pptx to Output/kol-report-<today's date>.pptx and fill it using only the sheet in Output/.\n- Follow the speaker notes on each slide: they say where each {{...}} comes from.\n- Put each cover from Output/covers/ into its phone frame (Cover_1, Cover_2, Cover_3), keeping 9:16.\n- Make every post link clickable.\n- For totals and averages, add formulas to the sheet first, then copy the results.\n- You write only the titles and summaries, 2 lines each, in Thai. Every claim must quote a number from the sheet.\n- Campaign name: [campaign name]. Data date: today.\nWhen you're done, list any placeholder you couldn't fill.",
      "th": "ทำรายงานส่งลูกค้าจาก Template คัดลอก kol-report-template.pptx ไปไว้ที่ Output/kol-report-<วันที่วันนี้>.pptx แล้วเติมโดยใช้ข้อมูลจากชีตใน Output/ เท่านั้น\n- ทำตาม speaker notes ของแต่ละหน้า ซึ่งบอกว่าช่อง {{...}} แต่ละช่องมาจากไหน\n- วางรูปปกจาก Output/covers/ ลงในกรอบมือถือของแต่ละหน้า (Cover_1, Cover_2, Cover_3) สัดส่วน 9:16\n- ทำให้ลิงก์โพสต์กดได้ทุกลิงก์\n- ยอดรวมและค่าเฉลี่ย ให้ใส่สูตรในชีตก่อน แล้วค่อยคัดลอกผลมา\n- ส่วนที่เขียนเองได้มีแค่หัวข้อและสรุป ไม่เกิน 2 บรรทัด เป็นภาษาไทย และทุกข้อสรุปต้องอ้างตัวเลขจากชีต\n- ชื่อแคมเปญ: [ชื่อแคมเปญ] วันที่ข้อมูล: วันนี้\nเสร็จแล้วบอกด้วยว่ามีช่องไหนที่เติมไม่ได้"
@@ -3156,7 +3357,7 @@ const CASES = [
   "more": [
    {
     "b": "ดึงซ้ำตามรอบ",
-    "s": "ตั้งเวลาให้ดึงตัวเลขใหม่ทุก 7 วัน แล้วเทียบกับรอบก่อนว่ายอดโตขึ้นเท่าไร"
+    "s": "ใช้ Scheduled task ใน Claude Desktop ดึงซ้ำทุก 7 วัน แล้วเทียบกับรอบก่อนว่ายอดโตขึ้นเท่าไหร่"
    },
    {
     "b": "ใส่ค่าจ้าง KOL",
@@ -3255,13 +3456,8 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
      "b": "Skill",
-     "s": "skill-creator อยู่ใน Starter Skill Pack (ติดตั้งตอน Setup)",
+     "s": "skill-creator (ติดตั้งด้วยคำสั่ง <code>unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/</code> ไฟล์ zip อยู่ใน Workshop Files/Skills/)",
      "need": true,
      "skill": true
     }
@@ -3283,7 +3479,10 @@ const CASES = [
    ],
    "notes": [
     "แบรนด์ สินค้า และสคริปต์ทั้งหมดเป็นข้อมูลสมมติ"
-   ]
+   ],
+   "install": {
+    "code": "unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/"
+   }
   },
   "steps": [
    {
@@ -3291,7 +3490,7 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นบรีฟ ชีตคำ สคริปต์ และ Template",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ A5-Script-Check จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกไฟล์",
+     "ดาวน์โหลดโฟลเดอร์ A5-Script-Check จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup",
      "เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A5-Script-Check"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Claude เห็นไฟล์ในโฟลเดอร์"
@@ -3322,15 +3521,16 @@ const CASES = [
     "expected": "Claude แสดง SKILL.md ให้ตรวจ แล้วบันทึกเป็น Skill ชื่อ script-check / พิมพ์ / ในช่องแชทแล้วเห็น script-check",
     "tip": "Skill ไม่ผูกกับแคมเปญนี้ แคมเปญหน้าเปลี่ยนแค่บรีฟกับชีตคำ",
     "prompt": {
-     "en": "Use skill-creator to turn what we just did into a Skill called script-check.\nI'll run it as: /script-check <script file or folder>\n\nThe Skill should:\n1. Read the brief and the keyword sheet in this folder. If either is missing, ask me.\n2. Check must-have and forbidden words with a script, exact match only.\n3. Read each script against the brief for the 3 key messages and the tone.\n4. Fill a copy of script-feedback-template.xlsx in Output/. Never overwrite an existing file.\n5. Draft the message to each KOL in Thai, no more than 3 points.\n6. Include every correction I made in the last steps.\n\nKeep SKILL.md short. Show it to me before saving.",
-     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ script-check\nฉันจะเรียกใช้แบบนี้: /script-check <ไฟล์หรือโฟลเดอร์สคริปต์>\n\nSkill นี้ต้อง:\n1. อ่านบรีฟและชีตคำในโฟลเดอร์นี้ ถ้าไม่มีไฟล์ใดไฟล์หนึ่ง ให้ถามฉัน\n2. ตรวจคำที่ต้องมีและคำห้ามใช้ด้วยสคริปต์ ค้นแบบตรงตัวเท่านั้น\n3. อ่านสคริปต์แต่ละชิ้นเทียบบรีฟ ดูข้อความหลัก 3 ข้อและน้ำเสียง\n4. กรอกผลลงสำเนาของ script-feedback-template.xlsx ใน Output/ และห้ามเขียนทับไฟล์เดิม\n5. ร่างข้อความถึง KOL แต่ละคนเป็นภาษาไทย ไม่เกิน 3 ข้อ\n6. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นก่อนๆ ไว้ด้วย\n\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
+     "en": "Use skill-creator to turn what we just did into a Skill called script-check.\nI'll run it as: /script-check <script file or folder>\n\nThe Skill should:\n1. Read the brief and the keyword sheet in this folder. If either is missing, ask me.\n2. Check must-have and forbidden words with a script, exact match only.\n3. Read each script against the brief for the 3 key messages and the tone.\n4. Fill a copy of script-feedback-template.xlsx in Output/. Never overwrite an existing file.\n5. Draft the message to each KOL in Thai, no more than 3 points.\n6. Include every correction I made in the last steps.\n\nPut the word-check script from Step 1 inside the Skill folder and have SKILL.md run it. Save as a personal Skill (~/.claude/skills).\nKeep SKILL.md short. Show it to me before saving.",
+     "th": "ใช้ skill-creator เก็บสิ่งที่เพิ่งทำเป็น Skill ชื่อ script-check\nฉันจะเรียกใช้แบบนี้: /script-check <ไฟล์หรือโฟลเดอร์สคริปต์>\n\nSkill นี้ต้อง:\n1. อ่านบรีฟและชีตคำในโฟลเดอร์นี้ ถ้าไม่มีไฟล์ใดไฟล์หนึ่ง ให้ถามฉัน\n2. ตรวจคำที่ต้องมีและคำห้ามใช้ด้วยสคริปต์ ค้นแบบตรงตัวเท่านั้น\n3. อ่านสคริปต์แต่ละชิ้นเทียบบรีฟ ดูข้อความหลัก 3 ข้อและน้ำเสียง\n4. กรอกผลลงสำเนาของ script-feedback-template.xlsx ใน Output/ และห้ามเขียนทับไฟล์เดิม\n5. ร่างข้อความถึง KOL แต่ละคนเป็นภาษาไทย ไม่เกิน 3 ข้อ\n6. ใส่ทุกจุดที่ฉันสั่งแก้ในขั้นก่อนๆ ไว้ด้วย\n\nใส่สคริปต์ค้นคำจาก Step 1 ไว้ในโฟลเดอร์ของ Skill และให้ SKILL.md เรียกใช้สคริปต์นั้น บันทึกเป็น Skill ส่วนตัว (~/.claude/skills)\nเขียน SKILL.md ให้สั้น และให้ฉันดูก่อนบันทึก"
     }
    },
    {
     "title": "ลองกับสคริปต์ชิ้นใหม่",
     "objective": "ใช้ Skill กับสคริปต์ที่ไม่เคยเห็น ด้วยคำสั่งเดียว",
     "todo": [
-     "คัดลอก round-2/script-kol-d.md ไปไว้ในโฟลเดอร์ที่เปิดอยู่ แล้วเปิด Chat ใหม่ก่อนลอง"
+     "คัดลอก round-2/script-kol-d.md ไปไว้ในโฟลเดอร์ที่เปิดอยู่",
+     "เปิด session ใหม่ก่อนลอง"
     ],
     "expected": "D ได้ผล \"แก้\" เพราะเจอคำห้ามใช้ รักษา และ 100% และขาด #ad / #ได้รับการสนับสนุน พร้อมร่างข้อความถึง KOL",
     "tip": "ถ้า Skill พลาดจุดไหน ให้สั่งแก้ Skill ตรงจุดนั้นแล้วลองใหม่ ไม่ต้องสร้างใหม่ทั้งหมด",
@@ -3447,9 +3647,10 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
     }
    ],
    "files": [
@@ -3474,7 +3675,7 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นชีตค่าจ้างและ Template",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ A6-KOL-Payment-Docs จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกไฟล์",
+     "ดาวน์โหลดโฟลเดอร์ A6-KOL-Payment-Docs จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup",
      "เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A6-KOL-Payment-Docs"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Claude เห็นไฟล์ในโฟลเดอร์"
@@ -3483,10 +3684,10 @@ const CASES = [
     "title": "ให้ Claude เช็กชีตก่อนออกเอกสาร",
     "objective": "รู้ว่าใครพร้อมออกเอกสาร และใครข้อมูลยังไม่ครบ",
     "expected": "พร้อม 4 คน · KOL สมมติ 4 ขาดเลขที่บัญชีและเลขประจำตัวผู้เสียภาษี",
-    "tip": "ถ้า Claude บอกว่าเลขที่เอกสารหรือยอดสุทธิว่าง แปลว่าอ่านสูตรแทนค่า ให้สั่งว่า \"อ่านค่าที่คำนวณแล้วของสูตร\"",
+    "tip": "ถ้า Claude บอกว่าเลขที่เอกสารหรือยอดสุทธิว่าง แปลว่าไฟล์เก็บไว้แค่สูตร ยังไม่มีค่าที่คำนวณแล้ว (มักเกิดกับไฟล์ที่สร้างด้วยโปรแกรมอื่นแล้วยังไม่เคยเปิดใน Excel) ให้เปิดไฟล์ใน Excel แล้ว Save ใหม่หนึ่งครั้ง จากนั้นให้ Claude อ่านอีกรอบ",
     "prompt": {
-     "en": "Read kol-payments_ค่าจ้างKOL.xlsx and payment-request-template.docx.\nList every {{...}} in the template and the sheet column each one comes from.\nThen check each row: is everything the template needs filled in? Show a table: KOL → ready or missing → what's missing.\nRead the calculated values of the formula columns; don't recalculate them. Don't create anything yet.",
-     "th": "อ่าน kol-payments_ค่าจ้างKOL.xlsx และ payment-request-template.docx\nบอกช่อง {{...}} ทุกช่องใน Template และคอลัมน์ในชีตที่แต่ละช่องต้องใช้\nจากนั้นเช็กทีละแถวว่ามีข้อมูลครบตามที่ Template ต้องใช้ไหม แสดงตาราง: KOL → พร้อมหรือขาด → ขาดอะไร\nให้อ่านค่าที่สูตรคำนวณไว้แล้ว ห้ามคิดใหม่เอง ตอนนี้ยังไม่ต้องสร้างอะไร"
+     "en": "Read kol-payments_ค่าจ้างKOL.xlsx and payment-request-template.docx.\nList every {{...}} in the template and the sheet column each one comes from.\nThen check each row: is everything the template needs filled in? Show a table: KOL → ready or missing → what's missing.\nRead the calculated values of the formula columns; don't recalculate them. If a formula cell has no saved value, stop and tell me; don't calculate it. Don't create anything yet.",
+     "th": "อ่าน kol-payments_ค่าจ้างKOL.xlsx และ payment-request-template.docx\nบอกช่อง {{...}} ทุกช่องใน Template และคอลัมน์ในชีตที่แต่ละช่องต้องใช้\nจากนั้นเช็กทีละแถวว่ามีข้อมูลครบตามที่ Template ต้องใช้ไหม แสดงตาราง: KOL → พร้อมหรือขาด → ขาดอะไร\nให้อ่านค่าที่สูตรคำนวณไว้แล้ว ห้ามคิดใหม่เอง ถ้าเซลล์สูตรไหนไม่มีค่าที่บันทึกไว้ ให้หยุดแล้วบอกฉัน ห้ามคำนวณเอง ตอนนี้ยังไม่ต้องสร้างอะไร"
     }
    },
    {
@@ -3630,9 +3831,10 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
     }
    ],
    "files": [
@@ -3662,7 +3864,7 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นไฟล์ทั้งหมดของแคมเปญ",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ A1-Data-to-One-File จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกไฟล์",
+     "ดาวน์โหลดโฟลเดอร์ A1-Data-to-One-File จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup",
      "เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A1-Data-to-One-File"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Claude เห็นไฟล์ในโฟลเดอร์"
@@ -3673,8 +3875,8 @@ const CASES = [
     "expected": "Claude บอกว่าเชื่อมด้วยเดือนและโค้ดส่วนลด (LUMI-A ถึง LUMI-E = KOL แต่ละคน, LUMI10 = โฆษณา) มีตารางชื่อคอลัมน์ และเจอว่า Saves ของ KOL D โพสต์ 9 ก.ย. ยังว่าง",
     "tip": "ถ้า Claude ยังไม่พูดถึงโค้ดส่วนลด ให้ถามว่า \"ยอดขายของ KOL แต่ละคนดูจากอะไรได้บ้าง\"",
     "prompt": {
-     "en": "Read every file in this folder, including campaign-info_ข้อมูลแคมเปญ.md and the images folder.\n\nTell me:\n1. What each file contains (one line each).\n2. How the files connect: which column links media spend, KOL results and sales together.\n3. Columns that mean the same thing but have different names across files (e.g. spend vs cost). Show a table: file → column → what it means → the name we'll use.\n4. Anything missing or blank.\n\nDon't create or change any file yet. Wait for my approval.",
-     "th": "อ่านทุกไฟล์ในโฟลเดอร์นี้ รวมถึง campaign-info_ข้อมูลแคมเปญ.md และโฟลเดอร์ images\n\nบอกฉันว่า:\n1. แต่ละไฟล์มีข้อมูลอะไร (ไฟล์ละ 1 บรรทัด)\n2. ไฟล์เหล่านี้เชื่อมกันอย่างไร คอลัมน์ไหนใช้เชื่อมค่าโฆษณา ผลงาน KOL และยอดขายเข้าด้วยกัน\n3. คอลัมน์ที่ความหมายเดียวกันแต่แต่ละไฟล์ตั้งชื่อต่างกัน (เช่น ค่าโฆษณา กับ cost) ทำเป็นตาราง: ไฟล์ → คอลัมน์ → หมายถึงอะไร → ชื่อที่เราจะใช้\n4. ข้อมูลที่ขาดหรือช่องที่ว่าง\n\nตอนนี้ยังไม่ต้องสร้างหรือแก้ไฟล์ใด รอให้ฉันอนุมัติก่อน"
+     "en": "Read every file in this folder, including campaign-info_ข้อมูลแคมเปญ.md and the images folder.\n\nTell me:\n1. What each file contains (one line each).\n2. How the files connect: which column links media spend, KOL results and sales together.\n3. Columns that mean the same thing but have different names across files (e.g. spend vs cost). Show a table: file → column → what it means → the name we'll use.\n4. Anything missing or blank.\n\nDon't create or change any file yet (setup files from CLAUDE.md are fine). Wait for my approval.",
+     "th": "อ่านทุกไฟล์ในโฟลเดอร์นี้ รวมถึง campaign-info_ข้อมูลแคมเปญ.md และโฟลเดอร์ images\n\nบอกฉันว่า:\n1. แต่ละไฟล์มีข้อมูลอะไร (ไฟล์ละ 1 บรรทัด)\n2. ไฟล์เหล่านี้เชื่อมกันอย่างไร คอลัมน์ไหนใช้เชื่อมค่าโฆษณา ผลงาน KOL และยอดขายเข้าด้วยกัน\n3. คอลัมน์ที่ความหมายเดียวกันแต่แต่ละไฟล์ตั้งชื่อต่างกัน (เช่น ค่าโฆษณา กับ cost) ทำเป็นตาราง: ไฟล์ → คอลัมน์ → หมายถึงอะไร → ชื่อที่เราจะใช้\n4. ข้อมูลที่ขาดหรือช่องที่ว่าง\n\nตอนนี้ยังไม่ต้องสร้างหรือแก้ไฟล์ไหน (ไฟล์ตั้งต้นตาม CLAUDE.md สร้างได้) รอให้ฉันอนุมัติก่อน"
     }
    },
    {
@@ -3683,15 +3885,15 @@ const CASES = [
     "expected": "มีไฟล์ Output/campaign-master.xlsx ครบ 6 ชีต แถวรวมในชีต Summary ได้ยอดขายรวม 2,145,476 บาท ใช้จ่ายรวม 503,000 บาท และ ROAS 4.27 เท่า ชีต Missing data มี Saves ของ KOL D",
     "tip": "คลิกช่องยอดรวมดูว่าเป็นสูตรจริงไหม แล้วสุ่มเทียบ 1 แถวกับไฟล์ที่เขียนไว้ในคอลัมน์ Source",
     "prompt": {
-     "en": "Approved. Create campaign-master.xlsx in a new folder called Output, with these sheets:\n- Summary by month: Month · Meta spend · TikTok spend · KOL fee · Total spend · Shopee sales · Website sales · Total sales · ROAS, plus a total row for the 3 months\n- Media: Meta and TikTok in one table with the same column names\n- KOL_Posts: one row per post, with Engagement and ER (%)\n- KOL_Summary: one row per KOL: fee, code, views, ER, CPV, CPE, units and sales through their code, sales ÷ fee, and the image file name\n- Sales: Shopee and website in one table, with a column saying where each sale came from (which KOL, ads code LUMI10, or no code)\n- Missing data\n\nRules:\n- 1 row = 1 record. Every sheet has a \"Source\" column with the original file name.\n- Totals, ER, CPV, CPE, ROAS and sales ÷ fee must be Excel formulas, not numbers you calculate.\n- Unit in the column header (THB, %). Months as YYYY-MM.\n- Never invent numbers. If something is blank, leave it blank and list it in \"Missing data\" with which numbers it affects.\nDon't change the original files.",
-     "th": "อนุมัติ สร้างไฟล์ campaign-master.xlsx ไว้ในโฟลเดอร์ใหม่ชื่อ Output โดยมีชีตตามนี้:\n- Summary รายเดือน: เดือน · ค่าโฆษณา Meta · ค่าโฆษณา TikTok · ค่าจ้าง KOL · ใช้จ่ายรวม · ยอดขาย Shopee · ยอดขายเว็บไซต์ · ยอดขายรวม · ROAS และแถวรวม 3 เดือน\n- Media: รวม Meta กับ TikTok ไว้ตารางเดียว ใช้ชื่อคอลัมน์ชุดเดียวกัน\n- KOL_Posts: 1 แถวต่อ 1 โพสต์ พร้อม Engagement และ ER (%)\n- KOL_Summary: 1 แถวต่อ KOL 1 คน: ค่าจ้าง โค้ด Views ER CPV CPE จำนวนชิ้นและยอดขายผ่านโค้ด ยอดขาย ÷ ค่าจ้าง และชื่อไฟล์รูป\n- Sales: รวม Shopee กับเว็บไซต์ไว้ตารางเดียว มีคอลัมน์บอกว่ายอดนั้นมาจากไหน (KOL คนไหน โค้ดโฆษณา LUMI10 หรือไม่ใช้โค้ด)\n- Missing data\n\nกติกา:\n- 1 แถว = 1 รายการ ทุกชีตมีคอลัมน์ \"Source\" บอกชื่อไฟล์ต้นทาง\n- ยอดรวม ER CPV CPE ROAS และยอดขาย ÷ ค่าจ้าง ต้องเป็นสูตร Excel ไม่ใช่ตัวเลขที่คุณคิดเอง\n- หน่วยอยู่ที่หัวคอลัมน์ (บาท, %) เดือนเขียนแบบ YYYY-MM\n- ห้ามแต่งตัวเลข ช่องไหนว่างให้เว้นว่างไว้ แล้วลงในชีต \"Missing data\" พร้อมบอกว่ากระทบตัวเลขไหน\nห้ามแก้ไฟล์ต้นฉบับ"
+     "en": "Approved. Create campaign-master.xlsx in a new folder called Output, with these sheets:\n- Summary by month: Month · Meta spend · TikTok spend · KOL fee · Total spend · Shopee sales · Website sales · Total sales · ROAS, plus a total row for the 3 months\n- Media: Meta and TikTok in one table with the same column names\n- KOL_Posts: one row per post, with Engagement and ER (%)\n- KOL_Summary: one row per KOL: fee, code, views, ER, CPV, CPE, units and sales through their code, sales ÷ fee, and the image file name\n- Sales: Shopee and website in one table, with a column saying where each sale came from (which KOL, ads code LUMI10, or no code)\n- Missing data\n\nRules:\n- 1 row = 1 record. Every sheet has a \"Source\" column with the original file name.\n- Totals, ER, CPV, CPE, ROAS and sales ÷ fee must be Excel formulas, not numbers you calculate.\n- Unit in the column header (THB, %). Months as YYYY-MM.\n- Never invent numbers. If something is blank, leave it blank and list it in \"Missing data\" with which numbers it affects.\nDon't change the original files.\nAfter saving, recalculate the file (LibreOffice headless if installed) and show total sales, total spend and ROAS from the formulas next to the same totals computed directly from the source files.",
+     "th": "อนุมัติ สร้างไฟล์ campaign-master.xlsx ไว้ในโฟลเดอร์ใหม่ชื่อ Output โดยมีชีตตามนี้:\n- Summary รายเดือน: เดือน · ค่าโฆษณา Meta · ค่าโฆษณา TikTok · ค่าจ้าง KOL · ใช้จ่ายรวม · ยอดขาย Shopee · ยอดขายเว็บไซต์ · ยอดขายรวม · ROAS และแถวรวม 3 เดือน\n- Media: รวม Meta กับ TikTok ไว้ตารางเดียว ใช้ชื่อคอลัมน์ชุดเดียวกัน\n- KOL_Posts: 1 แถวต่อ 1 โพสต์ พร้อม Engagement และ ER (%)\n- KOL_Summary: 1 แถวต่อ KOL 1 คน: ค่าจ้าง โค้ด Views ER CPV CPE จำนวนชิ้นและยอดขายผ่านโค้ด ยอดขาย ÷ ค่าจ้าง และชื่อไฟล์รูป\n- Sales: รวม Shopee กับเว็บไซต์ไว้ตารางเดียว มีคอลัมน์บอกว่ายอดนั้นมาจากไหน (KOL คนไหน โค้ดโฆษณา LUMI10 หรือไม่ใช้โค้ด)\n- Missing data\n\nกติกา:\n- 1 แถว = 1 รายการ ทุกชีตมีคอลัมน์ \"Source\" บอกชื่อไฟล์ต้นทาง\n- ยอดรวม ER CPV CPE ROAS และยอดขาย ÷ ค่าจ้าง ต้องเป็นสูตร Excel ไม่ใช่ตัวเลขที่คุณคิดเอง\n- หน่วยอยู่ที่หัวคอลัมน์ (บาท, %) เดือนเขียนแบบ YYYY-MM\n- ห้ามแต่งตัวเลข ช่องไหนว่างให้เว้นว่างไว้ แล้วลงในชีต \"Missing data\" พร้อมบอกว่ากระทบตัวเลขไหน\nห้ามแก้ไฟล์ต้นฉบับ\nบันทึกแล้วให้คำนวณสูตรในไฟล์ใหม่อีกรอบ (ใช้ LibreOffice แบบ headless ถ้ามีในเครื่อง) แล้วแสดงยอดขายรวม ยอดใช้จ่ายรวม และ ROAS ที่ได้จากสูตร เทียบกับยอดเดียวกันที่คำนวณตรงจากไฟล์ต้นทาง"
     }
    }
   ],
   "more": [
    {
     "b": "อยากได้ตัวเลขโพสต์แบบสด",
-    "s": "ดูเคส KOL Report ที่ดึงตัวเลขจาก TikTok ผ่าน Apify แล้วเอาชีตที่ได้มาแทนไฟล์ kol_ผลงานโพสต์.xlsx"
+    "s": "ดูเคส A4 KOL Report ที่ดึงตัวเลขจาก TikTok ผ่าน Apify แล้วเอาชีตที่ได้มาแทนไฟล์ kol_ผลงานโพสต์.xlsx"
    },
    {
     "b": "ต่อเคส A2",
@@ -3783,9 +3985,10 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
     }
    ],
    "files": [
@@ -3813,7 +4016,7 @@ const CASES = [
     "objective": "มีไฟล์ Output/campaign-master.xlsx พร้อมใช้",
     "todo": [
      "ทำ A1 เสร็จแล้ว: เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A1-Data-to-One-File เดิม",
-     "ยังไม่ได้ทำ A1: ดาวน์โหลดโฟลเดอร์ A2-One-File-to-Many-Reports จากปุ่ม Agency Files ในหน้าแรก (Setup) แตกไฟล์ แล้วเลือกโฟลเดอร์นี้ใน Claude Code แทน"
+     "ยังไม่ได้ทำ A1: ดาวน์โหลดโฟลเดอร์ A2-One-File-to-Many-Reports จากปุ่ม Agency Files ในหน้าแรก (Setup) แตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup แล้วเลือกโฟลเดอร์นี้ใน Claude Code แทน"
     ],
     "expected": "มีไฟล์ Output/campaign-master.xlsx และ Claude เห็นโฟลเดอร์ images"
    },
@@ -3833,8 +4036,8 @@ const CASES = [
     "expected": "ได้ลิงก์ Artifact ที่เปิดดู Dashboard ได้ ตัวเลขบนการ์ดตรงกับสไลด์หน้า 2",
     "tip": "รูปที่อยู่ในเครื่องอาจไม่ขึ้นบนลิงก์ Artifact ถ้าไม่ขึ้น ให้สั่ง Claude ฝังรูปเข้าไปในไฟล์ หรือตัดรูปออกจากตาราง",
     "prompt": {
-     "en": "Using only Output/campaign-master.xlsx, build a single-file Output/dashboard.html:\n- Top: 4 number cards (total sales vs target, total spend vs budget, ROAS, total KOL views)\n- Chart: spend vs sales by month\n- Chart: where sales came from\n- Table: one row per KOL with photo, views, ER, CPE, fee, sales through code, sales ÷ fee\n- Table: Meta vs TikTok\n- A note under the KOL table about the missing data\nSame look as the slides. Chart.js from cdnjs. Numbers with thousand separators and units. Never invent numbers.\nThen publish it as an Artifact so I get a shareable link.",
-     "th": "ใช้ข้อมูลจาก Output/campaign-master.xlsx เท่านั้น สร้าง Output/dashboard.html ไฟล์เดียว:\n- บนสุด: การ์ดตัวเลข 4 ใบ (ยอดขายรวมเทียบเป้า ใช้จ่ายรวมเทียบงบ ROAS และ Views รวมของ KOL)\n- กราฟ: ใช้จ่ายเทียบยอดขายรายเดือน\n- กราฟ: ยอดขายมาจากไหน\n- ตาราง: 1 แถวต่อ KOL 1 คน มีรูป Views ER CPE ค่าจ้าง ยอดขายผ่านโค้ด และยอดขาย ÷ ค่าจ้าง\n- ตาราง: เทียบ Meta กับ TikTok\n- หมายเหตุใต้ตาราง KOL เรื่องข้อมูลที่ขาด\nหน้าตาเหมือนสไลด์ ใช้ Chart.js จาก cdnjs ตัวเลขมีคอมมาและหน่วย ห้ามแต่งตัวเลข\nจากนั้นเผยแพร่เป็น Artifact ให้ได้ลิงก์ที่แชร์ได้"
+     "en": "Using only Output/campaign-master.xlsx, build a single-file Output/dashboard.html:\n- Top: 4 number cards (total sales vs target, total spend vs budget, ROAS, total KOL views)\n- Chart: spend vs sales by month\n- Chart: where sales came from\n- Table: one row per KOL with photo, views, ER, CPE, fee, sales through code, sales ÷ fee\n- Table: Meta vs TikTok\n- A note under the KOL table about the missing data\nSame look as the slides. Chart.js from cdnjs. Numbers with thousand separators and units. Never invent numbers.\nEmbed the KOL photos in the HTML (base64) so they show on the shared link.\nThen publish it as an Artifact so I get a shareable link.",
+     "th": "ใช้ข้อมูลจาก Output/campaign-master.xlsx เท่านั้น สร้าง Output/dashboard.html ไฟล์เดียว:\n- บนสุด: การ์ดตัวเลข 4 ใบ (ยอดขายรวมเทียบเป้า ใช้จ่ายรวมเทียบงบ ROAS และ Views รวมของ KOL)\n- กราฟ: ใช้จ่ายเทียบยอดขายรายเดือน\n- กราฟ: ยอดขายมาจากไหน\n- ตาราง: 1 แถวต่อ KOL 1 คน มีรูป Views ER CPE ค่าจ้าง ยอดขายผ่านโค้ด และยอดขาย ÷ ค่าจ้าง\n- ตาราง: เทียบ Meta กับ TikTok\n- หมายเหตุใต้ตาราง KOL เรื่องข้อมูลที่ขาด\nหน้าตาเหมือนสไลด์ ใช้ Chart.js จาก cdnjs ตัวเลขมีคอมมาและหน่วย ห้ามแต่งตัวเลข\nฝังรูป KOL ลงในไฟล์ HTML (base64) เพื่อให้รูปขึ้นบนลิงก์ที่แชร์\nจากนั้นเผยแพร่เป็น Artifact ให้ได้ลิงก์ที่แชร์ได้"
     }
    },
    {
@@ -3851,11 +4054,11 @@ const CASES = [
   "more": [
    {
     "b": "ใช้ Template ของเอเจนซี่",
-    "s": "ดูเคส KOL Report ที่เติมรายงานลง Template เดิม หน้าตาเหมือนกันทุกครั้ง"
+    "s": "ดูเคส A4 KOL Report ที่เติมรายงานลง Template เดิม หน้าตาเหมือนกันทุกครั้ง"
    },
    {
     "b": "เดือนหน้าสั่งคำเดียว",
-    "s": "ให้ Claude เขียน CLAUDE.md ประจำโฟลเดอร์ เก็บวิธีจับคู่และรูปแบบรายงานไว้ เดือนหน้าวางไฟล์ใหม่แล้วสั่ง \"อัปเดตรายงานเดือนนี้\""
+    "s": "ให้ Claude เก็บวิธีทำรายงานเป็น workflows/monthly-report.md ตาม CLAUDE.md จาก Setup เดือนหน้าสั่ง \"อัปเดตรายงานเดือนนี้\""
    }
   ],
   "workflow": [
@@ -3943,14 +4146,10 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation",
-     "need": true
-    },
-    {
-     "b": "Skill: skill-creator",
-     "s": "อยู่ใน Starter Skill Pack แล้ว",
-     "need": true
+     "b": "Skill",
+     "s": "skill-creator (ติดตั้งด้วยคำสั่ง <code>unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/</code> ไฟล์ zip อยู่ใน Workshop Files/Skills/)",
+     "need": true,
+     "skill": true
     }
    ],
    "files": [
@@ -3968,7 +4167,10 @@ const CASES = [
    ],
    "notes": [
     "แบรนด์ KOL และตัวเลขทั้งหมดเป็นข้อมูลปลอม"
-   ]
+   ],
+   "install": {
+    "code": "unzip ~/Downloads/skill-creator.zip -d ~/.claude/skills/"
+   }
   },
   "steps": [
    {
@@ -3976,7 +4178,7 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นของเก่าทั้ง 3 แคมเปญ และบันทึกของลูกค้าใหม่",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ A3-Materials-to-Playbook จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกไฟล์",
+     "ดาวน์โหลดโฟลเดอร์ A3-Materials-to-Playbook จากปุ่ม Agency Files ในหน้าแรก (Setup) แล้วแตกโฟลเดอร์ไว้ในโฟลเดอร์ทำงานที่มี CLAUDE.md จาก Setup",
      "เปิด Claude Desktop → แท็บ Code (Claude Code) → เลือกโฟลเดอร์ A3-Materials-to-Playbook"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท และ Claude เห็นไฟล์ในโฟลเดอร์"
@@ -4017,15 +4219,15 @@ const CASES = [
     "expected": "มี Skill campaign-playbook ใช้งานได้ และผลที่ได้ใกล้เคียงกับ Step 3",
     "tip": "หลังจบแคมเปญจริง ให้สั่ง \"อัปเดต playbook จากผลแคมเปญนี้\" playbook จะได้แม่นขึ้นทุกรอบ",
     "prompt": {
-     "en": "Use skill-creator to make a Skill called campaign-playbook.\nInput: a client brief or meeting notes. Output: the same 3 files as Step 3.\nPut playbook.md, report-template_ฟ้าขาว.pptx and the empty content plan template inside the Skill.\nRules: follow the playbook, max 3 key messages, write [รอลูกค้ายืนยัน] for anything missing, never invent numbers.\nThen test it on new-client_บรีฟลูกค้าใหม่.md and show me what changed compared to Step 3.",
-     "th": "ใช้ skill-creator สร้าง Skill ชื่อ campaign-playbook\nรับ: บรีฟลูกค้าหรือบันทึกประชุม ส่งออก: ไฟล์ 3 ชิ้นแบบเดียวกับ Step 3\nใส่ playbook.md, report-template_ฟ้าขาว.pptx และ template แผนคอนเทนต์เปล่าไว้ใน Skill\nกติกา: ทำตาม playbook ข้อความหลักไม่เกิน 3 ข้อ ข้อมูลไหนขาดให้เขียน [รอลูกค้ายืนยัน] ห้ามแต่งตัวเลข\nจากนั้นลองใช้กับ new-client_บรีฟลูกค้าใหม่.md แล้วบอกว่าผลต่างจาก Step 3 ตรงไหน"
+     "en": "Use skill-creator to make a personal Skill called campaign-playbook (save it in ~/.claude/skills so it works in any folder).\nInput: a client brief or meeting notes. Output: the same 3 files as Step 3.\nBundle playbook.md, the report template and the empty content-plan template.\nRules: follow the playbook, max 3 key messages, [รอลูกค้ายืนยัน] for anything missing, never invent numbers.\nShow me SKILL.md before saving.\nThen test it on new-client_บรีฟลูกค้าใหม่.md into Output/skill-test/ and list what differs from Step 3.",
+     "th": "ใช้ skill-creator สร้าง Skill ส่วนตัวชื่อ campaign-playbook (บันทึกไว้ใน ~/.claude/skills เพื่อให้ใช้ได้ทุกโฟลเดอร์)\nรับ: บรีฟลูกค้าหรือบันทึกประชุม ส่งออก: ไฟล์ 3 ชิ้นแบบเดียวกับ Step 3\nใส่ playbook.md, Template รายงาน และ Template แผนคอนเทนต์เปล่าไว้ใน Skill\nกติกา: ทำตาม playbook ข้อความหลักไม่เกิน 3 ข้อ ข้อมูลไหนขาดให้เขียน [รอลูกค้ายืนยัน] ห้ามแต่งตัวเลข\nให้ฉันดู SKILL.md ก่อนบันทึก\nจากนั้นลองใช้กับ new-client_บรีฟลูกค้าใหม่.md โดยเก็บผลไว้ใน Output/skill-test/ แล้วลิสต์ว่าผลต่างจาก Step 3 ตรงไหน"
     }
    }
   ],
   "more": [
    {
     "b": "ปิดวงจร",
-    "s": "พอแคมเปญ Koko Shield จบ เอาไฟล์ผลมารวมแบบ Workshop 1 ทำรายงานจากโครงที่เตรียมไว้แบบ Workshop 2 แล้วกลับมาอัปเดต playbook"
+    "s": "พอแคมเปญ Koko Shield จบ เอาไฟล์ผลมารวมแบบ A1 ทำรายงานจากโครงที่เตรียมไว้แบบ A2 แล้วกลับมาอัปเดต playbook"
    },
    {
     "b": "ถอดสไตล์งานนำเสนอ",
@@ -4125,9 +4327,15 @@ const CASES = [
    ],
    "settings": [
     {
-     "b": "เปิด Code execution",
-     "s": "Settings → Capabilities → Code execution and file creation (ทำให้ Claude สร้างไฟล์สไลด์ให้เราได้)",
+     "b": "เปิด Create and edit files",
+     "s": "Settings → Capabilities → Create and edit files (ทำให้ Claude สร้างไฟล์สไลด์ให้เราได้)",
      "need": true
+    },
+    {
+     "b": "Skill",
+     "s": "ไม่ต้องใช้ Skill",
+     "need": false,
+     "skill": true
     }
    ],
    "files": [
@@ -4153,7 +4361,8 @@ const CASES = [
     "objective": "มี Excel กับเทมเพลตสไลด์พร้อมอยู่ในแชทใหม่",
     "todo": [
      "ดาวน์โหลดโฟลเดอร์ Case-5-Template-Slides จากปุ่ม Resources ในหน้าแรก (Setup) แล้วแตกไฟล์ zip",
-     "เปิดแชทใหม่ใน Claude แล้วแนบไฟล์ 2 ไฟล์: ครัวป้าน้อย-master.xlsx และ ครัวป้าน้อย-report-template.pptx"
+     "เปิดแชทใหม่ใน Claude แล้วแนบไฟล์ 2 ไฟล์: ครัวป้าน้อย-master.xlsx และ ครัวป้าน้อย-report-template.pptx",
+     "หรือเปิดโฟลเดอร์นี้ในแท็บ Code ของ Claude Desktop (Claude Code) แทนการแนบไฟล์ ใช้ Prompt ชุดเดียวกันได้"
     ],
     "expected": "เห็นชื่อไฟล์ทั้ง 2 อยู่ในช่องแชท พร้อมส่ง"
    },
@@ -4173,8 +4382,8 @@ const CASES = [
     "expected": "ได้ไฟล์ ครัวป้าน้อย-report.pptx 6 หน้า เปิดแล้วหน้าตาเหมือนเทมเพลตเป๊ะ แต่มีตัวเลขและหัวสไลด์ครบทุกหน้า",
     "tip": "ถ้าหน้าไหนข้อความล้นกรอบ ให้สั่งว่า \"หน้า 3 ข้อความล้น ย่อให้พอดีโดยไม่เปลี่ยนขนาดฟอนต์\"",
     "prompt": {
-     "en": "The plan looks good. Now fill the template with the data and save it as ครัวป้าน้อย-report.pptx.\n\nRules:\n- Use the template as it is. Don't change layouts, fonts, colours or positions. Only fill in the empty spots.\n- Every number must come from the Excel file. If a number is missing, write \"N/A\" and tell me. Never invent numbers.\n- If you calculate something yourself (like a growth %), say the formula in the speaker notes.\n- Each slide title is a one-sentence takeaway with a number.\n- Put a small source line at the bottom of each slide: sheet name from the Excel.",
-     "th": "แผนโอเคแล้ว ให้เอาข้อมูลไปใส่ในเทมเพลตเลย แล้วบันทึกเป็นไฟล์ ครัวป้าน้อย-report.pptx\n\nกติกา:\n- ใช้เทมเพลตตามเดิม ห้ามเปลี่ยนเลย์เอาต์ ฟอนต์ สี หรือตำแหน่ง ให้เติมเฉพาะช่องที่ว่างอยู่\n- ตัวเลขทุกตัวต้องมาจากไฟล์ Excel ถ้าไม่มีให้เขียน \"N/A\" แล้วบอกฉัน ห้ามแต่งตัวเลข\n- ถ้าตัวเลขไหน Claude คำนวณเอง เช่น % การเติบโต ให้เขียนวิธีคิดไว้ใน speaker notes\n- หัวสไลด์ทุกหน้าเป็นประโยคสรุปที่มีตัวเลข\n- ใส่บรรทัดที่มาเล็กๆ ไว้ล่างทุกหน้า บอกชื่อชีตใน Excel"
+     "en": "The plan looks good. Now fill the template with the data and save it as ครัวป้าน้อย-report.pptx.\n\nRules:\n- Use the template as it is. Don't change layouts, fonts, colours or positions. Only fill in the empty spots.\n- Every number must come from the Excel file. If a number is missing, write \"N/A\" and tell me. Never invent numbers.\n- If you calculate something yourself (like a growth %), say the formula in the speaker notes.\n- Each slide title is a one-sentence takeaway with a number.\n- Put a small source line at the bottom of each slide: sheet name from the Excel.\n- Keep the template's fonts; if a Thai font is missing, tell me instead of substituting.",
+     "th": "แผนโอเคแล้ว ให้เอาข้อมูลไปใส่ในเทมเพลตเลย แล้วบันทึกเป็นไฟล์ ครัวป้าน้อย-report.pptx\n\nกติกา:\n- ใช้เทมเพลตตามเดิม ห้ามเปลี่ยนเลย์เอาต์ ฟอนต์ สี หรือตำแหน่ง ให้เติมเฉพาะช่องที่ว่างอยู่\n- ตัวเลขทุกตัวต้องมาจากไฟล์ Excel ถ้าไม่มีให้เขียน \"N/A\" แล้วบอกฉัน ห้ามแต่งตัวเลข\n- ถ้าตัวเลขไหน Claude คำนวณเอง เช่น % การเติบโต ให้เขียนวิธีคิดไว้ใน speaker notes\n- หัวสไลด์ทุกหน้าเป็นประโยคสรุปที่มีตัวเลข\n- ใส่บรรทัดที่มาเล็กๆ ไว้ล่างทุกหน้า บอกชื่อชีตใน Excel\n- ใช้ฟอนต์ตามเทมเพลต ถ้าไม่มีฟอนต์ไทยตัวไหน ให้บอกฉัน ห้ามเปลี่ยนเป็นฟอนต์อื่นเอง"
     }
    },
    {
@@ -4188,10 +4397,10 @@ const CASES = [
     }
    },
    {
-    "title": "ใช้เทมเพลตเดิมกับกิจการของตัวเอง",
+    "title": "ทำฉบับสั้นจากเทมเพลตเดิม",
     "objective": "เห็นว่าเทมเพลตเดียวกันเอาไปทำสไลด์เวอร์ชันอื่นได้ เช่น ฉบับสั้นสำหรับคนอีกกลุ่ม",
     "expected": "ได้สไลด์ 3 หน้าที่หน้าตาเหมือนฉบับเต็ม แต่เนื้อหาเฉพาะสาขาอารีย์",
-    "tip": "อยากลองกับกิจการของคุณเอง เปลี่ยนไฟล์ Excel เป็นของตัวเอง (หรือข้อมูลสมมติของกิจการตัวเอง) แล้วใช้ Step 1 ซ้ำได้เลย",
+    "tip": "อยากลองกับกิจการของตัวเอง เปลี่ยนไฟล์ Excel เป็นของตัวเอง (หรือข้อมูลสมมติของกิจการตัวเอง) แล้วใช้ Step 1 ซ้ำได้เลย",
     "prompt": {
      "en": "Using the same template and the same Excel file, make a shorter version for the manager of the Ari branch: 3 slides only (how the Ari branch is doing, how it compares with the other branches, and one thing to do next month).\nSame rules as before. Save it as ครัวป้าน้อย-report-ari.pptx.",
      "th": "ใช้เทมเพลตเดิมกับไฟล์ Excel เดิม ทำฉบับสั้นสำหรับผู้จัดการสาขาอารีย์ เอาแค่ 3 หน้า (สาขาอารีย์ทำได้เป็นอย่างไร เทียบกับสาขาอื่น และสิ่งที่ควรทำเดือนหน้า 1 อย่าง)\nกติกาเหมือนเดิมทุกข้อ บันทึกเป็น ครัวป้าน้อย-report-ari.pptx"
@@ -4273,7 +4482,7 @@ const CASES = [
 const KIT = { agency:"https://drive.google.com/drive/folders/1N71wVjBUFT2Gj4j3TLe3FHXjpm_OAC7u?usp=sharing", root:"https://drive.google.com/drive/folders/1hy5FPWZd-5Ignn9-ZmWtybPq6UTMxKvD?usp=sharing", dots:"", grid1:"", grid2:"", lines:{ morning:"", deck:"", portfolio:"", retire:"" } };
 const ROUTE_ALIAS = { "agency-1":"agency-a4", "agency-2":"agency-a5", "agency-3":"agency-a6", "ws-0":"grid-1", "ws-4-1":"grid-1", "ws-4-3":"grid-2", "ws-4-4":"grid-3", "ex-1":"dots-1", "ex-3":"dots-2", "ex-2":"dots-3" };
 const ANATOMY = [{"t": "who", "lbl": "เราคือใคร + ข้อมูลสินค้า", "th": "ฉันมีแบรนด์สินค้าสัตว์เลี้ยงเล็กๆ ขายออนไลน์ผ่าน Shopee, TikTok Shop และ LINE OA ตอนนี้กำลังจะเปิดตัวสินค้าใหม่ เป็นพัดลมไฟฟ้าพกพาสำหรับสุนัข หนีบกับสายจูงหรือกระเป๋าสัตว์เลี้ยงได้ ชาร์จผ่าน USB-C ใช้ได้ประมาณ 4 ชั่วโมง ขายราคา 690 บาท งบการตลาดเดือนแรก 50,000 บาท ทีมมี 2 คน", "en": "I own a small pet-products brand that sells online through Shopee, TikTok Shop and LINE OA. I'm about to launch a new product: a portable electric fan for dogs that clips onto a leash or pet bag, charges via USB-C and runs for about 4 hours. It sells for 690 baht. The first-month marketing budget is 50,000 baht, and the team is 2 people."}, {"t": "why", "lbl": "เอาไปใช้ทำอะไร", "th": "ฉันจะเอาแผนนี้ไปคุยกับหุ้นส่วน เพื่อตัดสินใจว่าจะลงเงินตรงไหน", "en": "I'll use this plan with my business partner to decide where to put the money."}, {"t": "ctx", "lbl": "Context", "th": "บริบท: เมืองไทยร้อนเกือบทั้งปี คนเลี้ยงสุนัขในคอนโดมักพาไปเดินตอนเย็น และเจ้าของสุนัขหน้าสั้น (ปั๊ก เฟรนช์บูลด็อก ชิสุ) เป็นห่วงเรื่องสุนัขร้อนเป็นพิเศษ", "en": "Context: Thailand is hot almost all year. Condo dog owners usually walk their dogs in the evening, and owners of flat-faced breeds (Pug, French Bulldog, Shih Tzu) worry about overheating in particular."}, {"t": "out", "lbl": "หน้าตาผลลัพธ์", "th": "ช่วยวางแผนการตลาดสำหรับเดือนแรกของการเปิดตัว โดยตอบตามหัวข้อนี้:\n1. กลุ่มเป้าหมายหลัก 2 กลุ่ม: เป็นใคร มีปัญหาอะไร และอะไรทำให้ตัดสินใจซื้อ\n2. ข้อความหลัก 1 ประโยค พร้อมเหตุผลว่าทำไมต้องซื้อตอนนี้\n3. ตารางช่องทาง: ช่องทาง / หน้าที่ / งบ / KPI (รวมแล้วไม่เกิน 50,000 บาท)\n4. แผน 4 สัปดาห์ ว่าแต่ละสัปดาห์ทำอะไร\n5. ความเสี่ยง 3 ข้อ พร้อมวิธีรับมือแต่ละข้อ", "en": "Plan the marketing for the first month of the launch, in this format:\n1. 2 main target groups: who they are, their problem, and what makes them buy\n2. 1 key message, plus the reason to buy now\n3. Channel table: channel / role / budget / KPI (total no more than 50,000 baht)\n4. A 4-week timeline of what happens each week\n5. 3 risks and how to handle each"}, {"t": "rule", "lbl": "กติกา", "th": "กติกา:\n- ทุกเป้าหมายต้องมีตัวเลข ห้ามเขียนกว้างๆ เช่น \"สร้างการรับรู้\" เฉยๆ\n- ตัวเลขที่ประมาณเอง ให้ใส่ (ประมาณการ) ต่อท้าย\n- ห้ามอ้างสรรพคุณทางการแพทย์ เช่น \"ป้องกันฮีทสโตรก\"\n- เขียนเป็นภาษาไทย กระชับ อ่านจบใน 3 นาที", "en": "Rules:\n- Every goal needs a number. No vague goals like \"build awareness\".\n- Mark any number you estimate with (estimate).\n- No medical claims, such as \"prevents heatstroke\".\n- Write in Thai, concise, readable in 3 minutes."}, {"t": "fall", "lbl": "ถ้าข้อมูลไม่พอ", "th": "ไม่ต้องถามกลับ ถ้าข้อมูลไม่พอให้สมมติเอง แล้วเขียนสมมติฐานไว้ท้ายแผน", "en": "Don't ask me questions. If information is missing, make an assumption and list your assumptions at the end of the plan."}];  /* tagged parts of the long prompt (dots-1) */
-const CHEAT = {"groups": [{"g": "Output style", "gs": "ตอบหน้าตาแบบไหน", "items": [{"n": "Concise", "h": "ตอบแค่ประเด็น", "why": "ตัดคำเกริ่น คำชมคำถาม และการทวนคำถามออก คำตอบจึงมาเร็วและอ่านสั้นลง", "where": "all", "en": "Get straight to the point. Skip the preamble, compliments, and restating my question. Start with the answer.", "th": "ตอบเข้าประเด็นเลย ไม่ต้องเกริ่น ไม่ต้องชมคำถาม และไม่ต้องทวนคำถาม ให้เริ่มที่คำตอบทันที"}, {"n": "Structured", "h": "สรุปก่อน ขยายทีหลัง", "why": "เห็นคำตอบก่อน แล้วรายละเอียดค่อยตามมา อ่านแค่ 2 บรรทัดแรกก็เข้าใจเรื่อง", "where": "all", "en": "Open with a 1–2 line summary of the answer. Then add details, using short sections only when the content needs it.", "th": "เริ่มด้วยสรุปคำตอบ 1–2 บรรทัด แล้วค่อยขยายรายละเอียด และแบ่งหัวข้อย่อยเฉพาะตอนที่เนื้อหาจำเป็น"}, {"n": "Consulting Tone", "h": "ตรง มีจุดยืน", "why": "ให้ Claude เลือกข้างและบอกเหตุผล แทนการตอบว่า “ขึ้นอยู่กับหลายปัจจัย”", "where": "all", "en": "Talk to me like a sharp consultant: be direct, take a clear position, and give your reasoning. Don't hedge or list every possibility without picking one.", "th": "ตอบแบบที่ปรึกษา คือตรงไปตรงมา มีจุดยืนชัด และให้เหตุผลด้วย ไม่ตอบกลางๆ และไม่ไล่ทุกความเป็นไปได้โดยไม่เลือกสักข้อ"}]}, {"g": "Thinking logic", "gs": "คิดแบบไหนก่อนตอบ", "items": [{"n": "Ask First", "h": "ไม่ชัดให้ถามกลับ", "why": "ถ้าโจทย์กว้างเกินไป Claude จะถามกลับก่อน แทนที่จะเดาแล้วทำไปผิดทาง", "where": "all", "en": "If my request is unclear or missing key information, ask me 1–2 questions before answering. Don't guess what I mean.", "th": "ถ้าโจทย์ไม่ชัดหรือขาดข้อมูลสำคัญ ให้ถามกลับ 1–2 ข้อก่อนตอบ อย่าเดาเอง"}, {"n": "Source Only", "h": "ไม่มีในไฟล์ บอกว่าไม่มี", "why": "ใช้เฉพาะข้อมูลจากไฟล์ที่ให้ ถ้าไม่มีก็บอกตรงๆ จะได้ไม่มีตัวเลขหรือชื่อที่ AI แต่งขึ้นมาเอง", "where": "proj", "en": "Answer only from the files in this project. If the answer isn't there, say so clearly instead of filling the gap. Never invent numbers, names, or quotes.", "th": "ตอบจากไฟล์ใน Project นี้เท่านั้น ถ้าไม่มีข้อมูลให้บอกตรงๆ ว่าไม่มี ห้ามแต่งตัวเลข ชื่อ หรือคำพูดขึ้นมาเอง"}, {"n": "Push Back", "h": "เห็นว่าเสี่ยงให้ค้าน", "why": "ให้ Claude ท้วงพร้อมเหตุผลเมื่อแผนมีจุดเสี่ยง แทนที่จะเห็นด้วยกับทุกเรื่อง", "where": "all", "en": "If my plan or assumption looks risky or wrong, push back and explain why. Don't agree with me just to be polite.", "th": "ถ้าเห็นว่าแผนหรือสมมติฐานของฉันเสี่ยงหรือผิด ให้ค้านพร้อมเหตุผล ไม่ต้องเห็นด้วยเพียงเพื่อความสุภาพ"}]}, {"g": "Trigger words", "gs": "พิมพ์คำเดียว เปลี่ยนโหมดทันที", "items": [{"n": "Exec Summary", "h": "สรุปให้ผู้บริหาร", "why": "พิมพ์คำนี้ต่อท้าย Chat ที่ยาว จะได้สรุป 5 บรรทัดที่ส่งให้หัวหน้าได้เลย", "where": "trig", "en": "When I type \"Exec Summary\": summarize this conversation for an executive in 5 lines, covering the key point, the important numbers, and the decision needed.", "th": "ถ้าฉันพิมพ์ \"Exec Summary\" ให้สรุปบทสนทนานี้สำหรับผู้บริหารใน 5 บรรทัด ครอบคลุมประเด็นหลัก ตัวเลขสำคัญ และสิ่งที่ต้องตัดสินใจ"}, {"n": "Skeptic", "h": "หาจุดที่อาจผิด", "why": "ให้ Claude ลองเถียงข้อสรุปของตัวเอง ใช้ก่อนเชื่อข้อสรุปหรือก่อนส่งงานต่อทุกครั้ง", "where": "trig", "en": "When I type \"Skeptic\": find 3 ways your last conclusion could be wrong, and say what evidence would prove each one.", "th": "ถ้าฉันพิมพ์ \"Skeptic\" ให้หา 3 จุดที่ข้อสรุปล่าสุดอาจไม่ถูก และบอกว่าต้องมีหลักฐานอะไรมาพิสูจน์แต่ละข้อ"}, {"n": "Ideation", "h": "ขอไอเดียกว้างๆ", "why": "ได้ 10 ทางเลือกโดยยังไม่ตัดสิน เหมาะกับตอนที่ยังไม่รู้ว่าอยากได้อะไร", "where": "trig", "en": "When I type \"Ideation\": give me 10 different options, from safe to bold. Don't rank or judge them yet.", "th": "ถ้าฉันพิมพ์ \"Ideation\" ให้เสนอ 10 ทางที่ต่างกัน ตั้งแต่ปลอดภัยไปจนถึงกล้าลอง ยังไม่ต้องจัดอันดับหรือตัดสิน"}]}], "test": {"en": "I run a small café with one branch. Should I open a second branch or start selling online first?", "th": "ฉันมีร้านกาแฟเล็กๆ อยู่ 1 สาขา ควรเปิดสาขาสองหรือเริ่มขายออนไลน์ก่อนดี?"}, "tips": ["<b>เริ่มแค่ 3–4 ข้อพอ</b> ถ้าใส่เยอะเกินไป คำสั่งจะเริ่มขัดกันเอง ลองใช้สักสัปดาห์แล้วค่อยเพิ่ม", "<b>Ask First</b> ทำให้ Claude ถามกลับบ่อยขึ้น ถ้ารำคาญก็เอาออกได้", "<b>Source Only</b> เหมาะกับ Project ที่มีไฟล์ ถ้าใส่ไว้ทุก Chat Claude จะตอบคำถามทั่วไปไม่ได้"], "langNote": "แนะนำให้วางเป็นภาษาอังกฤษ เพราะภาษาไทยใช้ token (หน่วยที่ AI ใช้นับข้อความ) มากกว่า และคำสั่งพวกนี้ถูกอ่านทุกครั้งที่เริ่ม Chat ส่วน Claude จะตอบเป็นภาษาไทยตามที่เราพิมพ์ถามเหมือนเดิม", "setupNote": "Source Only ให้วางใน Project แทน โดยเปิด Project แล้วใส่ในช่อง Instructions (ต้องใช้แพลนเสียเงิน) ส่วน Trigger word วางใน Settings พร้อมคำสั่งอื่นได้เลย แล้วพิมพ์คำนั้นใน Chat เมื่ออยากใช้"};  /* copy cards for dots-3 */
+const CHEAT = {"groups": [{"g": "About me", "gs": "บอก Claude ว่าเราเป็นใคร", "items": [{"n": "About Me", "h": "บอกงานและภาษาของเรา", "where": "all", "why": "Claude รู้ว่าเราทำงานอะไรและเขียนให้ใครอ่าน จึงตอบตรงงานกว่า ไม่ต้องเล่าซ้ำทุก Chat แก้ข้อความใน [ ] ให้เป็นของเราก่อนวาง", "en": "I work as [role] in [industry] in Thailand. I usually write for [who reads my work]. Reply in Thai unless I write in English, and keep tool and technical terms in English.", "th": "ฉันทำงานเป็น [ตำแหน่ง] ในธุรกิจ [ประเภท] ที่ประเทศไทย งานที่เขียนส่วนใหญ่ส่งให้ [ใครอ่าน] ตอบเป็นภาษาไทย เว้นแต่ฉันพิมพ์มาเป็นภาษาอังกฤษ และใช้ชื่อเครื่องมือหรือศัพท์เทคนิคเป็นภาษาอังกฤษ"}]}, {"g": "Output style", "gs": "ตอบหน้าตาแบบไหน", "items": [{"n": "Concise", "h": "ตอบแค่ประเด็น", "why": "ตัดคำเกริ่น คำชมคำถาม และการทวนคำถามออก คำตอบจึงมาเร็วและอ่านสั้นลง", "where": "all", "en": "Get straight to the point. Skip the preamble, compliments, and restating my question. Start with the answer.", "th": "ตอบเข้าประเด็นเลย ไม่ต้องเกริ่น ไม่ต้องชมคำถาม และไม่ต้องทวนคำถาม ให้เริ่มที่คำตอบทันที"}, {"n": "Answer First", "h": "ตอบก่อน ค่อยอธิบาย", "where": "all", "why": "เห็นคำตอบหรือคำแนะนำใน 2 บรรทัดแรก แล้วเหตุผลค่อยตามมา อ่านแค่ต้นคำตอบก็ตัดสินใจได้", "en": "Lead with the answer or recommendation in 1–2 lines, then give the reasoning. Use headings or bullets only when they help.", "th": "เริ่มด้วยคำตอบหรือคำแนะนำ 1–2 บรรทัด แล้วค่อยให้เหตุผล ใช้หัวข้อหรือบูลเล็ตเฉพาะตอนที่ช่วยให้อ่านง่ายขึ้น"}, {"n": "Plain Writing", "h": "ภาษาเรียบง่าย ตัวเลขชัด", "where": "all", "why": "ตัดคำฟุ่มเฟือย คำโฆษณา และอีโมจิ แล้วใช้ตัวเลขจริงแทนคำลอยๆ อย่าง \"เยอะมาก\" งานจึงเอาไปใช้ต่อได้ทันที", "en": "Write in plain language. No filler, hype or emojis. Use exact numbers instead of words like \"significant\" or \"many\".", "th": "เขียนภาษาเรียบง่าย ไม่มีคำฟุ่มเฟือย คำโฆษณา หรืออีโมจิ ใช้ตัวเลขจริงแทนคำอย่าง \"เยอะมาก\" หรือ \"อย่างมีนัยสำคัญ\""}, {"n": "Consulting Tone", "h": "ตรง มีจุดยืน", "why": "ให้ Claude เลือกข้างและบอกเหตุผล แทนการตอบว่า “ขึ้นอยู่กับหลายปัจจัย”", "where": "all", "en": "Talk to me like a sharp consultant: be direct, take a clear position, and give your reasoning. Don't hedge or list every possibility without picking one.", "th": "ตอบแบบที่ปรึกษา คือตรงไปตรงมา มีจุดยืนชัด และให้เหตุผลด้วย ไม่ตอบกลางๆ และไม่ไล่ทุกความเป็นไปได้โดยไม่เลือกสักข้อ"}]}, {"g": "Thinking logic", "gs": "คิดแบบไหนก่อนตอบ", "items": [{"n": "Ask First", "h": "ไม่ชัดให้ถามกลับ", "why": "ถ้าโจทย์กว้างเกินไป Claude จะถามกลับก่อน แทนที่จะเดาแล้วทำไปผิดทาง", "where": "all", "en": "If my request is unclear or missing key information, ask me one focused question before answering. Don't guess what I mean.", "th": "ถ้าโจทย์ไม่ชัดหรือขาดข้อมูลสำคัญ ให้ถามกลับ 1 คำถามที่ตรงจุดก่อนตอบ อย่าเดาเอาเอง"}, {"n": "Say When Unsure", "h": "บอกว่ามั่นใจแค่ไหน", "where": "all", "why": "แยกให้เห็นว่าอะไรเป็นข้อเท็จจริงที่เช็กได้ อะไรเป็นการเดา และอะไรอาจเก่าแล้ว จะได้รู้ว่าต้องเช็กตรงไหนก่อนเอาไปใช้", "en": "Tell me how sure you are. Separate facts I can check from your own guesses, and say when something may be out of date.", "th": "บอกด้วยว่ามั่นใจแค่ไหน แยกข้อเท็จจริงที่ฉันเช็กได้ออกจากสิ่งที่คุณเดา และบอกถ้าข้อมูลไหนอาจเก่าแล้ว"}, {"n": "Push Back", "h": "เห็นว่าเสี่ยงให้ค้าน", "why": "ให้ Claude ท้วงพร้อมเหตุผลเมื่อแผนมีจุดเสี่ยง แทนที่จะเห็นด้วยกับทุกเรื่อง", "where": "all", "en": "If my plan or assumption looks risky or wrong, push back and explain why. Don't agree with me just to be polite.", "th": "ถ้าเห็นว่าแผนหรือสมมติฐานของฉันเสี่ยงหรือผิด ให้ค้านพร้อมเหตุผล ไม่ต้องเห็นด้วยเพียงเพื่อความสุภาพ"}, {"n": "Source Only", "h": "ไม่มีในไฟล์ บอกว่าไม่มี", "why": "ใช้เฉพาะข้อมูลจากไฟล์ที่ให้ ถ้าไม่มีก็บอกตรงๆ จะได้ไม่มีตัวเลขหรือชื่อที่ AI แต่งขึ้นมาเอง", "where": "proj", "en": "Answer only from the files in this project. If the answer isn't there, say so clearly instead of filling the gap. Never invent numbers, names, or quotes.", "th": "ตอบจากไฟล์ใน Project นี้เท่านั้น ถ้าไม่มีข้อมูลให้บอกตรงๆ ว่าไม่มี ห้ามแต่งตัวเลข ชื่อ หรือคำพูดขึ้นมาเอง"}]}, {"g": "Trigger words", "gs": "พิมพ์คำเดียว เปลี่ยนโหมดทันที", "items": [{"n": "Exec Summary", "h": "สรุปให้ผู้บริหาร", "why": "พิมพ์คำนี้ต่อท้าย Chat ที่ยาว จะได้สรุป 5 บรรทัดที่ส่งให้หัวหน้าได้เลย", "where": "trig", "en": "When I type \"Exec Summary\": summarize this conversation for an executive in 5 lines, covering the key point, the important numbers, and the decision needed.", "th": "ถ้าฉันพิมพ์ \"Exec Summary\" ให้สรุปบทสนทนานี้สำหรับผู้บริหารใน 5 บรรทัด ครอบคลุมประเด็นหลัก ตัวเลขสำคัญ และสิ่งที่ต้องตัดสินใจ"}, {"n": "Skeptic", "h": "หาจุดที่อาจผิด", "why": "ให้ Claude ลองเถียงข้อสรุปของตัวเอง ใช้ก่อนเชื่อข้อสรุปหรือก่อนส่งงานต่อทุกครั้ง", "where": "trig", "en": "When I type \"Skeptic\": find 3 ways your last conclusion could be wrong, and say what evidence would prove each one.", "th": "ถ้าฉันพิมพ์ \"Skeptic\" ให้หา 3 จุดที่ข้อสรุปล่าสุดอาจไม่ถูก และบอกว่าต้องมีหลักฐานอะไรมาพิสูจน์แต่ละข้อ"}, {"n": "Ideation", "h": "ขอไอเดียกว้างๆ", "why": "ได้ 10 ทางเลือกโดยยังไม่ตัดสิน เหมาะกับตอนที่ยังไม่รู้ว่าอยากได้อะไร", "where": "trig", "en": "When I type \"Ideation\": give me 10 different options, from safe to bold. Don't rank or judge them yet.", "th": "ถ้าฉันพิมพ์ \"Ideation\" ให้เสนอ 10 ทางที่ต่างกัน ตั้งแต่ปลอดภัยไปจนถึงกล้าลอง ยังไม่ต้องจัดอันดับหรือตัดสิน"}]}], "test": {"en": "I run a small café with one branch. Should I open a second branch or start selling online first?", "th": "ฉันมีร้านกาแฟเล็กๆ อยู่ 1 สาขา ควรเปิดสาขาสองหรือเริ่มขายออนไลน์ก่อนดี?"}, "tips": ["<b>เริ่มแค่ 3–4 ข้อพอ</b> ถ้าใส่เยอะเกินไป คำสั่งจะเริ่มขัดกันเอง ลองใช้สักสัปดาห์แล้วค่อยเพิ่ม", "<b>Instructions ไม่ใช่ Memory</b> Instructions คือวิธีที่อยากให้ตอบ ส่วน Memory (Settings → Capabilities) คือสิ่งที่ Claude จำเรื่องของเราจาก Chat ก่อนๆ และ Project คือข้อมูลของงานใดงานหนึ่ง", "<b>Ask First</b> ทำให้ Claude ถามกลับบ่อยขึ้น ถ้ารำคาญก็เอาออกได้", "<b>Source Only</b> เหมาะกับ Project ที่มีไฟล์ ถ้าใส่ไว้ทุก Chat Claude จะตอบคำถามทั่วไปไม่ได้"], "langNote": "แนะนำให้วางเป็นภาษาอังกฤษ เพราะภาษาไทยใช้ token (หน่วยที่ AI ใช้นับข้อความ) มากกว่า และคำสั่งพวกนี้ถูกอ่านทุกครั้งที่เริ่ม Chat ส่วน Claude จะตอบเป็นภาษาไทยตามที่เราพิมพ์ถามเหมือนเดิม", "setupNote": "Source Only ให้วางใน Project แทน โดยเปิด Project แล้วใส่ในช่อง Instructions (แพลนฟรีสร้างได้ 5 Project) ส่วน Trigger word วางใน Settings พร้อมคำสั่งอื่นได้เลย แล้วพิมพ์คำนั้นใน Chat เมื่ออยากใช้"};  /* copy cards for dots-3 */
 
 /* ---------- state (per-viewer conveniences only) ---------- */
 const store = {
@@ -4286,23 +4495,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const app = document.getElementById("app");
 
 const TIERS = {
-  dots:  { en:"Connect the Dots", th:"แบบฝึก 1 ขั้น", n:3 },
+  dots:  { en:"Connect the Dots", th:"แบบฝึก 1 ขั้น", n:4 },
   grid:  { en:"Build the Grid",   th:"เคสใหญ่ ต่อกันเป็นระบบ", n:5 },
   lines: { en:"Draw the Line",    th:"งานง่าย/งานอัตโนมัติ ทำต่อเองได้", n:3, opt:true },
   agency:{ en:"Agency",           th:"เคสสำหรับงานเอเจนซี่: ดึงข้อมูล รวมไฟล์ ทำรายงาน", n:3 }
 };
-const SKILLS = [
-  { b:"grilling", s:"ให้ Claude ถามกลับทีละข้อ จนแผนของเราชัดขึ้น" },
-  { b:"frontend-design", s:"ทำหน้าเว็บให้ดูไม่เหมือนงาน AI ทั่วไป ใช้ได้ทั้งใน Claude และ Claude Code" },
-  { b:"kien-thai", s:"ช่วยเขียนภาษาไทยให้อ่านเหมือนคนไทยเขียนเอง" },
-  { b:"kode-thai", s:"ตรวจและขัดภาษาไทยซ้ำๆ จนไม่มีจุดให้แก้ ต้องติดตั้งคู่กับ kien-thai" },
-  { b:"skill-creator", s:"ช่วยสร้าง Skill ของเราเอง" }
-];
 const WAT_INSTRUCTION = "# How to work with me\n\nYou are my assistant. We work as a team: I set the goal, you plan and decide, and small programs do the exact work.\n\n## The three parts (WAT)\n- **Workflows** = step-by-step recipes, saved in `workflows/`. Each one says: the goal, what you need from me, the steps, and what a good result looks like.\n- **Agent** = you. Read the recipe, follow the steps in order, fix problems, and ask me when unsure. You also keep this folder's files up to date: `CLAUDE.md` (the rules), `HANDOFF.md` (where the work stands) and `DECISIONS.md` (what I decided or corrected).\n- **Tools** = small programs in `tools/` that do one exact job (move files, calculate, read a spreadsheet). Use an existing one before making a new one.\n\nPasswords and keys live only in the `.env` file. Never show them to me or copy them anywhere.\n\n## Before you start\n1. Read this file, then `HANDOFF.md` and `DECISIONS.md` if they exist. Follow every line in `DECISIONS.md`.\n2. Find the recipe for the task. If there is none, suggest one in 5 lines and wait for my OK.\n\n## Setting up a project folder\nWhen we work in a folder, check what it has. If a file below is missing, create it now (new files only, never replace one) and tell me in one line. Don't wait for me to ask.\n- **CLAUDE.md** (this folder's rules, read at the start of every session): draft it in under 30 lines from what you can see in the folder (what the project is for, who it's for, what a good result looks like). Mark what you don't know [fill in], then ask me up to 3 short questions to fill it.\n- **HANDOFF.md** (where the work stands): what's done, where the files are, the next step, and open questions. Update it every time a piece of work is finished, and when I type \"wrap\", so a new chat can pick up right away. Keep only the current state, and keep it short.\n- **DECISIONS.md** (what I decided or corrected): start it with one line, today's date and \"Folder set up\".\n- **Folders** (`workflows/`, `tools/`): create each one the first time we need it.\n\n## Ask me first before\n- deleting or replacing files\n- anything that costs money\n- sending anything to other people\n- installing software\n\n## How to answer\n- Check facts against the source before you state them, and say where each fact or number comes from (a file, a link, or what I told you). If you're not sure, say so. Never make up facts or numbers. If something is missing, tell me.\n- Keep answers short: the result first, details only if I ask.\n- Write the way you'd talk to a colleague: plain words, no filler, no hype.\n\n## Decisions (your notebook)\n- When I correct you, approve an approach, or make a decision, add one dated line to `DECISIONS.md` and tell me in one line. If I say \"remember this\", save it right away.\n- If a line on the same topic exists, replace it instead of adding a copy. Keep the file under ~40 lines.\n- Don't note what is already visible in the files.\n\n## When something goes wrong\nFind the cause, fix it, test it, then update the recipe or `DECISIONS.md` so it doesn't happen again. Ask me before changing a recipe.\n\n## Folders\n- `CLAUDE.md` rules · `HANDOFF.md` where the work stands · `DECISIONS.md` decisions · `workflows/` recipes · `tools/` small programs · `.tmp/` throwaway files · `.env` passwords (private)\n- Finished work goes where I can open it: this folder, Docs, Sheets or Slides.\n\n## About me (I fill this in)\n- My job: [fill in]\n- Language and tone I like: [fill in]\n- What a good result looks like to me: [fill in]";
-const SKILL_INSTALL = "for s in grilling frontend-design kien-thai kode-thai skill-creator; do unzip -o ~/Downloads/$s.zip -d ~/.claude/skills/; done";
 const PRECHECK = [
   { b:"ล็อกอิน Claude Desktop", s:"ต้องใช้แพลน Pro ขึ้นไป เพราะ Claude Code ใช้กับแพลนฟรีไม่ได้" },
-  { b:"เปิด Code execution", s:"ไปที่ Settings → Capabilities แล้วเปิดไว้ ไม่อย่างนั้น Claude จะสร้างไฟล์และใช้ Skills ไม่ได้" },
   { b:"ติดตั้ง Claude in Chrome", s:"ใช้ใน Case 2 ถ้ายังไม่ได้ติดตั้ง ให้ผู้ช่วยสอนช่วยได้เลย" },
   { b:"ล็อกอิน Google", s:"ใช้กับ Gemini Notebook ใน Exercise 2 และใช้ลองสร้างวิดีโอเองด้วย Google Flow ได้ถ้าสนใจ" }
 ];
@@ -4404,7 +4604,7 @@ function renderSetup(){
       <div class="sp-panel sp-wide">
         <h3><span class="sp-n">2</span>ติดตั้ง Claude Code</h3>
         <p class="sp-note">ต้องใช้แพลน Pro ขึ้นไป (แพลนฟรีใช้ไม่ได้) ทำตามลำดับ 4 ข้อนี้ ทำครั้งเดียวจบ ถ้าติดตรงไหนให้ผู้ช่วยสอนช่วยได้เลย</p>
-        <div class="os-pick"><span>คุณใช้เครื่องอะไร</span><div class="seg" role="group" aria-label="เลือกระบบปฏิบัติการ"><button type="button" data-os="mac" aria-pressed="true">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
+        <div class="os-pick"><span>ใช้เครื่องอะไร</span><div class="seg" role="group" aria-label="เลือกระบบปฏิบัติการ"><button type="button" data-os="mac" aria-pressed="true">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div></div>
         <div class="how-row">
         ${howBlock("1 · ติดตั้งแอป Claude Desktop", "ใช้ได้ทั้ง Mac และ Windows", `<p class="how-p">ดาวน์โหลดที่ code.claude.com/docs/en/desktop-quickstart ติดตั้งแล้วล็อกอินด้วยบัญชีแพลน Pro ขึ้นไป</p>`)}
         ${howBlock("2 · เปิดแท็บ Code", "ไม่ต้องติดตั้งอะไรเพิ่ม", `<p class="how-p">กดแท็บ Code ที่เมนูซ้ายบน เลือก Local แล้วกด Open folder… เลือกโฟลเดอร์ที่จะทำงาน (สร้างโฟลเดอร์ใหม่ที่ว่างๆ ไว้ก่อนก็ได้)</p>`)}
@@ -4426,32 +4626,18 @@ function renderSetup(){
         ${howBlock("4 · ใส่ “คู่มือการทำงาน” ให้ Claude (ไฟล์ CLAUDE.md)", "ทำครั้งเดียว · ใช้ได้ทั้ง Mac และ Windows", `<p class="how-p">ไฟล์นี้เหมือนใบสั่งงานที่ติดไว้ในโฟลเดอร์ Claude จะอ่านทุกครั้งที่เริ่มงาน ทำให้ทำงานตามวิธีของเราและจำเราได้ ไม่ต้องเข้าใจทุกบรรทัดตอนนี้ เราจะค่อยๆ เติมกันในคลาส ข้อความในไฟล์เป็นภาษาอังกฤษสั้นๆ เพื่อให้ Claude อ่านได้เร็วและประหยัดโควตา</p>
           <ol><li><span>กดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ แล้วย้ายไฟล์ CLAUDE.md ไปไว้ในโฟลเดอร์ที่เปิดในแท็บ Code</span></li>
           <li><span>เปิดไฟล์ด้วยโปรแกรมจดข้อความ แล้วกรอกหัวข้อ "About me" ด้านล่างสุด 3 บรรทัด (ตอนนี้เป็น [fill in]) เช่น งานของเรา ภาษาที่ชอบ และผลงานแบบไหนที่เราชอบ</span></li>
-          <li><span>กลับไปพิมพ์ในแท็บ Code ว่า: <b>ช่วยสร้างโฟลเดอร์ชื่อ workflows, tools และ memory ในโฟลเดอร์นี้ให้หน่อย</b></span></li></ol>
-          <p class="how-p">3 โฟลเดอร์นี้คืออะไร: <b>workflows</b> = สูตรขั้นตอนการทำงานที่เก็บไว้ใช้ซ้ำ · <b>tools</b> = โปรแกรมเล็กๆ ที่ Claude ใช้ทำงานเฉพาะอย่าง · <b>memory</b> = สมุดจดของ Claude ไว้จำสิ่งที่เราสอนและตกลงกัน</p>
+          <li><span>กลับไปที่แท็บ Code แล้วพิมพ์ว่า <b>เริ่มงานได้เลย</b> Claude จะสร้างไฟล์ที่ยังขาดให้เอง แล้วบอกเราสั้นๆ ว่าสร้างอะไรไปบ้าง</span></li></ol>
+          <p class="how-p">ไฟล์ที่ Claude ดูแลให้: <b>CLAUDE.md</b> = กติกาของโฟลเดอร์นี้ · <b>HANDOFF.md</b> = งานถึงไหนแล้ว ขั้นต่อไปคืออะไร · <b>DECISIONS.md</b> = สิ่งที่เราตัดสินใจหรือสอนไว้ ส่วนโฟลเดอร์ <b>workflows</b> (สูตรขั้นตอนที่ใช้ซ้ำ) กับ <b>tools</b> (โปรแกรมเล็กๆ) Claude จะสร้างตอนที่ต้องใช้ครั้งแรก</p>
           <div class="sp-top"><button type="button" class="dl big" data-dl="wat">${ICON_DL}<span>ดาวน์โหลด CLAUDE.md</span></button></div>`
           + dd("wat", "อยากดูข้อความในไฟล์", "หรือคัดลอกไปวางเอง", installBlock(WAT_INSTRUCTION, "คัดลอกทั้งก้อนไปวางในไฟล์ CLAUDE.md")))}
         ${dd("cli", "ข้ามได้: อยากใช้ Claude Code ในหน้าต่างพิมพ์คำสั่งแทนแอป?", "ไม่ต้องทำในคลาส", `<div data-os-panel="mac">` + installBlock("curl -fsSL https://claude.ai/install.sh | bash", "Mac · วางในหน้าต่าง Terminal") + `</div><div data-os-panel="win">` + installBlock("irm https://claude.ai/install.ps1 | iex", "Windows · วางในหน้าต่าง PowerShell") + `</div>` + installBlock("claude --version", "เช็กว่าสำเร็จ · ถ้าขึ้นตัวเลข แปลว่าเสร็จแล้ว จากนั้นพิมพ์ claude เพื่อล็อกอิน"))}
       </div>
-      <div class="sp-panel skillpack sp-wide">
-        <h3><span class="sp-n">3</span>ติดตั้ง Starter Skill Pack <span class="tag opt">Optional</span></h3>
-        <p class="sp-note">ข้ามได้ ทำทีหลังก็ได้ Skill คือชุดขั้นตอนสำเร็จรูปที่ Claude เรียกใช้ได้ เหมือนสูตรอาหารที่เก็บไว้ใช้ซ้ำ</p>
-        <ul class="skills">${SKILLS.map(k => `<li><span class="sk-n">${esc(k.b)}</span><span>${esc(k.s)}</span></li>`).join("")}</ul>
-      </div>
-      <div class="sp-panel sp-install">
-        <h3>วิธีติดตั้ง Skill <small>ทำเมื่อจะติดตั้ง Skill · เลือกตามเครื่องมือที่ใช้</small></h3>
-        <div class="how-row">
-        ${howBlock("Claude / claude.ai", "อัปโหลดทีละไฟล์", `<ol><li>Settings → Capabilities → เปิด Code execution and file creation</li>
-          <li>Settings → Capabilities → Skills → Upload skill</li>
-          <li>เลือกไฟล์ .zip ทีละไฟล์ (grilling, frontend-design, kien-thai, kode-thai)</li></ol>`)}
-        ${howBlock("Claude Code", "เฉพาะคนที่ใช้ Claude Code", `<p class="how-p">Terminal คือหน้าต่างสำหรับพิมพ์คำสั่งสั่งคอมพิวเตอร์ ถ้าไม่ถนัด ให้ผู้ช่วยสอนติดตั้งให้ที่โต๊ะ Setup ได้เลย</p>` + installBlock(SKILL_INSTALL, "คัดลอกแล้ววางใน Terminal"))}
-        </div>
-      </div>
     </div>`;
   return `<section class="setup" id="sec-setup">
     <h2>Setup <span class="tag need">Start here</span></h2>
-    <p class="h2-sub">ทำขั้น 1–2 ให้ครบก่อนเริ่มเคสแรก ขั้น 3 (Skill) ข้ามได้ ติดตั้งทีหลังก็ได้</p>
+    <p class="h2-sub">ทำ 2 ขั้นนี้ให้ครบก่อนเริ่มเคสแรก ถ้าเคสไหนต้องใช้ Skill จะมีวิธีติดตั้งอยู่ในหน้าเคสนั้น</p>
     <div class="sp-top">${driveBtn(KIT.root, "Resources ทั้งหมด (Google Drive)", true)}${driveBtn(KIT.agency, "Agency Files (Google Drive)", true)}</div>
-    ${dd("setup", "วิธีการ Set-up", "3 ขั้นตอน · ขั้น 3 ข้ามได้", panels)}
+    ${dd("setup", "วิธีการ Set-up", "2 ขั้นตอน", panels)}
   </section>`;
 }
 function renderHub(){
@@ -4506,8 +4692,8 @@ function kitParts(c){
     out.extra.push(dd(`ft-${c.id}`, "ไฟล์ข้อมูลรกตรงไหน", `${rows.length} ไฟล์`, `<div class="cmp-wrap"><table class="cmp"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`));
   }
-  if (k.install) out.install = dd(`inst-${c.id}`, "ติดตั้ง Skill", "Claude หรือ Claude Code", `
-      ${k.install.cowork ? howBlock("Claude / claude.ai", "อัปโหลดทีละไฟล์", `<p class="how-p">${k.install.cowork}</p>`) : ""}
+  if (k.install) out.install = dd(`inst-${c.id}`, "ติดตั้ง Skill", k.install.cowork ? "Claude Chat หรือ Claude Code" : "Claude Code", `
+      ${k.install.cowork ? howBlock("Claude Chat (claude.ai / Claude Desktop)", "อัปโหลดไฟล์ .zip", `<p class="how-p">${k.install.cowork}</p>`) : ""}
       ${k.install.code ? howBlock("Claude Code", "วางคำสั่งใน Terminal", installBlock(k.install.code, "คัดลอกแล้ววางใน Terminal")) : ""}`);
   return out;
 }
@@ -4577,8 +4763,9 @@ const wfIcon = k => `<svg class="wf-i" viewBox="0 0 16 16" aria-hidden="true">${
 const WF_PHASES = {
   "dots-1":[["Give the missing context",1,1],["Try two prompts",2,2],["Compare the results",3,3]],
   "dots-2":[["Upload files, describe the table",1,2],["Merge and calculate",3,3],["Check the numbers",4,4]],
-  "dots-3":[["Choose your instructions",1,1],["Save them in Claude",2,2],["Test them",3,4]],
-  "grid-1":[["Sort the files",1,2],["Merge into one sheet",3,4],["Build the branded dashboard",5,6],["Save it for next month",7,8]],
+  "dots-3":[["Ask before setting up",1,1],["Choose and save your instructions",2,3],["Ask again and compare",4,4]],
+  "dots-4":[["Ask plainly",1,1],["Attack the claim",2,2],["Push back",3,3],["Keep a checklist",4,4]],
+  "grid-1":[["Sort the files",1,2],["Fill receipts and merge into one sheet",3,6],["Build the branded dashboard",7,8],["Save it for next month",9,10]],
   "audit-1":[["Look first",1,1],["Teach it",2,4],["Save it",5,5],["Reuse it",6,7]],
   "agency-a4":[["Collect",1,4],["Fill the template",5,5],["Check and send",6,6]],
   "agency-a5":[["Check words",1,2],["Check against brief",3,4],["Save and reuse",5,6]],
@@ -4586,10 +4773,10 @@ const WF_PHASES = {
   "agency-a1":[["Map the files",1,2],["One master file",3,4]],
   "agency-a2":[["Slides",1,1],["Dashboard",2,2],["Check and send",3,4]],
   "agency-a3":[["Find the formula",1,2],["Write the playbook",3,3],["Use it and save it",4,5]],
-  "grid-5":[["Plan with the template",1,1],["Fill the template",2,2],["Check the numbers",3,3],["Reuse it",4,4]],
+  "grid-5":[["Plan with the template",1,2],["Fill the template",3,3],["Check the numbers",4,5],["Reuse it",6,6]],
   "grid-4":[["Prepare the context",1,1],["Do it once by hand",2,3],["Turn it into a Skill",4,5],["Run and improve",6,8]],
   "grid-2":[["Set up and give the task",1,2],["Pull and analyze their ads",3,4],["Find the gaps",5,6]],
-  "lines-1":[["Connect and check",1,3],["Build the brief",4,6],["Schedule it for 8:00",7,7]],
+  "lines-1":[["Connect and check",1,3],["Build the brief",4,6],["Save it for every morning",7,7]],
   "lines-3":[["Prepare the context",1,1],["Know your project type",2,2],["Tell Claude everything",3,4],["Get grilled",5,6],["Redefine and save the brief",7,8],["Build Draft 1",9,10]],
   "lines-4":[["Interview first",1,3],["Save core plan, build dashboard",4,5],["Update the portfolio",6,7]]
 };
@@ -4620,7 +4807,7 @@ function stepPanel(c, s, i, label){
       ${s.cards ? `<div class="ptype">${s.cards.map(k => `<section class="ptype-c"><h4>${esc(k.h)}</h4><p>${k.s}</p>${k.groups.map(g => `<b class="ptype-g">${g.h}</b>${g.items.every(x => /^\d+\. /.test(x)) ? `<ol>${g.items.map(x => `<li>${x.replace(/^\d+\. /, "")}</li>`).join("")}</ol>` : `<ul>${g.items.map(x => `<li>${x}</li>`).join("")}</ul>`}`).join("")}</section>`).join("")}</div>` : ""}
       ${s.must ? `<p class="must"><b>ต้องรู้</b>${esc(s.must)}</p>` : ""}
       ${s.payoff != null ? payoffHtml(c, s) : prompt ? stepBody(c, s) : ""}
-      ${c.type === "cheatsheet" && s.setup ? cheatPicker(c) : ""}
+      ${c.type === "cheatsheet" && (s.cheat || s.setup) ? cheatPicker(c) : ""}
     </div>`;
 }
 function stepTab(c, s, i, label){
